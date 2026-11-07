@@ -32,6 +32,7 @@ python regress_kitchen_sink.py
 python regress_eps_price_split.py
 python regress_eps_price_split_sensitivity.py
 python regress_eps_period_gradient.py
+python slides_subsidy_tax/make_slides.py
 python regress_eps_subindex.py
 python generate_eps_clusters.py
 python regress_dolphin_hurdle.py

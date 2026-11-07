@@ -101,6 +101,7 @@ First run `gams extract_macc.gms`, `python generate_eps_stringency.py` (the do-f
 | EPS carbon price vs non-price support | `regress_eps_price_split.py` | `output/regressions/eps_price_split_regressions.csv` |
 | Price / non-price sensitivity | `regress_eps_price_split_sensitivity.py` | `output/regressions/eps_price_split_sensitivity.csv` |
 | Size gradient by 5-year period | `regress_eps_period_gradient.py` | `output/regressions/eps_period_gradient.csv` |
+| Subsidy vs tax slides (predictions 1 and 2) | `slides_subsidy_tax/make_slides.py` | `slides_subsidy_tax/figures/*.pdf`, `slides_subsidy_tax/empirics.tex` (beamer frames to `\input`; need `booktabs` and the deck's `\deriv` macro) |
 | EPS pillars and instruments | `regress_eps_subindex.py` | `output/regressions/eps_subindex_regressions.csv`, `output/regressions/eps_subindex_decomposition.csv` |
 | Price / non-price clusters | `generate_eps_clusters.py` | `output/data/eps_clusters.csv`, `output/data/eps_cluster_centroids.csv`, `output/regressions/eps_cluster_diagnostics.csv` |
 | Tobit vs double hurdle (Dolphin price) | `regress_dolphin_hurdle.py` | `output/regressions/dolphin_hurdle_regressions.csv`, `output/regressions/dolphin_hurdle_lr_tests.csv` |
