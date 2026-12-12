@@ -10,7 +10,11 @@ import statsmodels.api as sm
 # (population is largely a proxy for own CSCC, so the two aren't included together), plus all of
 #   vdem_corruption    V-Dem political corruption index (2020, 0-1, higher = more corrupt)
 #   vdem_democracy     V-Dem electoral democracy index (2020, 0-1, higher = more democratic)
-#   gini               Gini index, latest year 2010-2020
+#   gini               Gini index, latest year 2010-2020 (World Bank SI.POV.GINI). New Zealand has no
+#                      World Bank Gini in any year, so it takes the OECD Income Distribution Database
+#                      value instead (disposable income, whole population, 2012 income definition,
+#                      2020: 0.318). The methodology differs: where both exist the OECD figure is
+#                      usually ~2 points lower (AUS 31.9 v 33.8, CAN 28.0 v 29.9, USA 37.7 v 40.0)
 #   ff_assets_1995     oil + natural gas + coal subsoil assets (trillion real 2019 US$, 1995;
 #                      CWON WB_CWON_SAOI/SAGA/SACO)
 #   land_area          land area (million sq. km, 2020)
@@ -93,6 +97,10 @@ def wb_year(indicator, year):
 
 gini = wb[(wb['indicator'] == 'SI.POV.GINI') & wb['year'].between(2010, 2020)]
 gini = gini.sort_values('year').groupby('n')['value'].last()
+# OECD IDD, Gini of disposable income, NZL 2020 x 100 (see header; different methodology from WB)
+# https://sdmx.oecd.org/public/rest/data/OECD.WISE.INE,DSD_WISE_IDD@DF_IDD,/NZL.A.INC_DISP_GINI.......
+OECD_GINI = {'nzl': 31.8}
+gini = gini.combine_first(pd.Series(OECD_GINI))
 
 # Fossil fuel rents (% of GDP) are kept in the saved inputs but not used as a regressor: they are
 # noisy and move with fuel prices, so subsoil assets measure fossil-fuel wealth instead.

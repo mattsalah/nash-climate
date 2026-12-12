@@ -12,3 +12,4 @@ input/**
 !input/country_scc/chiani_et_al_2026_national.csv
 !input/country_scc/chiani_et_al_2026.md
 input/RICE50xmodel/
+.venv/

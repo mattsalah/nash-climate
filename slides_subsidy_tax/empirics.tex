@@ -47,7 +47,9 @@
 
   \raggedright\footnotesize
   $\sigma_i = s_i/(s_i+T_i)$. Rank correlation with population 0.54 ($p<0.001$; N = 39, Russia scores 0 on both).
-  Standardised coefficient on population share: $+0.38^{***}$ raw, $+0.07$ with controls, $+0.67^{***}$ with controls excl.\ US/CHN/IND.
+  Standardised coefficient on log population: $+0.53^{***}$ raw (N = 39), $+0.41^{**}$ with controls (N = 39), $+0.43^{**}$ with controls excl.\ US/CHN/IND (N = 36).
+  Controls: GDP per capita, Gini, corruption, democracy, fossil assets per capita, population density. HC1 SEs.
+  Gini from the World Bank, except New Zealand (OECD IDD, disposable income; different methodology).
 \end{frame}
 
 \begin{frame}{Prediction 2: damages, subsidies and taxes}
@@ -55,31 +57,32 @@
   \includegraphics[height=5.2cm,width=\textwidth,keepaspectratio]{figures/pred2_damages_subsidy_tax}
 
   \raggedright\footnotesize
-  Lines: OLS on log damages. Standardised coefficient on own damages with controls (N = 39): subsidies $+0.29^{**}$, taxes $-0.15^{*}$.
-  Controls: GDP per capita, Gini, corruption, democracy, fossil assets, land area. HC1 SEs.
+  Lines: OLS on log damages. Standardised coefficient on own damages with controls (N = 40): subsidies $+0.29^{***}$, taxes $-0.17^{***}$.
+  Controls: GDP per capita, Gini, corruption, democracy, fossil assets per capita, population density. HC1 SEs.
+  Gini from the World Bank, except New Zealand (OECD IDD, disposable income; different methodology).
 \end{frame}
 
 \begin{frame}{Robustness: size and damage measures}
   \centering\scriptsize
-  \begin{tabular}{llccccc}
+  \begin{tabular}{llcccccc}
     \toprule
-    Outcome & Controls & Pop. & Spec 1 & Spec 2 & Spec 3 & Spec 4 \\
+    Outcome & Controls & Log pop. & Pop. share & Spec 1 & Spec 2 & Spec 3 & Spec 4 \\
     \midrule
-      Subsidy share $\sigma_i$ & none & $+0.38^{***}$ & $+0.45^{***}$ & $+0.33^{***}$ & $+0.39^{***}$ & $+0.41^{***}$ \\
-       & controls & $+0.07$ & $+0.30^{*}$ & $+0.21$ & $+0.26^{*}$ & $+0.21$ \\
-       & controls, no US/CHN/IND & $+0.67^{***}$ & $+0.40^{**}$ & $+0.28^{*}$ & $+0.37^{*}$ & $+0.48^{**}$ \\
+      Subsidy share $\sigma_i$ & none & $+0.53^{***}$ & $+0.38^{***}$ & $+0.45^{***}$ & $+0.33^{***}$ & $+0.39^{***}$ & $+0.41^{***}$ \\
+       & controls & $+0.41^{**}$ & $+0.07$ & $+0.23$ & $+0.26^{***}$ & $+0.17$ & $+0.12$ \\
+       & controls, no US/CHN/IND & $+0.43^{**}$ & $+0.64^{***}$ & $+0.47^{**}$ & $+0.33^{*}$ & $+0.42^{*}$ & $+0.27$ \\
       \addlinespace
-      Subsidies $s_i$ & none & $+0.13$ & $+0.22^{**}$ & $+0.24^{***}$ & $+0.22^{***}$ & $+0.21^{*}$ \\
-       & controls & $+0.35^{*}$ & $+0.35^{***}$ & $+0.29^{**}$ & $+0.36^{***}$ & $+0.35^{***}$ \\
-       & controls, no US/CHN/IND & $+0.44^{**}$ & $+0.13$ & $+0.31^{*}$ & $+0.08$ & $+0.52^{*}$ \\
+      Subsidies $s_i$ & none & -- & $+0.13$ & $+0.22^{**}$ & $+0.24^{***}$ & $+0.22^{***}$ & $+0.21^{*}$ \\
+       & controls & -- & $+0.28$ & $+0.32^{***}$ & $+0.29^{***}$ & $+0.31^{***}$ & $+0.26^{**}$ \\
+       & controls, no US/CHN/IND & -- & $+0.32^{*}$ & $+0.08$ & $+0.20$ & $+0.05$ & $+0.19$ \\
       \addlinespace
-      Taxes $T_i$ & none & $-0.34^{***}$ & $-0.37^{***}$ & $-0.27^{**}$ & $-0.31^{***}$ & $-0.25$ \\
-       & controls & $-0.07$ & $-0.15^{***}$ & $-0.15^{*}$ & $-0.14^{***}$ & $-0.14^{***}$ \\
-       & controls, no US/CHN/IND & $-0.16$ & $-0.19$ & $-0.08$ & $-0.19$ & $-0.39^{*}$ \\
+      Taxes $T_i$ & none & -- & $-0.34^{***}$ & $-0.37^{***}$ & $-0.27^{**}$ & $-0.31^{***}$ & $-0.25$ \\
+       & controls & -- & $+0.04$ & $-0.09$ & $-0.17^{***}$ & $-0.05$ & $+0.02$ \\
+       & controls, no US/CHN/IND & -- & $-0.11$ & $-0.17$ & $-0.06$ & $-0.16$ & $-0.01$ \\
     \bottomrule
   \end{tabular}
 
   \vspace{0.5em}\raggedright\footnotesize
-  Standardised OLS coefficients (SD of outcome per SD of size / damages), HC1 SEs; $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.
+  Standardised OLS coefficients (SD of outcome per SD of size / damages), HC1 SEs. Subsidy share uses log population (pop.\ share as a check); subsidies and taxes use pop.\ share, since damages are linear in population; $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.
   Own-SCC specs (Ricke et al.\ 2018): 1 BHM short run; 2 BHM long run; 3 BHM rich/poor, SSP1; 4 BHM short run, 3\% discounting.
 \end{frame}

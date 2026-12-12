@@ -1,0 +1,19 @@
+[project]
+name = "nash-climate"
+version = "0.1.0"
+description = "Analysis scripts for the nash-climate project"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "pandas",
+    "numpy",
+    "statsmodels",
+    "scipy",
+    "matplotlib",
+    "seaborn",
+    "requests",
+    "openpyxl",
+    "rdata",
+]
+
+[tool.poetry]
+package-mode = false
