@@ -85,7 +85,7 @@ come from adding log population squared.
 | Measure | N | Linear, raw | Linear, controls | Squared term p (controls) | Hump test p (controls) |
 |---|---|---|---|---|---|
 | EPS non-price score | 40 | +0.13 | +0.57\*\*\* | 0.89 | 0.82 |
-| — R&D score (`RD_SUB`) | 40 | −0.20 | +0.41\*\* | 0.15 | 0.34 |
+| — R&D score (`RD_SUB`) | 40 | −0.20 | +0.41\*\* | 0.14 | 0.34 |
 | — deployment score | 40 | +0.24 | +0.43\*\* | 0.72 | 0.85 |
 | log low-carbon RD&D, % GDP (CPL) | 33 | −0.04 | +0.29 (p=0.16) | 0.49 | 0.89 |
 | log low-carbon RD&D, % GDP (IEA) | 29 | −0.05 | +0.48\*\*\* | — | — |
@@ -139,7 +139,7 @@ Standardised coefficient on log population. Tilts are differences of z-scores wi
 - **Other controls:** the EPS share stays positive when each extra control is added on its own to the base
   controls: EU member +0.44\*\*\*, ETS member +0.39\*\*, trade openness +0.59\*\*\*
   (`output/regressions/pred1_controls.csv`).
-- **No curvature:** no ratio has a significant squared term (all p > 0.19).
+- **No curvature:** no ratio has a significant squared term (smallest p = 0.19).
 - **Which side drives it:** with controls, the tilt comes from the subsidy side. Subsidies rise with
   population (+0.57\*\*\*) while the EPS tax score is flat (−0.03). This fits the model, where taxes are
   flat-to-humped and subsidies keep rising.
