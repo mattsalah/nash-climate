@@ -12,11 +12,11 @@ The pipeline compares predicted abatement under both benchmarks with the abateme
 4. **Country size:** larger countries have *more* policies but not *more stringent* ones. Population predicts policy counts strongly but not stringency. Explicit carbon pricing on the OECD EPS is lower in large countries, which are also the ones with the most predicted Nash abatement. Non-price support (renewable trading schemes, solar/wind support) goes the other way and is higher in large countries, so the two cancel in the EPS climate score. Instrument by instrument (section 6c), the flat headline EPS hides 0.2–0.4 SD movements in opposite directions, but only with the US, China and India in the sample; without them almost every instrument is lower in larger and higher-CSCC countries.
 5. **Robustness:** controlling for lobbying (LobbyMap) or treating the EU as one cooperative player doesn't change these conclusions. The lobbying measure mostly proxies economy size, and the EU bloc's predicted Nash abatement is about zero.
 
-6. **Green technology support:** green spending doesn't rise with own CSCC in specs 1, 3 or 4 on any measure (World Bank program counts, OECD EPS R&D scores, IEA public energy RD&D, IEA clean-energy spending commitments). Larger economies spend more in total, which spec 2, a near-proxy for GDP, picks up. Relative to GDP, spending *falls* with own CSCC in specs 1, 3 and 4 (ρ ≈ −0.3 to −0.55), mostly because richer countries spend more and have lower CSCCs; controlling for GDP per capita leaves rank correlations of about −0.3. Splitting the EPS climate score shows the one place support does rise with own CSCC: off-budget deployment support (renewable trading schemes, solar and wind support), +0.2 to +0.4 SD in all four specs, while carbon prices fall. In the full sample this split survives 2015–2020 and 2010–2020 averages, extra controls (EU membership, CO2 per capita, abatement cost), the Chiani et al. national SCCs and 432 of all 486 Ricke et al. configurations. The exceptions are damage functions that concentrate damages in poor countries (section 6b). Without the US, China and India it survives only for size-driven damages measures (population, BHM long-run, Chiani) with controls, so it is better read as a large-economy effect than a damages effect.
+6. **Green technology support:** green spending doesn't rise with own CSCC in specs 1, 3 or 4 on any measure (World Bank program counts, OECD EPS R&D scores, IEA public energy RD&D, IEA clean-energy spending commitments). Larger economies spend more in total, which spec 2, a near-proxy for GDP, picks up. Relative to GDP, spending *falls* with own CSCC in specs 1, 3 and 4 (ρ ≈ −0.3 to −0.6), mostly because richer countries spend more and have lower CSCCs; controlling for GDP per capita leaves rank correlations of about −0.3 to −0.4. Splitting the EPS climate score shows the one place support does rise with own CSCC: off-budget deployment support (renewable trading schemes, solar and wind support), +0.2 to +0.4 SD in all four specs, while carbon prices fall. In the full sample this split survives 2015–2020 and 2010–2020 averages, extra controls (EU membership, CO2 per capita, abatement cost), the Chiani et al. national SCCs and 444 of all 486 Ricke et al. configurations. The exceptions are damage functions that concentrate damages in poor countries (section 6b). Without the US, China and India it survives only for size-driven damages measures (population, BHM long-run, Chiani) with controls, so it is better read as a large-economy effect than a damages effect.
 
 7. **Kitchen sink:** with a size measure (own CSCC or population, one at a time, since population is largely a proxy for own CSCC), corruption, democracy, inequality, 1995 fossil-fuel assets, land area and GDP per capita included, income is the strongest predictor of carbon pricing and policy stringency. Inequality lowers carbon prices, robustly. Democracy predicts *whether* a country prices carbon, and corruption predicts how high the OECD rate is. Own CSCC is negative only because of the US, China and India, population predicts EPS stringency (through non-price support) but not carbon prices, and 1995 fossil-fuel assets have no effect (the one exception is Norway). Controlling for EPS stringency on local air pollution, where a country keeps all the benefits, leaves the negative CSCC coefficients on carbon prices in place and weakens the inequality effect. The stringency of national ambient air quality standards (WHO database) predicts none of the outcomes and changes nothing. Whether a country prices carbon at all and how high are different processes: a Tobit model is rejected against a double hurdle, and democracy is the only robust predictor of pricing at all.
 
-8. **Timing of adoption:** own CSCC doesn't speed up the first adoption of a carbon price. Income is by far the strongest predictor of when a country adopts (hazard ratio 3–13 per SD), democracies adopt earlier (hazard ratio about 3–6), and more populous countries adopt earlier (hazard ratio 1.4–2.0).
+8. **Timing of adoption:** own CSCC doesn't speed up the first adoption of a carbon price. Income is by far the strongest predictor of when a country adopts (hazard ratio 3–13 per SD), democracies adopt earlier (hazard ratio about 3–6), and more populous countries adopt earlier (hazard ratio 1.4–1.9, significant in all but one model).
 
 Overall, observed policy sits well below the cooperative benchmark and doesn't track own CSCC the way a Nash model predicts. The cross-country variation that does exist is mostly about income and size. Large countries favour renewables support over carbon prices.
 
@@ -48,6 +48,7 @@ Overall, observed policy sits well below the cooperative benchmark and doesn't t
 | Fossil fuel rents | WDI bulk CSVs (World Bank "Download CSV") for oil [`NY.GDP.PETR.RT.ZS`](https://data.worldbank.org/indicator/NY.GDP.PETR.RT.ZS), natural gas [`NY.GDP.NGAS.RT.ZS`](https://data.worldbank.org/indicator/NY.GDP.NGAS.RT.ZS) and coal [`NY.GDP.COAL.RT.ZS`](https://data.worldbank.org/indicator/NY.GDP.COAL.RT.ZS) rents, see below | `input/fossil_rents/API_NY.GDP.{PETR,NGAS,COAL}.RT.ZS_DS2_*.csv` |
 | Fossil fuel subsoil assets | World Bank Data360 [Changing Wealth of Nations](https://data360.worldbank.org/en/dataset/WB_CWON) dataset, full CSV download (uses `WB_CWON_SAOI`, `WB_CWON_SAGA`, `WB_CWON_SACO`), see below | `input/fossil_rents/WB_CWON.csv` |
 | Gini, land area, GDP per capita (constant), trade (% of GDP), corruption, democracy | Downloaded by `python fetch_kitchen_sink_inputs.py`: WB API (`SI.POV.GINI`, [`AG.LND.TOTL.K2`](https://data.worldbank.org/indicator/AG.LND.TOTL.K2), `NY.GDP.PCAP.KD`, [`NE.TRD.GNFS.ZS`](https://data.worldbank.org/indicator/NE.TRD.GNFS.ZS)) and the V-Dem political corruption (`v2x_corr`) and electoral democracy (`v2x_polyarchy`) indices via Our World in Data ([corruption](https://ourworldindata.org/grapher/political-corruption-index), [democracy](https://ourworldindata.org/grapher/electoral-democracy-index)) | `input/kitchen_sink/wb_indicators.csv`, `input/kitchen_sink/vdem_corruption.csv`, `input/kitchen_sink/vdem_democracy.csv` |
+| GHG embodied in exports, exports (US$) | Downloaded by `python fetch_export_carbon.py`: OECD [Greenhouse Gas Footprints 2025](https://www.oecd.org/en/data/datasets/greenhouse-gas-footprint-indicators.html), emissions embodied in bilateral trade (SDMX `OECD.STI.PIE`, `DSD_ICIO_GHG_TRADE_2025`; exports of all products to the world, t CO2e, 76 countries, 1995–2022), and WB `NE.EXP.GNFS.CD` | `input/export_carbon/` |
 | World Bank WDI population and GDP per capita | `WB_WDI_SP_POP_TOTL`, `WB_WDI_NY_GDP_PCAP_CD` | `input/wb_controls/pop_gdp_2015_2025.csv` |
 | OECD Environmental Policy Stringency (EPS) | [OECD data explorer](https://data-explorer.oecd.org/vis?lc=en&df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EPS%40DF_EPS&df[ag]=OECD.ECO.MAD&dq=.A..&pd=,&to[TIME_PERIOD]=false&vw=tb), see below | `input/policy_stringency/oecd_eps.csv` |
 | WHO Air Quality Standards (3rd edition, Jan 2026) | [WHO Air Quality Standards database](https://www.who.int/tools/air-quality-standards), microdata via the request form on that page; one cross-section | `input/local_air/aqs_clean_v2.3_webpage.csv` |
@@ -101,7 +102,12 @@ First run `gams extract_macc.gms`, `python generate_eps_stringency.py` (the do-f
 | EPS carbon price vs non-price support | `regress_eps_price_split.py` | `output/regressions/eps_price_split_regressions.csv` |
 | Price / non-price sensitivity | `regress_eps_price_split_sensitivity.py` | `output/regressions/eps_price_split_sensitivity.csv` |
 | Size gradient by 5-year period | `regress_eps_period_gradient.py` | `output/regressions/eps_period_gradient.csv` |
-| Subsidy vs tax slides (predictions 1 and 2) | `slides_subsidy_tax/make_slides.py` | `slides_subsidy_tax/figures/*.pdf`, `slides_subsidy_tax/empirics.tex` (beamer frames to `\input`; need `booktabs` and the deck's `\deriv` macro) |
+| Subsidy vs tax slides, part 3 evidence (size and subsidy share; tax and subsidy damage gradients, with Dolphin prices for taxes; holding market size constant; learning extension as backup frames). Run after `regress_pred1_periods.py` and `fetch_patents.py` | `slides_subsidy_tax/make_slides.py` | `slides_subsidy_tax/figures/*.pdf`, `slides_subsidy_tax/empirics.tex`, `slides_subsidy_tax/empirics_backup.tex` (beamer frames to `\input`; need `booktabs` and the deck's `\deriv` macro) |
+| Prediction 1 by subsidy type (R&D vs deployment) | `regress_subsidy_tax_split.py` | `output/regressions/subsidy_tax_split.csv` |
+| Prediction 1 with EU, trade openness and export carbon controls | `regress_pred1_controls.py` | `output/regressions/pred1_controls.csv` |
+| Population hump tests: taxes, subsidies, subsidy / tax ratios, entry vs. how much (section 15). Run after `fetch_cpl_rdd.py` and `fetch_patents.py` | `regress_population_hump.py` | `output/regressions/population_hump.csv`, `output/regressions/population_hump_probit.csv`, `output/regressions/population_hump_one_control.csv` |
+| Total vs per capita damages (section 13) | `regress_damages_total_vs_pc.py` | `output/regressions/damages_total_vs_pc.csv`, `output/regressions/damages_total_vs_pc_diagnostics.csv` |
+| Carbon price vs population, hump test (section 14) | `plot_carbon_price_population.py` | `output/regressions/carbon_price_population.csv`, `output/charts/carbon_price_population.{pdf,png}` |
 | EPS pillars and instruments | `regress_eps_subindex.py` | `output/regressions/eps_subindex_regressions.csv`, `output/regressions/eps_subindex_decomposition.csv` |
 | Price / non-price clusters | `generate_eps_clusters.py` | `output/data/eps_clusters.csv`, `output/data/eps_cluster_centroids.csv`, `output/regressions/eps_cluster_diagnostics.csv` |
 | Tobit vs double hurdle (Dolphin price) | `regress_dolphin_hurdle.py` | `output/regressions/dolphin_hurdle_regressions.csv`, `output/regressions/dolphin_hurdle_lr_tests.csv` |
@@ -240,7 +246,7 @@ The `eu_bloc` sample in `report_regression_coeffs.py` replaces the EU27 members 
 |---|---|---|---|
 | Policy density | +6.9 policies\*\*\* (R² 0.26) | 43 | +14.1, p = 0.06 |
 | Policy stringency | ≈ 0 (p = 0.94) | 41 | −0.11, p = 0.07 |
-| Dolphin carbon price | −$0.29/t\*\*\* (R² 0.004) | 165 | −1.28, p = 0.07 |
+| Dolphin carbon price | −$0.30/t\*\*\* (R² 0.004) | 168 | −1.32, p = 0.06 |
 
 Larger countries have more climate policies but not more stringent ones or higher carbon prices, so policy density partly measures economy size.
 
@@ -285,28 +291,28 @@ The positive population link with density-implied prices comes from China and In
 | Measure | What it covers | n (all / Europe / non-Europe) |
 |---|---|---|
 | OECD effective carbon rate | €/tCO2e, 2021; carbon taxes, ETS **and fuel excise** | 72 / 27 / 45 |
-| Dolphin & Merkle | $/tCO2e, 2020; explicit carbon pricing only | 165 / 29 / 136 |
+| Dolphin & Merkle | $/tCO2e, 2020; explicit carbon pricing only | 168 / 30 / 138 |
 | EPS `eps_carbon_price` | 0–6 score, 2020; CO2 tax and CO2 ETS | 40 / 24 / 16 |
 
-The measures agree with each other mostly through the Europe vs rest-of-world gap. Correlations with `eps_carbon_price` are 0.72 for OECD and 0.86 for Dolphin overall. Within Europe and outside Europe, OECD falls to about 0.3 (it tracks fuel taxes), while Dolphin stays at 0.80–0.88.
+The measures agree with each other mostly through the Europe vs rest-of-world gap. Correlations with `eps_carbon_price` are 0.72 for OECD and 0.85 for Dolphin overall. Within Europe and outside Europe, OECD falls to about 0.3 (it tracks fuel taxes), while Dolphin stays at 0.80–0.88.
 
 Partial Spearman ρ with own CSCC, controlling for GDP per capita (no-control value in brackets):
 
 | Region | Measure | Spec 1 | Spec 2 | Spec 3 | Spec 4 |
 |---|---|---|---|---|---|
 | All | OECD | −0.32\*\*\* [−0.53\*\*\*] | −0.36\*\*\* [−0.04] | −0.31\*\*\* [−0.54\*\*\*] | −0.28\*\* [−0.56\*\*\*] |
-| | Dolphin | −0.41\*\*\* [−0.43\*\*\*] | +0.14\* [+0.40\*\*\*] | −0.38\*\*\* [−0.44\*\*\*] | −0.28\*\*\* [−0.44\*\*\*] |
+| | Dolphin | −0.41\*\*\* [−0.44\*\*\*] | +0.15\* [+0.41\*\*\*] | −0.37\*\*\* [−0.45\*\*\*] | −0.28\*\*\* [−0.45\*\*\*] |
 | | EPS | −0.46\*\*\* [−0.57\*\*\*] | −0.38\*\* [−0.45\*\*\*] | −0.42\*\*\* [−0.52\*\*\*] | −0.46\*\*\* [−0.57\*\*\*] |
 | Europe | OECD | −0.03 [−0.24] | +0.18 [+0.23] | −0.01 [−0.23] | +0.02 [−0.20] |
-| | Dolphin | −0.25 [−0.37\*\*] | +0.23 [+0.30] | −0.29 [−0.39\*\*] | −0.30 [−0.40\*\*] |
+| | Dolphin | −0.26 [−0.39\*\*] | +0.23 [+0.30] | −0.30 [−0.41\*\*] | −0.31 [−0.41\*\*] |
 | | EPS | −0.07 [−0.19] | −0.03 [−0.04] | −0.07 [−0.18] | −0.13 [−0.23] |
 | Non-Europe | OECD | −0.18 [−0.15] | −0.26\* [−0.02] | −0.20 [−0.20] | −0.19 [−0.25] |
-| | Dolphin | −0.07 [−0.01] | +0.28\*\*\* [+0.39\*\*\*] | −0.05 [−0.02] | +0.05 [−0.00] |
-| | EPS | −0.27 [−0.33] | −0.05 [−0.03] | −0.25 [−0.35] | −0.19 [−0.30] |
+| | Dolphin | −0.06 [−0.01] | +0.29\*\*\* [+0.39\*\*\*] | −0.04 [−0.02] | +0.05 [+0.00] |
+| | EPS | −0.27 [−0.33] | −0.05 [−0.03] | −0.29 [−0.35] | −0.19 [−0.30] |
 
 - **All countries:** the negative relationship survives the GDP per capita control on every measure. On ranks it's −0.28 to −0.46 in specs 1, 3 and 4. The OECD Pearson slopes in specs 1, 3 and 4 lose significance with the control, but spec 2 strengthens (−0.38\*\*\*, as the OECD rate and spec-2 CSCC are both high in rich countries).
-- **Within Europe:** nothing survives the control. Europe's spec-1 CSCCs span only −5 to +3.4 $/t. The one remaining signal is Dolphin spec 4 in Pearson terms (partial r = −0.49\*\*\*), driven by the Nordics' negative CSCCs and $58–66/t carbon taxes.
-- **Outside Europe:** essentially zero in specs 1, 3 and 4. Spec 2 splits: Dolphin is positive in ranks (+0.28\*\*\*, many poor countries with low CSCC and no price) while OECD is negative (−0.26\*). The US, China and India, with high CSCCs and little carbon pricing, pull it negative.
+- **Within Europe:** nothing survives the control. Europe's spec-1 CSCCs span only −5 to +3.4 $/t. The one remaining signal is Dolphin spec 4 in Pearson terms (partial r = −0.50\*\*\*), driven by the Nordics' negative CSCCs and $58–66/t carbon taxes.
+- **Outside Europe:** essentially zero in specs 1, 3 and 4. Spec 2 splits: Dolphin is positive in ranks (+0.29\*\*\*, many poor countries with low CSCC and no price) while OECD is negative (−0.26\*). The US, China and India, with high CSCCs and little carbon pricing, pull it negative.
 - **Overall:** the negative full-sample result is mostly a between-region contrast that GDP per capita doesn't fully absorb. No region or measure shows the positive own-CSCC → carbon price link a Nash model predicts.
 
 ## 6. OECD EPS climate policy stringency
@@ -356,42 +362,42 @@ No spec rises significantly with Nash or cooperative abatement. Explicit carbon 
 
 The non-price instruments are renewable trading schemes (`TRADESCH_RENEW`, green certificates and portfolio standards), low-carbon public R&D (`RD_SUB`, scored by size relative to GDP; the EPS R&D score of section 9) and solar and wind support (`FIT_SOLAR`, `FIT_WIND`, averaged here as `eps_fit`).
 
-**Standardised coefficients, full sample (n = 40; 39 with kitchen-sink controls):**
+**Standardised coefficients, full sample (n = 40):**
 
 | Outcome | Controls | Spec 1 | Spec 2 | Spec 3 | Spec 4 | Pop share |
 |---|---|---|---|---|---|---|
 | EPS climate | none | −0.10 | −0.02 | −0.06 | −0.00 | −0.10 |
-| | kitchen sink | +0.11\*\* | +0.12 | +0.11\*\* | +0.13\*\* | +0.21\*\* |
+| | kitchen sink | +0.11\*\* | +0.14 | +0.10\*\* | +0.12\*\* | +0.21\*\* |
 | Carbon price part | none | −0.37\*\*\* | −0.27\*\* | −0.31\*\*\* | −0.25 | −0.34\*\*\* |
 | | GDP per capita | −0.26\*\* | −0.28\*\*\* | −0.19\* | −0.15 | −0.20\*\* |
-| | kitchen sink | −0.15\*\*\* | −0.15\* | −0.14\*\*\* | −0.14\*\*\* | −0.07 |
+| | kitchen sink | −0.15\*\*\* | −0.14\* | −0.15\*\*\* | −0.14\*\*\* | −0.07 |
 | Non-price part | none | +0.22\*\* | +0.24\*\*\* | +0.22\*\*\* | +0.21\* | +0.13 |
 | | GDP per capita | +0.32\*\*\* | +0.23\*\*\* | +0.33\*\*\* | +0.30\*\*\* | +0.28 |
-| | kitchen sink | +0.35\*\*\* | +0.29\*\* | +0.36\*\*\* | +0.35\*\*\* | +0.35\* |
-| Renewable trading | kitchen sink | +0.38\*\*\* | +0.24\* | +0.39\*\*\* | +0.35\*\*\* | +0.28 |
+| | kitchen sink | +0.35\*\*\* | +0.30\*\* | +0.35\*\*\* | +0.34\*\*\* | +0.35\* |
+| Renewable trading | kitchen sink | +0.38\*\*\* | +0.25\* | +0.39\*\*\* | +0.35\*\*\* | +0.28 |
 | Low-carbon R&D | none | −0.24\*\* | −0.02 | −0.24\*\*\* | −0.22 | −0.29\*\*\* |
-| | kitchen sink | −0.05 | +0.08 | −0.07 | −0.04 | +0.06 |
-| Solar/wind support | kitchen sink | +0.15\*\*\* | +0.16\* | +0.15\*\*\* | +0.19\*\*\* | +0.25\*\*\* |
+| | kitchen sink | −0.05 | +0.09 | −0.07 | −0.04 | +0.06 |
+| Solar/wind support | kitchen sink | +0.15\*\*\* | +0.16\* | +0.14\*\*\* | +0.18\*\*\* | +0.24\*\*\* |
 
-**Without the US, China and India (n = 37; 36 with kitchen-sink controls):**
+**Without the US, China and India (n = 37):**
 
 | Outcome | Controls | Spec 1 | Spec 2 | Spec 3 | Spec 4 | Pop share |
 |---|---|---|---|---|---|---|
 | Carbon price part | none | −0.35\*\* | −0.34\*\* | −0.32\*\* | −0.05 | −0.49\*\*\* |
-| | kitchen sink | −0.19 | −0.08 | −0.19 | −0.39\* | −0.16 |
+| | kitchen sink | −0.20 | −0.05 | −0.20 | −0.40\* | −0.15 |
 | Non-price part | none | −0.20 | +0.05 | −0.21 | +0.03 | −0.14 |
 | | GDP per capita | −0.09 | +0.16 | −0.11 | +0.04 | +0.07 |
-| | kitchen sink | +0.13 | +0.31\* | +0.08 | +0.52\* | +0.44\*\* |
-| Low-carbon R&D | kitchen sink | −0.23 | +0.42\*\*\* | −0.31\* | −0.36 | +0.26 |
-| Solar/wind support | kitchen sink | +0.01 | +0.28\* | +0.04 | +0.30 | +0.51\*\*\* |
+| | kitchen sink | +0.12 | +0.34\* | +0.06 | +0.50\* | +0.45\*\* |
+| Low-carbon R&D | kitchen sink | −0.23 | +0.44\*\*\* | −0.32\* | −0.37\* | +0.27 |
+| Solar/wind support | kitchen sink | +0.01 | +0.30\*\* | +0.02 | +0.29 | +0.51\*\*\* |
 
 **Findings:**
 - **Carbon prices fall with size and own CSCC; non-price support rises.** In the full sample the price part is negative for every size or damages measure and control set (20 of 30 significant across both samples), and the non-price part is positive in all 15 full-sample regressions (13 significant). The two cancel in `eps_climate`, which is why it is flat without controls and turns positive only once the controls absorb part of the price side (section 10).
 - **The non-price effect is deployment support, not R&D.** Renewable trading schemes and solar/wind support carry it. Low-carbon R&D, the EPS measure in section 9, is negative without controls and ≈ 0 with them. Deployment support is largely financed by electricity consumers rather than budgets, so this doesn't conflict with section 9's finding that public green spending relative to GDP doesn't rise with own CSCC.
-- **Without the US, China and India, the damages effect goes.** Without controls, every non-price coefficient is ≈ 0 or negative. With the kitchen-sink controls it is positive only for the size-like measures: spec 2 (+0.31, p < 0.1; rank correlation 0.93 with log GDP), spec 4 (+0.52, p < 0.1) and population share (+0.44, p < 0.05). Specs 1 and 3 are ≈ 0. So the positive non-price association is driven by the three largest countries or by size, not by own damages.
+- **Without the US, China and India, the damages effect goes.** Without controls, every non-price coefficient is ≈ 0 or negative. With the kitchen-sink controls it is positive only for the size-like measures: spec 2 (+0.34, p < 0.1; rank correlation 0.93 with log GDP), spec 4 (+0.50, p < 0.1) and population share (+0.45, p < 0.05). Specs 1 and 3 are ≈ 0. So the positive non-price association is driven by the three largest countries or by size, not by own damages.
 - **Carbon prices never rise with size or own CSCC** in any spec, sample or control set.
 
-**Caveats:** 40 mostly OECD countries; up to 8 parameters on 36 observations with the kitchen-sink controls; EPS scores are ordinal 0–6 policy-design scores, not spending or effective prices.
+**Caveats:** 40 mostly OECD countries; up to 8 parameters on 37 observations with the kitchen-sink controls; EPS scores are ordinal 0–6 policy-design scores, not spending or effective prices.
 
 ### 6b. Sensitivity of the price / non-price split
 
@@ -403,60 +409,60 @@ The non-price instruments are renewable trading schemes (`TRADESCH_RENEW`, green
 |---|---|---|---|---|---|---|---|
 | Carbon price part | none | 2015–2020 | −0.32\*\*\* | −0.22\*\* | −0.27\*\*\* | −0.22 | −0.30\*\*\* |
 | | | 2010–2020 | −0.31\*\*\* | −0.22\*\* | −0.26\*\*\* | −0.22 | −0.30\*\*\* |
-| | kitchen sink | 2015–2020 | −0.13\*\*\* | −0.13 | −0.12\*\*\* | −0.11\*\* | −0.03 |
+| | kitchen sink | 2015–2020 | −0.13\*\*\* | −0.13 | −0.13\*\*\* | −0.11\*\* | −0.03 |
 | | | 2010–2020 | −0.12\*\* | −0.15\* | −0.12\*\*\* | −0.10\* | −0.05 |
 | Non-price part | none | 2015–2020 | +0.16 | +0.21\*\*\* | +0.16\*\* | +0.17 | +0.07 |
 | | | 2010–2020 | +0.09 | +0.19\*\* | +0.09 | +0.10 | −0.01 |
-| | kitchen sink | 2015–2020 | +0.32\*\*\* | +0.29\*\* | +0.31\*\*\* | +0.31\*\*\* | +0.32\* |
-| | | 2010–2020 | +0.28\*\*\* | +0.31\*\*\* | +0.27\*\*\* | +0.27\*\*\* | +0.27\* |
+| | kitchen sink | 2015–2020 | +0.31\*\*\* | +0.30\*\* | +0.30\*\*\* | +0.30\*\*\* | +0.32\* |
+| | | 2010–2020 | +0.27\*\*\* | +0.31\*\*\* | +0.26\*\*\* | +0.27\*\*\* | +0.27\* |
 
 - **2015–2020:** the main finding holds in all 15 full-sample regressions per outcome (11 of 15 significant for each part).
 - **2010–2020:** the price part is negative in all 15 (11 significant). The non-price part is positive in 14 of 15 (10 significant). The exception is population share without controls (−0.01). Without controls the non-price coefficients are smaller than for 2020 (+0.09 to +0.19), consistent with large countries adding non-price support over the decade. With GDP per capita or kitchen-sink controls they are close to the 2020 values (+0.15 to +0.31).
-- **Without the US, China and India:** as in 6a, the price part stays negative in all 15 regressions for both averages (significant in 6 for 2010–2020, mostly without controls). The non-price part is positive only with the kitchen-sink controls, and significant only for spec 2 and population share (+0.31 to +0.40). For specs 1 and 3 it is ≈ 0 (−0.03 to +0.11).
+- **Without the US, China and India:** as in 6a, the price part stays negative in all 15 regressions for 2010–2020 (significant in 6, mostly without controls) and in 14 of 15 for 2015–2020 (spec 2 with kitchen-sink controls is +0.02). The non-price part is significantly positive only with the kitchen-sink controls, and only for spec 2 and population share (+0.34 to +0.41). For specs 1 and 3 it is ≈ 0 (−0.05 to +0.10).
 
-**B. Further controls.** On top of the six kitchen-sink controls, one at a time and then all together: EU membership in 2020 (EU27; the UK left in January 2020), log territorial CO2 per capita in 2020 (OWID), and the RICE50x MAC curve slope *a* (abatement cost). n = 39 (36 without the US, China and India); with all three, 10 parameters.
-
-| Outcome | Added to kitchen sink | Spec 1 | Spec 2 | Spec 3 | Spec 4 | Pop share |
-|---|---|---|---|---|---|---|
-| Carbon price part | EU member | −0.14\*\*\* | −0.15\* | −0.13\*\* | −0.13\*\* | −0.05 |
-| | log CO2 per capita | −0.35\*\*\* | −0.19\*\* | −0.35\*\*\* | −0.32\*\*\* | −0.34\*\* |
-| | MAC slope | −0.16\*\*\* | −0.16\*\* | −0.15\*\*\* | −0.14\*\*\* | −0.07 |
-| | all three | −0.34\*\*\* | −0.17\* | −0.36\*\*\* | −0.32\*\*\* | −0.33\*\* |
-| Non-price part | EU member | +0.33\*\*\* | +0.29\*\* | +0.33\*\*\* | +0.32\*\*\* | +0.31 |
-| | log CO2 per capita | +0.35\*\*\* | +0.28\*\* | +0.36\*\*\* | +0.34\*\* | +0.32 |
-| | MAC slope | +0.36\*\*\* | +0.30\*\* | +0.36\*\*\* | +0.35\*\*\* | +0.36\* |
-| | all three | +0.32\*\*\* | +0.28\*\* | +0.32\*\* | +0.30\*\* | +0.27 |
-
-The main finding holds in all 20 full-sample regressions per outcome. Controlling for CO2 per capita roughly doubles the negative price coefficient (to −0.19 to −0.35): high-emitting countries price carbon less, and they also have higher CSCCs and populations. Without the US, China and India, the price part stays negative in all 20 (significant in 9, mostly with CO2 per capita in), and the non-price part is positive in all 20 but significant only for spec 2, spec 4 and population share (+0.31 to +0.51 where significant); for specs 1 and 3 it is +0.03 to +0.13.
-
-**B2. Trade openness.** Leakage runs through trade, so openness could drive both halves: open economies lose more to leakage from carbon prices, and subsidies don't raise their producers' costs. On top of the six kitchen-sink controls (not in "all three" above): real openness, trade in US$ as a % of PPP GDP (World Bank, mean 2015–2019; section 10), and its log as a robustness check. n = 39 (36).
+**B. Further controls.** On top of the six kitchen-sink controls, one at a time and then all together: EU membership in 2020 (EU27; the UK left in January 2020), log territorial CO2 per capita in 2020 (OWID), and the RICE50x MAC curve slope *a* (abatement cost). n = 40 (37 without the US, China and India); with all three, 10 parameters.
 
 | Outcome | Added to kitchen sink | Spec 1 | Spec 2 | Spec 3 | Spec 4 | Pop share |
 |---|---|---|---|---|---|---|
-| Carbon price part | none (main) | −0.15\*\*\* | −0.15\* | −0.14\*\*\* | −0.14\*\*\* | −0.07 |
-| | real openness | −0.19\*\*\* | −0.23\*\* | −0.17\*\*\* | −0.17\*\* | −0.10 |
-| | log real openness | −0.19\*\* | −0.18 | −0.18\* | −0.17\* | −0.08 |
-| Non-price part | none (main) | +0.35\*\*\* | +0.29\*\* | +0.36\*\*\* | +0.35\*\*\* | +0.35\* |
-| | real openness | +0.31\*\*\* | +0.21 | +0.32\*\*\* | +0.31\*\*\* | +0.31 |
-| | log real openness | +0.18 | +0.10 | +0.20\*\* | +0.18 | +0.12 |
+| Carbon price part | EU member | −0.14\*\* | −0.14\* | −0.13\*\* | −0.12\* | −0.04 |
+| | log CO2 per capita | −0.35\*\*\* | −0.18\*\* | −0.36\*\*\* | −0.32\*\*\* | −0.34\*\* |
+| | MAC slope | −0.16\*\*\* | −0.16\* | −0.15\*\*\* | −0.14\*\*\* | −0.08 |
+| | all three | −0.33\*\*\* | −0.16\* | −0.34\*\*\* | −0.30\*\*\* | −0.32\*\* |
+| Non-price part | EU member | +0.34\*\*\* | +0.30\*\* | +0.34\*\*\* | +0.33\*\*\* | +0.33 |
+| | log CO2 per capita | +0.34\*\*\* | +0.28\*\* | +0.35\*\*\* | +0.33\*\* | +0.32 |
+| | MAC slope | +0.35\*\*\* | +0.30\*\* | +0.35\*\*\* | +0.35\*\*\* | +0.35\* |
+| | all three | +0.33\*\* | +0.29\*\* | +0.33\*\* | +0.32\*\* | +0.30 |
 
-Without the US, China and India (n = 36):
+The main finding holds in all 20 full-sample regressions per outcome. Controlling for CO2 per capita roughly doubles the negative price coefficient (to −0.18 to −0.36): high-emitting countries price carbon less, and they also have higher CSCCs and populations. Without the US, China and India, the price part stays negative in 19 of 20 (significant in 9, mostly with CO2 per capita in; spec 2 with all three is +0.02), and the non-price part is positive in all 20 but significant only for spec 2, spec 4 and population share (+0.33 to +0.50 where significant); for specs 1 and 3 it is +0.02 to +0.12.
+
+**B2. Trade openness.** Leakage runs through trade, so openness could drive both halves: open economies lose more to leakage from carbon prices, and subsidies don't raise their producers' costs. On top of the six kitchen-sink controls (not in "all three" above): real openness, trade in US$ as a % of PPP GDP (World Bank, mean 2015–2019; section 10), and its log as a robustness check. n = 40 (37).
 
 | Outcome | Added to kitchen sink | Spec 1 | Spec 2 | Spec 3 | Spec 4 | Pop share |
 |---|---|---|---|---|---|---|
-| Carbon price part | none (main) | −0.19 | −0.08 | −0.19 | −0.39\* | −0.16 |
-| | real openness | −0.23 | −0.26 | −0.20 | −0.48\* | −0.32 |
-| | log real openness | −0.23 | −0.18 | −0.22 | −0.47\* | −0.47 |
-| Non-price part | none (main) | +0.13 | +0.31\* | +0.08 | +0.52\* | +0.44\*\* |
-| | real openness | +0.10 | +0.25 | +0.07 | +0.46 | +0.37 |
-| | log real openness | +0.02 | +0.15 | −0.01 | +0.37 | +0.23 |
+| Carbon price part | none (main) | −0.15\*\*\* | −0.14\* | −0.15\*\*\* | −0.14\*\*\* | −0.07 |
+| | real openness | −0.19\*\*\* | −0.21\* | −0.17\*\*\* | −0.17\*\* | −0.09 |
+| | log real openness | −0.18\*\* | −0.15 | −0.16\* | −0.15\* | −0.06 |
+| Non-price part | none (main) | +0.35\*\*\* | +0.30\*\* | +0.35\*\*\* | +0.34\*\*\* | +0.35\* |
+| | real openness | +0.31\*\*\* | +0.24 | +0.32\*\*\* | +0.31\*\*\* | +0.31 |
+| | log real openness | +0.21\* | +0.14 | +0.21\*\* | +0.21 | +0.16 |
 
-The openness coefficient itself, across the five size/damages measures: on the price part −0.26 to −0.36 (insignificant; −0.37 to −0.56 without the US, China and India, significant in 4/5), on the non-price part −0.35 to −0.41 (insignificant). In logs it is ≈ 0 on the price part (−0.02 to −0.16) and −0.66 to −0.77 (p < 0.05 in 5/5) on the non-price part.
+Without the US, China and India (n = 37):
 
-- **The carbon price side gets stronger.** Holding real openness fixed, the negative price coefficient grows by a quarter to a half (−0.14/−0.15 → −0.17 to −0.23, all significant). Without the US, China and India, population share goes from −0.16 to −0.32 and spec 2 from −0.08 to −0.26 (both insignificant).
-- **The non-price side survives the level for damages.** Specs 1, 3 and 4 barely move (+0.31 to +0.32, p < 0.01); spec 2 (+0.29\*\* → +0.21) and population share (+0.35\* → +0.31) lose significance. Without the US, China and India nothing on the non-price side is significant, as before for specs 1 and 3, but now also for population share (+0.44\*\* → +0.37) and spec 4.
-- **In logs, openness takes over the non-price result.** Less open economies use more non-price support (−0.66 to −0.77 SD, p < 0.05), the non-price coefficient roughly halves (+0.10 to +0.20) and stays significant only for spec 3. The level and the log differ because the log spreads out the closed large economies (India 13%, Indonesia 14%, Brazil 16%, China 22%) and compresses Luxembourg and Ireland. Dropping Luxembourg and Ireland instead (n = 37), the level gives price coefficients of −0.14 to −0.21 (p < 0.1 or better, except population share −0.06) and non-price +0.29 to +0.31 (p < 0.05 for specs 1, 3, 4; spec 2 +0.19 and population +0.29 insignificant), with openness itself ≈ 0 on price and −0.33 to −0.39 (insignificant) on non-price.
-- **Caveat: openness and size overlap.** In the 39-country sample real openness rank-correlates −0.84 with population share, −0.50 with spec 1 CSCC, −0.69 with spec 2 and +0.74 with GDP per capita: big economies trade less relative to GDP mechanically. The level hides this (Pearson −0.32 with population share) because Luxembourg and Ireland dominate its variance. With 39 countries the data can't fully separate "large" from "closed"; a geography-based instrument for openness (Frankel & Romer 1999) would.
+| Outcome | Added to kitchen sink | Spec 1 | Spec 2 | Spec 3 | Spec 4 | Pop share |
+|---|---|---|---|---|---|---|
+| Carbon price part | none (main) | −0.20 | −0.05 | −0.20 | −0.40\* | −0.15 |
+| | real openness | −0.23 | −0.19 | −0.22 | −0.48\*\* | −0.29 |
+| | log real openness | −0.22 | −0.10 | −0.22 | −0.46\* | −0.36 |
+| Non-price part | none (main) | +0.12 | +0.34\* | +0.06 | +0.50\* | +0.45\*\* |
+| | real openness | +0.09 | +0.31 | +0.05 | +0.45 | +0.41\* |
+| | log real openness | +0.03 | +0.25 | −0.02 | +0.38 | +0.34 |
+
+The openness coefficient itself, across the five size/damages measures: on the price part −0.22 to −0.30 (insignificant; −0.33 to −0.45 without the US, China and India, significant in 2/5), on the non-price part −0.30 to −0.35 (insignificant). In logs it is ≈ 0 on the price part (−0.09 to +0.04) and −0.56 to −0.66 (p < 0.1 in 5/5) on the non-price part.
+
+- **The carbon price side gets stronger.** Holding real openness fixed, the negative price coefficient on own CSCC grows by up to a half (−0.14/−0.15 → −0.17 to −0.21, all significant). Without the US, China and India, population share goes from −0.15 to −0.29 and spec 2 from −0.05 to −0.19 (both insignificant).
+- **The non-price side survives the level for damages.** Specs 1, 3 and 4 barely move (+0.31 to +0.32, p < 0.01); spec 2 (+0.30\*\* → +0.24) and population share (+0.35\* → +0.31) lose significance. Without the US, China and India only population share stays significant (+0.45\*\* → +0.41\*); spec 2 and spec 4 lose it, and specs 1 and 3 stay ≈ 0.
+- **In logs, openness takes over the non-price result.** Less open economies use more non-price support (−0.56 to −0.66 SD, p < 0.1), the non-price coefficient shrinks by about 40% (+0.14 to +0.21) and stays significant only for specs 1 and 3. The level and the log differ because the log spreads out the closed large economies (India 13%, Indonesia 14%, Brazil 16%, China 22%) and compresses Luxembourg and Ireland. Dropping Luxembourg and Ireland instead (n = 38), the level gives price coefficients of −0.14 to −0.19 (p < 0.1 or better for specs 1, 3 and 4; spec 2 −0.19, p = 0.11; population share −0.05) and non-price +0.30 to +0.31 (p < 0.05 for specs 1, 3, 4; spec 2 +0.22 and population +0.30 insignificant), with openness itself ≈ 0 on price and −0.26 to −0.31 (insignificant) on non-price.
+- **Caveat: openness and size overlap.** In the 40-country sample real openness rank-correlates −0.81 with population share, −0.52 with spec 1 CSCC, −0.66 with spec 2 and +0.73 with GDP per capita: big economies trade less relative to GDP mechanically. The level hides this (Pearson −0.32 with population share) because Luxembourg and Ireland dominate its variance. With 40 countries the data can't fully separate "large" from "closed"; a geography-based instrument for openness (Frankel & Romer 1999) would.
 
 **C. Chiani et al. (2026) national SCCs.** Six 2020 measures: RICE50+ and WITCH, each at 2%, 2.5% and 3% discounting. The discount rate barely changes country rankings, so the three rates give near-identical coefficients within each model. Ranges across the six:
 
@@ -464,12 +470,12 @@ The openness coefficient itself, across the five size/damages measures: on the p
 |---|---|---|---|
 | Full | none | −0.32 to −0.40 (6/6 significant) | +0.13 to +0.33 (3/6) |
 | | GDP per capita | −0.29 to −0.32 (6/6) | +0.21 to +0.33 (5/6) |
-| | kitchen sink | −0.11 to −0.23 (3/6) | +0.30 to +0.44 (5/6) |
+| | kitchen sink | −0.10 to −0.23 (3/6) | +0.31 to +0.44 (6/6) |
 | No US/CHN/IND | none | −0.38 to −0.44 (6/6) | −0.04 to +0.21 (0/6) |
 | | GDP per capita | −0.30 (6/6) | +0.11 to +0.29 (3/6) |
-| | kitchen sink | −0.21 to −0.23 (6/6, p < 0.1) | +0.43 to +0.44 (6/6, p < 0.05) |
+| | kitchen sink | −0.20 to −0.22 (4/6, p < 0.1) | +0.45 (6/6, p < 0.05) |
 
-Significance is p < 0.1. The main finding holds in every regression except the WITCH measures without controls and without the US, China and India, where the non-price part is −0.04. The WITCH measures are generally weaker: without controls the non-price part is +0.13 to +0.16 (insignificant), and with kitchen-sink controls the price part is −0.11 to −0.14 (insignificant). WITCH puts China's 2020 SCC at $17–23, against $2–4 in RICE50+. Unlike Ricke et al., the Chiani measures make the finding survive dropping the US, China and India once the kitchen-sink controls are in.
+Significance is p < 0.1. The main finding holds in every regression except the WITCH measures without controls and without the US, China and India, where the non-price part is −0.04. The WITCH measures are generally weaker: without controls the non-price part is +0.13 to +0.16 (insignificant), and with kitchen-sink controls the price part is −0.10 to −0.13 (insignificant). WITCH puts China's 2020 SCC at $17–23, against $2–4 in RICE50+. Unlike Ricke et al., the Chiani measures make the finding survive dropping the US, China and India once the kitchen-sink controls are in.
 
 **D. Every Ricke et al. (2018) configuration.** All 486 combinations in the CSCC database: 5 damage functions (BHM short-run and long-run, pooled and rich/poor, and Dell, Jones & Olken), central or bootstrapped damage parameters, central or uncertain climate, SSP1–5, RCP 4.5/6.0/8.5, and Ramsey (PRTP 2%, η 1.5) or fixed 3% discounting. Median CSCC in each. Ranges across all 486:
 
@@ -477,34 +483,34 @@ Significance is p < 0.1. The main finding holds in every regression except the W
 |---|---|---|---|---|
 | Full | none | −0.46 to −0.15 (86% significant) | −0.10 to +0.25 (61%) | 451 / 486 |
 | | GDP per capita | −0.33 to −0.10 (76%) | +0.04 to +0.35 (78%) | 486 / 486 |
-| | kitchen sink | −0.19 to +0.20 (58%) | −0.06 to +0.45 (83%) | 444 / 486 |
+| | kitchen sink | −0.18 to +0.19 (57%) | −0.07 to +0.45 (83%) | 444 / 486 |
 | No US/CHN/IND | none | −0.53 to +0.06 (73%) | −0.35 to +0.18 (0%) | 112 / 486 |
-| | GDP per capita | −0.36 to +0.03 (64%) | −0.20 to +0.23 (3%) | 266 / 486 |
-| | kitchen sink | −0.49 to +0.36 (12%) | −0.51 to +0.77 (52%) | 403 / 486 |
+| | GDP per capita | −0.36 to +0.03 (64%) | −0.20 to +0.23 (1%) | 266 / 486 |
+| | kitchen sink | −0.49 to +0.32 (15%) | −0.54 to +0.76 (50%) | 389 / 486 |
 
 By damage function, full sample, kitchen-sink controls:
 
 | Damage function | Configurations | Carbon price part | Non-price part |
 |---|---|---|---|
-| BHM short-run, pooled | 120 | −0.19 to −0.11 (100% significant) | +0.32 to +0.37 (100%) |
-| BHM short-run, rich/poor | 120 | −0.17 to −0.10 (100%) | +0.34 to +0.38 (100%) |
-| BHM long-run, pooled | 96 | −0.16 to −0.09 (41%) | +0.26 to +0.40 (95%) |
-| BHM long-run, rich/poor | 120 | −0.14 to +0.10 (2%) | +0.15 to +0.45 (59%) |
-| Dell, Jones & Olken | 30 | +0.04 to +0.20 (0%) | −0.06 to +0.19 (0%) |
+| BHM short-run, pooled | 120 | −0.18 to −0.11 (100% significant) | +0.31 to +0.36 (100%) |
+| BHM short-run, rich/poor | 120 | −0.17 to −0.11 (100%) | +0.33 to +0.38 (100%) |
+| BHM long-run, pooled | 96 | −0.15 to −0.09 (41%) | +0.27 to +0.40 (96%) |
+| BHM long-run, rich/poor | 120 | −0.13 to +0.10 (0%) | +0.15 to +0.45 (60%) |
+| Dell, Jones & Olken | 30 | +0.04 to +0.19 (0%) | −0.07 to +0.19 (0%) |
 
 **Outliers that don't reproduce the main finding (full sample):**
-- **Dell, Jones & Olken (all 30 configurations).** With kitchen-sink controls the carbon price coefficient turns positive (+0.04 to +0.20) and the non-price coefficient is insignificant. Without controls, the non-price coefficient is ≈ 0 (−0.10 to +0.01). DJO damages hit only poor countries, so every rich country, including the US, Japan, Canada and Australia, has a CSCC of exactly zero. Its CSCC is mainly an indicator for large emerging economies (China, India, Russia, Brazil, Mexico; rank correlation −0.74 with log GDP per capita, against about −0.4 for BHM), not for damages in general. With GDP per capita as the only control, DJO does have the expected signs, but the non-price part is insignificant.
+- **Dell, Jones & Olken (all 30 configurations).** With kitchen-sink controls the carbon price coefficient turns positive (+0.04 to +0.19) and the non-price coefficient is insignificant. Without controls, the non-price coefficient is ≈ 0 (−0.10 to +0.01). DJO damages hit only poor countries, so every rich country, including the US, Japan, Canada and Australia, has a CSCC of exactly zero. Its CSCC is mainly an indicator for large emerging economies (China, India, Russia, Brazil, Mexico; rank correlation −0.74 with log GDP per capita, against about −0.4 for BHM), not for damages in general. With GDP per capita as the only control, DJO does have the expected signs, but the non-price part is insignificant.
 - **BHM long-run rich/poor under SSP3 (12 of its 24 configurations).** The Ramsey-discounted ones have a carbon price coefficient of +0.01 to +0.10 (insignificant) with kitchen-sink controls. Without controls, 7 of the 24 have a non-price coefficient of −0.03 to −0.00. SSP3 keeps poor countries poor, so this damage function also concentrates CSCCs in poorer countries.
-- **All other 432 configurations** reproduce the main finding under all three control sets in the full sample.
+- **All other 444 configurations** reproduce the main finding under all three control sets in the full sample.
 
-**Without the US, China and India** the Ricke results are much weaker, as in 6a. Without controls, the non-price coefficient is never significantly positive. With the kitchen-sink controls it is positive in 98% of configurations but significant in only 52%, mostly the BHM long-run functions (pooled long-run 100%, rich/poor long-run 70%, short-run 8–47%, DJO 20%). The price part is negative in 83% but significant in only 12%.
+**Without the US, China and India** the Ricke results are much weaker, as in 6a. Without controls, the non-price coefficient is never significantly positive. With the kitchen-sink controls it is positive in 97% of configurations but significant in only 50%, mostly the BHM long-run functions (pooled long-run 100%, rich/poor long-run 72%, short-run 3–42%, DJO 20%). The price part is negative in 81% but significant in only 15%.
 
 **Findings:**
-- **In the full sample the split is robust.** It holds with the 2015–2020 and 2010–2020 averages (except population share without controls for 2010–2020), with all three extra controls, with all six Chiani measures, and in 432 of 486 Ricke configurations under every control set. The exceptions are the damage functions that concentrate damages in poor countries (Dell, Jones & Olken, and BHM long-run rich/poor under SSP3).
+- **In the full sample the split is robust.** It holds with the 2015–2020 and 2010–2020 averages (except population share without controls for 2010–2020), with all three extra controls, with all six Chiani measures, and in 444 of 486 Ricke configurations under every control set. The exceptions are the damage functions that concentrate damages in poor countries (Dell, Jones & Olken, and BHM long-run rich/poor under SSP3).
 - **Without the US, China and India it depends on the damages measure.** It survives with the kitchen-sink controls for population share, spec 2, the Chiani measures and the BHM long-run functions, which all rank countries largely by size. It doesn't survive for the short-run BHM functions (specs 1, 3 and 4). The carbon price side is the more robust half: it is negative almost everywhere, though often insignificant without the three.
 - **So the robust statement is about large economies, not own damages.** Large economies, measured by population or by size-driven CSCCs, use non-price support more and carbon prices less. The idea that own damages per se drive non-price support doesn't survive dropping the US, China and India for most damage functions.
 
-**Caveats:** 36–40 countries, mostly OECD; up to 10 parameters with all extra controls. The Chiani dollar year hasn't been checked, but coefficients are standardised so it doesn't matter here. Within a damage function, the Ricke configurations are highly correlated, so the 486 are far from independent tests.
+**Caveats:** 37–40 countries, mostly OECD; up to 10 parameters with all extra controls. The Chiani dollar year hasn't been checked, but coefficients are standardised so it doesn't matter here. Within a damage function, the Ricke configurations are highly correlated, so the 486 are far from independent tests.
 
 ### 6c. Every EPS pillar and instrument
 
@@ -553,7 +559,7 @@ It also decomposes each aggregate exactly. `eps` and `eps_climate` are fixed wei
 - **Specs 2 and 4 are ≈ 0 in the aggregate in both samples,** but in the full sample they still show the price / deployment split instrument by instrument.
 - **With GDP per capita or kitchen-sink controls** (in the CSV, not shown) the full-sample pattern is the same: the carbon price part, the diesel tax and the diesel sulphur limit fall, and renewable trading and wind support rise. R&D shrinks to −0.11 or less in absolute value with GDP per capita and ≈ 0 with the kitchen sink, as in 6a.
 
-**Caveats:** 17 outcomes × 5 regressors × 3 control sets × 2 samples is 510 regressions on 36–40 countries, so expect false positives at p < 0.1; read across specs, not single stars. The CO2 trading scheme score only reaches 3, and the diesel sulphur limit ranges only from 4 to 6.
+**Caveats:** 17 outcomes × 5 regressors × 3 control sets × 2 samples is 510 regressions on 37–40 countries, so expect false positives at p < 0.1; read across specs, not single stars. The CO2 trading scheme score only reaches 3, and the diesel sulphur limit ranges only from 4 to 6.
 
 ### 6d. Clusters of price and non-price paths
 
@@ -595,32 +601,32 @@ Means of members' scores. The centroid paths are in `eps_cluster_centroids.csv`.
 
 If the free-rider game is intensifying on subsidies and loosening on carbon prices, the non-price gradient (large countries do more) should steepen over time and the price gradient (large countries do less) should flatten. `regress_eps_period_gradient.py` averages each part of the EPS over four 5-year periods (2001–2005, 2006–2010, 2011–2015, 2016–2020; same 40 countries throughout) and reruns the section 6a regressions in each → `output/regressions/eps_period_gradient.csv`. Size measures are the 2020 values. The controls are the kitchen sink with GDP per capita replaced by its period mean (constant 2015 US$). Both parts become far more dispersed over time (the cross-country SD of the price part goes from 0.68 to 1.22 points, the non-price part from 0.50 to 1.18). So the table reports the **slope in EPS points per 1 SD of the size measure**, which is comparable across periods, rather than the standardised coefficient of section 6a. The trend column is the change in that slope per 5-year period, from a country × period regression with period fixed effects, the controls interacted with period, and SEs clustered by country.
 
-**Slope (EPS points per SD), full sample (n = 40; 39 with kitchen-sink controls):**
+**Slope (EPS points per SD), full sample (n = 40):**
 
 | Outcome | Controls | Size | 2001–05 | 2006–10 | 2011–15 | 2016–20 | Trend / period |
 |---|---|---|---|---|---|---|---|
 | Carbon price part | none | Pop share | −0.12\*\* | −0.36\*\*\* | −0.29\*\*\* | −0.37\*\*\* | −0.07\*\*\* |
 | | | Spec 1 | −0.12\*\* | −0.36\*\*\* | −0.29\*\*\* | −0.41\*\*\* | −0.08\*\*\* |
-| | kitchen sink | Pop share | −0.05 | −0.17\* | −0.05 | −0.04 | +0.01 |
-| | | Spec 1 | −0.06 | −0.18\*\*\* | −0.10\*\* | −0.16\*\*\* | −0.02\*\* |
-| | | Spec 2 | −0.11\* | −0.17\*\* | −0.16\*\* | −0.16\* | −0.01 |
+| | kitchen sink | Pop share | −0.05 | −0.16\* | −0.04 | −0.04 | +0.01 |
+| | | Spec 1 | −0.06 | −0.17\*\*\* | −0.10\*\* | −0.16\*\*\* | −0.02\*\* |
+| | | Spec 2 | −0.11 | −0.16\* | −0.16\*\* | −0.15 | −0.01 |
 | | | Spec 3 | −0.06 | −0.18\*\*\* | −0.10\*\* | −0.16\*\*\* | −0.02\* |
 | | | Spec 4 | −0.05 | −0.17\*\*\* | −0.09 | −0.14\*\* | −0.02 |
 | Non-price part | none | Pop share | −0.11\*\*\* | −0.19\*\*\* | −0.07 | +0.09 | +0.07 |
 | | | Spec 1 | −0.04 | −0.10 | +0.02 | +0.20\* | +0.08\*\* |
 | | kitchen sink | Pop share | +0.07 | −0.03 | +0.23\* | +0.38\* | +0.12\* |
 | | | Spec 1 | +0.06 | +0.05 | +0.22\*\*\* | +0.38\*\*\* | +0.11\*\*\* |
-| | | Spec 2 | +0.17\*\*\* | +0.29\*\*\* | +0.29\*\*\* | +0.35\*\*\* | +0.05 |
-| | | Spec 3 | +0.04 | +0.01 | +0.20\*\*\* | +0.38\*\*\* | +0.12\*\*\* |
-| | | Spec 4 | +0.04 | +0.01 | +0.22\*\*\* | +0.37\*\*\* | +0.12\*\*\* |
+| | | Spec 2 | +0.17\*\*\* | +0.29\*\*\* | +0.30\*\*\* | +0.36\*\*\* | +0.06 |
+| | | Spec 3 | +0.04 | +0.01 | +0.20\*\*\* | +0.37\*\*\* | +0.12\*\*\* |
+| | | Spec 4 | +0.04 | +0.01 | +0.21\*\*\* | +0.36\*\*\* | +0.12\*\*\* |
 
 With GDP per capita as the only control the pattern is the same: the non-price trend is +0.06 to +0.13 per period (significant for all five measures), and the price slopes are −0.05 to −0.11 in 2001–05 and −0.15 to −0.29 in 2016–20.
 
-- **The subsidy gradient has steepened.** In the 2000s larger economies did *no more* non-price support than small ones (without controls, population share was significantly negative: −0.11 to −0.19). From 2011–15 the gradient turns positive, and by 2016–20 a 1 SD larger economy scores about 0.35–0.38 points higher with the kitchen-sink controls. The trend is about +0.12 points per 5 years (p < 0.1 or better) for population share and specs 1, 3 and 4. Spec 2, the measure closest to GDP, already had a positive gradient in 2001–05 (+0.17) and grows only slowly (+0.05, insignificant).
+- **The subsidy gradient has steepened.** In the 2000s larger economies did *no more* non-price support than small ones (without controls, population share was significantly negative: −0.11 to −0.19). From 2011–15 the gradient turns positive, and by 2016–20 a 1 SD larger economy scores about 0.36–0.38 points higher with the kitchen-sink controls. The trend is about +0.12 points per 5 years (p < 0.1 or better) for population share and specs 1, 3 and 4. Spec 2, the measure closest to GDP, already had a positive gradient in 2001–05 (+0.17) and grows only slowly (+0.06, insignificant).
 - **The carbon price gradient has not loosened.** It steepened once, from 2001–05 to 2006–10, when the EU ETS started (2005) and gave most of the small European countries a carbon price at once. Since then it has been flat: with the kitchen-sink controls −0.16 to −0.18 in 2006–10 and −0.14 to −0.16 in 2016–20 for the CSCC measures, and back to ≈ 0 for population share. Without controls it keeps steepening (trend −0.07 to −0.08, p < 0.01), so there's no sign of large countries catching up on carbon prices.
-- **In standardised terms** (section 6a scale), the non-price coefficient with kitchen-sink controls goes from +0.08 to +0.13 in 2001–05 to +0.31 to +0.33 in 2016–20 for population share and specs 1, 3 and 4. The price coefficient is −0.07 to −0.17 in 2001–05 and −0.04 to −0.13 in 2016–20.
+- **In standardised terms** (section 6a scale), the non-price coefficient with kitchen-sink controls goes from +0.07 to +0.13 in 2001–05 to +0.31 to +0.32 in 2016–20 for population share and specs 1, 3 and 4. The price coefficient is −0.07 to −0.16 in 2001–05 and −0.03 to −0.13 in 2016–20.
 
-**Without the US, China and India (n = 37; 36 with kitchen-sink controls)** the steepening mostly goes. Without controls or with GDP per capita, no non-price trend is significant, and specs 1 and 3 are negative in every period. With the kitchen-sink controls, population share rises from +0.13 to +0.49 (p < 0.05 in 2016–20; trend +0.13, insignificant) and spec 4 has a trend of +0.22 (p < 0.05), but specs 1 and 3 are ≈ 0. So much of the steepening is the three largest economies taking up renewable support in the 2010s (China's feed-in tariffs from 2009, India's National Solar Mission from 2010, US state renewable portfolio standards and tax credits). The price gradient without them is negative in every period without controls (population share −0.19 in 2001–05, about −0.50 from 2006) and insignificant with the kitchen-sink controls.
+**Without the US, China and India (n = 37)** the steepening mostly goes. Without controls or with GDP per capita, no non-price trend is significant, and specs 1 and 3 are negative in every period. With the kitchen-sink controls, population share rises from +0.13 to +0.50 (p < 0.05 in 2016–20; trend +0.13, insignificant) and spec 4 has a trend of +0.21 (p < 0.05), but specs 1 and 3 are ≈ 0. So much of the steepening is the three largest economies taking up renewable support in the 2010s (China's feed-in tariffs from 2009, India's National Solar Mission from 2010, US state renewable portfolio standards and tax credits). The price gradient without them is negative in every period without controls (population share −0.19 in 2001–05, about −0.50 from 2006) and insignificant with the kitchen-sink controls.
 
 **Caveats:** size and the kitchen-sink controls other than GDP per capita are fixed at about 2020 values, so the change in the gradient comes from policy, not from changes in size. 40 countries, mostly OECD. EPS scores are ordinal policy-design scores, so a steeper slope means a larger gap in scores, not necessarily in spending or effective prices.
 
@@ -724,10 +730,10 @@ Without the US, China and India (n = 16), no spec 2 slope is significant. Specs 
 | Source | Measures | Years (n) |
 |---|---|---|
 | OECD EPS | `eps_rd_sub`: low-carbon public R&D expenditure, scored by its size relative to GDP (0–6). `eps_techsup`: technology support sub-index (R&D plus solar and wind support). | 2015, 2020 (40); EPS ends in 2020 |
-| IEA Energy Technology RD&D Budgets | Public energy RD&D in million USD (y−1 prices, PPP): `rdd_total`, `rdd_low_carbon` (total minus fossil fuels) and `rdd_renewables`, each also as % of GDP | 2015, 2020 (29), 2024 (27), 2025 (13, provisional) |
+| IEA Energy Technology RD&D Budgets | Public energy RD&D in million USD (y−1 prices, PPP): `rdd_total`, `rdd_low_carbon` (total minus fossil fuels) and `rdd_renewables`, each also as % of GDP | 2015, 2020 (30), 2024 (28), 2025 (21, provisional) |
 | IEA Government Energy Spending Tracker | Government budget commitments in billion USD: `gest_clean` (clean energy investment support, i.e. everything but consumer energy affordability) and `gest_innovation` (the "Fuels and technology innovation" category: hydrogen, CCUS, batteries, biofuels, critical minerals), each also as % of GDP | 2020 (commitments starting in 2020), 2024 (all commitments since 2020 as of Sept 2024) (70) |
 
-The EPS stops in 2020 and the spending tracker starts in 2020, so only the RD&D data cover all three years requested (2015, 2020, 2025). 2024 is added because 2025 RD&D is provisional and covers only 13 countries.
+The EPS stops in 2020 and the spending tracker starts in 2020, so only the RD&D data cover all three years requested (2015, 2020, 2025). 2024 is added because 2025 RD&D is provisional and covers only 21 countries.
 
 **Rank correlations with own CSCC, full sample** (specs 1 / 3 / 4, † p < 0.05):
 
@@ -735,29 +741,29 @@ The EPS stops in 2020 and the spending tracker starts in 2020, so only the RD&D 
 |---|---|---|---|
 | EPS R&D score | 2015 | −0.44† / −0.43† / −0.43† | −0.28 / −0.30 / −0.26 |
 | EPS R&D score | 2020 | −0.50† / −0.49† / −0.48† | −0.35† / −0.38† / −0.33† |
-| Low-carbon RD&D, % GDP | 2015 | −0.45† / −0.42† / −0.44† | −0.30 / −0.33 / −0.31 |
-| Low-carbon RD&D, % GDP | 2020 | −0.56† / −0.53† / −0.55† | −0.41† / −0.41† / −0.39† |
-| Low-carbon RD&D, % GDP | 2024 | −0.46† / −0.42† / −0.45† | −0.32 / −0.31 / −0.31 |
-| Low-carbon RD&D, % GDP | 2025 | −0.56† / −0.54 / −0.55† | −0.25 / −0.38 / −0.30 |
+| Low-carbon RD&D, % GDP | 2015 | −0.45† / −0.43† / −0.43† | −0.29 / −0.32 / −0.29 |
+| Low-carbon RD&D, % GDP | 2020 | −0.57† / −0.53† / −0.55† | −0.40† / −0.40† / −0.39† |
+| Low-carbon RD&D, % GDP | 2024 | −0.50† / −0.46† / −0.48† | −0.34 / −0.34 / −0.31 |
+| Low-carbon RD&D, % GDP | 2025 | −0.63† / −0.62† / −0.56† | −0.54† / −0.57† / −0.47† |
 | Clean spending commitments, % GDP | 2020 | −0.32† / −0.33† / −0.33† | −0.10 / −0.10 / −0.05 |
 | Clean spending commitments, % GDP | 2024 | −0.43† / −0.46† / −0.43† | −0.24† / −0.26† / −0.19 |
 
 **Findings:**
-- **Spec 2 and population pick up economy size.** Spec 2 CSCC has a rank correlation of 0.93 with log GDP. In *levels*, every RD&D and spending-tracker measure rises with spec 2 (ρ ≈ +0.4 to +0.85) and with population share. RD&D as % of GDP doesn't (ρ ≈ +0.1 to +0.3, not significant). Spending-tracker commitments as % of GDP do rise with spec 2 (ρ = +0.24 to +0.48) and with population share, so large economies committed relatively more after 2020. That is the only positive result, and it reflects size rather than damages per se.
-- **Relative to GDP, spending falls with own CSCC in specs 1, 3 and 4.** The EPS R&D score, RD&D as % of GDP and clean commitments as % of GDP all fall with own CSCC (ρ ≈ −0.3 to −0.55, mostly significant). Norway, France, Finland and Switzerland are among the most RD&D-intensive countries and have low CSCCs. Mexico, Spain and Türkiye are among the least and have high ones. Japan is the exception (high on both).
-- **Mostly income.** Richer countries have lower CSCCs (ρ = −0.23 to −0.38 with log GDP per capita) and spend more relative to GDP. With a GDP per capita control, the OLS slopes are mostly insignificant, but the partial rank correlations stay at about −0.3 and never turn positive.
+- **Spec 2 and population pick up economy size.** Spec 2 CSCC has a rank correlation of 0.93 with log GDP. In *levels*, every RD&D and spending-tracker measure rises with spec 2 (ρ ≈ +0.4 to +0.85) and with population share. RD&D as % of GDP barely does (ρ ≈ +0.2 to +0.4, p < 0.05 only for total RD&D in 2024). Spending-tracker commitments as % of GDP do rise with spec 2 (ρ = +0.24 to +0.48) and with population share, so large economies committed relatively more after 2020. That is the only positive result, and it reflects size rather than damages per se.
+- **Relative to GDP, spending falls with own CSCC in specs 1, 3 and 4.** The EPS R&D score, RD&D as % of GDP and clean commitments as % of GDP all fall with own CSCC (ρ ≈ −0.3 to −0.6, mostly significant). Norway, France, Finland and Switzerland are among the most RD&D-intensive countries and have low CSCCs. Mexico, Spain and Türkiye are among the least and have high ones. Japan is the exception (high on both).
+- **Mostly income.** Richer countries have lower CSCCs (ρ = −0.23 to −0.38 with log GDP per capita) and spend more relative to GDP. With a GDP per capita control, the OLS slopes are mostly insignificant, but the partial rank correlations stay at about −0.3 to −0.4 (−0.5 in the provisional 2025 data) and never turn positive.
 - **Excluding the US, China and India doesn't change this.** None of the three is in the RD&D data after 2015 (see caveats), and dropping them from the spending tracker leaves the negative intensity results intact or stronger.
 - Together with section 8, outside spec 2's size effect, nothing suggests that countries with higher own damages support green technology more, as a Nash model would predict. Off-budget deployment support (renewable trading schemes, solar/wind support) is the one exception in the full sample, and it rests on the US, China and India (section 6a).
 
 **Caveats:**
-- **The US has no RD&D data after 2015.** The IEA estimates US budgets from 2016 onwards, and the explorer API doesn't serve those estimates. China and India aren't IEA members, so the RD&D sample is OECD-heavy (29 countries).
+- **The US has no RD&D data after 2015.** The IEA estimates US budgets from 2016 onwards, and the explorer API doesn't serve those estimates. China and India aren't IEA members, so the RD&D sample is OECD-heavy (30 countries).
 - RD&D per GDP uses the IEA's own GDP (backed out of its RD&D per thousand GDP ratio, PPP basis). Spending-tracker per GDP uses WB current-USD GDP (2020 for the 2020 cohort, 2023 for the cumulative total).
 - **Spending-tracker values are in billions.** The explorer labels them "million USD", but the values are billions (e.g. IRA Sec. 13101 = 51.06). They are commitments, multi-year and announced, not disbursed spending. The 2024 total includes tranches that start after 2024.
 - Spending-tracker totals follow the tracker's own aggregation (summing every record with a start year, technology and budget). The tracker has no fossil-fuel categories, so `gest_clean` is all investment support.
 
 ## 10. Kitchen sink
 
-`regress_kitchen_sink.py` regresses each outcome jointly on seven country characteristics, with HC1 SEs → `output/regressions/kitchen_sink_regressions.csv` (spec `main`). The first is a size measure, either own CSCC (size `cscc`) or population share (size `pop`). Population is largely a proxy for own CSCC (rank correlation 0.72), so the two are never in the same model and every regression is run once with each. The outcome and all regressors are standardised (mean 0, SD 1) within each estimation sample, so coefficients are the SDs of outcome change per 1 SD of the regressor. Multiply by the outcome SD in the table to get $/t, €/t or EPS points. A sensitivity check (spec `interactions`) adds interactions of corruption and inequality with fossil-fuel assets. Two more (specs `local_air` and `local_aqs`) add a control for general environmental stringency: the EPS local air pollution index, or the stringency of national ambient air quality standards. Spec `trade` adds trade openness in PPP terms, the channel for carbon leakage.
+`regress_kitchen_sink.py` regresses each outcome jointly on seven country characteristics, with HC1 SEs → `output/regressions/kitchen_sink_regressions.csv` (spec `main`). The first is a size measure, either own CSCC (size `cscc`) or population share (size `pop`). Population is largely a proxy for own CSCC (rank correlation 0.70), so the two are never in the same model and every regression is run once with each. The outcome and all regressors are standardised (mean 0, SD 1) within each estimation sample, so coefficients are the SDs of outcome change per 1 SD of the regressor. Multiply by the outcome SD in the table to get $/t, €/t or EPS points. A sensitivity check (spec `interactions`) adds interactions of corruption and inequality with fossil-fuel assets. Two more (specs `local_air` and `local_aqs`) add a control for general environmental stringency: the EPS local air pollution index, or the stringency of national ambient air quality standards. Spec `trade` adds trade openness in PPP terms, the channel for carbon leakage.
 
 | Regressor | Definition |
 |---|---|
@@ -770,111 +776,111 @@ The EPS stops in 2020 and the spending tracker starts in 2020, so only the RD&D 
 | Land area | million km², 2020 |
 | GDP per capita | current US$, 2020 (WB WDI) |
 
-Fossil-fuel wealth is measured by subsoil assets rather than rents. 1995 rents (% of GDP) were dropped: they are noisy and move with fuel prices. They are still computed and saved in `output/data/kitchen_sink_inputs.csv`. A fuel missing from the assets data counts as zero when the country reports either of the other two. New Zealand has no WB Gini, so it drops out. Earlier versions also included the MAC curve coefficient *a* and rents; dropping them adds seven countries to the Dolphin sample. Earlier versions also included population share and own CSCC together.
+Fossil-fuel wealth is measured by subsoil assets rather than rents. 1995 rents (% of GDP) were dropped: they are noisy and move with fuel prices. They are still computed and saved in `output/data/kitchen_sink_inputs.csv`. A fuel missing from the assets data counts as zero when the country reports either of the other two. New Zealand has no WB Gini, so it uses the OECD figure (31.8). Earlier versions also included the MAC curve coefficient *a* and rents; dropping them adds seven countries to the Dolphin sample. Earlier versions also included population share and own CSCC together.
 
 **Standardised coefficients (robust SE), full sample:**
 
 | | Dolphin (2020): CSCC | Dolphin (2020): pop | OECD rate (2021): CSCC | OECD rate (2021): pop | EPS climate (2020): CSCC | EPS climate (2020): pop |
 |---|---|---|---|---|---|---|
-| CSCC, spec 2 | −0.13\*\* (0.06) | | −0.14\*\* (0.06) | | +0.12 (0.09) | |
-| Population share | | +0.00 (0.03) | | −0.00 (0.06) | | +0.21\*\* (0.09) |
-| Corruption | −0.10 (0.09) | −0.10 (0.09) | −0.38\*\*\* (0.12) | −0.35\*\*\* (0.11) | −0.06 (0.21) | −0.05 (0.22) |
-| Democracy | +0.18\*\*\* (0.07) | +0.18\*\*\* (0.07) | +0.06 (0.10) | +0.09 (0.10) | −0.10 (0.19) | +0.05 (0.24) |
-| Gini | −0.14\*\* (0.06) | −0.15\*\* (0.06) | −0.19\*\*\* (0.06) | −0.21\*\*\* (0.07) | −0.28\*\* (0.12) | −0.25\*\* (0.11) |
-| Fossil fuel assets, 1995 | +0.03 (0.10) | +0.00 (0.09) | +0.10 (0.08) | +0.05 (0.10) | −0.04 (0.13) | +0.00 (0.11) |
-| Land area | −0.03 (0.07) | −0.09 (0.08) | −0.26\*\*\* (0.10) | −0.29\*\*\* (0.09) | −0.21\*\* (0.10) | −0.20\*\* (0.10) |
-| GDP per capita | +0.40\*\* (0.20) | +0.38\*\* (0.19) | +0.34\*\*\* (0.12) | +0.32\*\*\* (0.12) | +0.49\*\*\* (0.17) | +0.51\*\*\* (0.17) |
-| n | 128 | 128 | 70 | 70 | 39 | 39 |
-| R² | 0.43 | 0.42 | 0.75 | 0.74 | 0.52 | 0.53 |
-| Outcome SD | $10.8/t | $10.8/t | €39.2/t | €39.2/t | 1.07 points | 1.07 points |
+| CSCC, spec 2 | −0.13\*\* (0.06) | | −0.13\*\* (0.06) | | +0.14 (0.09) | |
+| Population share | | +0.01 (0.03) | | −0.00 (0.06) | | +0.21\*\* (0.09) |
+| Corruption | −0.10 (0.09) | −0.09 (0.09) | −0.36\*\*\* (0.12) | −0.33\*\*\* (0.12) | −0.01 (0.21) | −0.01 (0.22) |
+| Democracy | +0.18\*\*\* (0.07) | +0.18\*\*\* (0.06) | +0.06 (0.10) | +0.09 (0.10) | −0.09 (0.18) | +0.05 (0.24) |
+| Gini | −0.13\*\* (0.05) | −0.14\*\* (0.06) | −0.19\*\*\* (0.06) | −0.21\*\*\* (0.07) | −0.28\*\* (0.12) | −0.25\*\* (0.11) |
+| Fossil fuel assets, 1995 | +0.03 (0.10) | +0.00 (0.09) | +0.10 (0.08) | +0.06 (0.10) | −0.05 (0.13) | +0.00 (0.11) |
+| Land area | −0.03 (0.07) | −0.09 (0.08) | −0.26\*\*\* (0.10) | −0.29\*\*\* (0.09) | −0.21\*\* (0.10) | −0.19\* (0.10) |
+| GDP per capita | +0.41\*\* (0.20) | +0.38\*\* (0.19) | +0.35\*\*\* (0.12) | +0.32\*\*\* (0.12) | +0.50\*\*\* (0.16) | +0.52\*\*\* (0.17) |
+| n | 132 | 132 | 71 | 71 | 40 | 40 |
+| R² | 0.43 | 0.42 | 0.73 | 0.72 | 0.49 | 0.50 |
+| Outcome SD | $10.7/t | $10.7/t | €38.9/t | €38.9/t | 1.07 points | 1.07 points |
 
 \* p < 0.1, \*\* p < 0.05, \*\*\* p < 0.01.
 
-**Without the US, China and India** (n = 125, 67, 36), democracy (Dolphin), corruption (OECD), Gini, land area (OECD, EPS) and GDP per capita keep their signs and significance in both versions (Gini on EPS weakens to p < 0.1 with population share). The spec 2 CSCC coefficients on the two prices become insignificant (−0.06, −0.00), while the one on EPS turns significant (+0.30, p < 0.05). Population share stays insignificant for the prices (−0.01, −0.06) and positive for EPS (+0.33, p < 0.05).
+**Without the US, China and India** (n = 129, 68, 37), democracy (Dolphin), corruption (OECD), Gini, land area (OECD, EPS) and GDP per capita keep their signs and significance in both versions (Gini on EPS and GDP per capita on the Dolphin price with CSCC weaken to p < 0.1). The spec 2 CSCC coefficients on the two prices become insignificant (−0.05, +0.02), while the one on EPS turns significant (+0.34, p < 0.05). Population share stays insignificant for the prices (−0.00, −0.06) and positive for EPS (+0.34, p < 0.05).
 
-**Positive carbon prices only.** The model is re-estimated on the two carbon prices after dropping countries with a zero price (samples `positive_price` and `positive_price_no_us_chn_ind`; EPS isn't filtered). This drops 88 of 128 countries from the Dolphin sample, leaving 40, mostly European plus a few large emitters such as Canada, China, Japan, Korea, Mexico, South Africa and the US. It drops 4 of 70 from the OECD sample.
+**Positive carbon prices only.** The model is re-estimated on the two carbon prices after dropping countries with a zero price (samples `positive_price` and `positive_price_no_us_chn_ind`; EPS isn't filtered). This drops 90 of 132 countries from the Dolphin sample, leaving 42, mostly European plus a few large emitters such as Canada, China, Japan, Korea, Mexico, South Africa and the US. It drops 4 of 71 from the OECD sample.
 
 | | Dolphin, price > 0: CSCC | Dolphin, price > 0: pop | OECD, price > 0: CSCC | OECD, price > 0: pop |
 |---|---|---|---|---|
-| CSCC, spec 2 | −0.67\*\* (0.26) | | −0.15\*\* (0.06) | |
-| Population share | | −0.04 (0.14) | | −0.01 (0.06) |
-| Corruption | −0.34\* (0.17) | −0.25 (0.18) | −0.38\*\*\* (0.13) | −0.34\*\*\* (0.12) |
-| Democracy | +0.04 (0.10) | +0.01 (0.15) | +0.03 (0.10) | +0.05 (0.10) |
-| Gini | −0.36\*\* (0.14) | −0.27\* (0.14) | −0.18\*\*\* (0.06) | −0.20\*\*\* (0.07) |
-| Fossil fuel assets, 1995 | +0.64\*\* (0.32) | +0.24 (0.31) | +0.13 (0.08) | +0.08 (0.10) |
-| Land area | +0.04 (0.10) | −0.23 (0.20) | −0.30\*\*\* (0.10) | −0.33\*\*\* (0.09) |
-| GDP per capita | +0.10 (0.18) | +0.11 (0.19) | +0.35\*\*\* (0.12) | +0.33\*\*\* (0.12) |
-| n | 40 | 40 | 66 | 66 |
-| R² | 0.40 | 0.29 | 0.75 | 0.73 |
-| Outcome SD | $15.5/t | $15.5/t | €38.8/t | €38.8/t |
+| CSCC, spec 2 | −0.66\*\* (0.27) | | −0.14\*\* (0.06) | |
+| Population share | | −0.03 (0.14) | | −0.01 (0.06) |
+| Corruption | −0.32\* (0.17) | −0.23 (0.17) | −0.36\*\*\* (0.13) | −0.32\*\*\* (0.12) |
+| Democracy | +0.05 (0.10) | +0.02 (0.15) | +0.03 (0.10) | +0.05 (0.10) |
+| Gini | −0.36\*\* (0.14) | −0.28\* (0.14) | −0.18\*\*\* (0.06) | −0.20\*\*\* (0.07) |
+| Fossil fuel assets, 1995 | +0.64\*\* (0.33) | +0.25 (0.31) | +0.13\* (0.08) | +0.08 (0.10) |
+| Land area | +0.04 (0.09) | −0.23 (0.20) | −0.30\*\*\* (0.10) | −0.33\*\*\* (0.09) |
+| GDP per capita | +0.10 (0.17) | +0.11 (0.18) | +0.36\*\*\* (0.12) | +0.33\*\*\* (0.12) |
+| n | 42 | 42 | 67 | 67 |
+| R² | 0.38 | 0.28 | 0.72 | 0.71 |
+| Outcome SD | $15.2/t | $15.2/t | €38.6/t | €38.6/t |
 
-Without the US, China and India (n = 38, 63), the Dolphin positive-price CSCC coefficient becomes insignificant (−0.17) and population share turns significantly negative (−0.25, p < 0.05). Gini (−0.33 to −0.36, p < 0.05) and assets (+0.42 to +0.45, p < 0.05) are significant in both versions. The OECD results are unchanged.
+Without the US, China and India (n = 40, 64), the Dolphin positive-price CSCC coefficient becomes insignificant (−0.15) and population share turns significantly negative (−0.23, p < 0.05). Gini (−0.33 to −0.37, p < 0.05) and assets (+0.42 to +0.45, p < 0.05) are significant in both versions. The OECD results are unchanged.
 
 **Findings:**
 - **Income is the strongest predictor.** A 1 SD increase in GDP per capita goes with a 0.3–0.5 SD higher outcome (about $4/t, €13/t and 0.5 EPS points), with either size measure and with or without the US, China and India. Among countries with a positive Dolphin price, though, income doesn't predict the level (+0.10): it mainly predicts *whether* a country prices carbon (section 10b).
-- **Inequality lowers carbon prices with income controlled.** Gini is significant on all three outcomes (−0.14 to −0.28 SD) and among positive prices, with either size measure and with or without the US, China and India.
-- **Democracy and corruption split the institutional effect.** The two correlate −0.72. Democracy carries the Dolphin price (+0.18 SD, p < 0.01), where most of the variation is whether a country prices at all, and corruption becomes insignificant there (−0.10, down from −0.21 without democracy). Corruption carries the OECD rate (−0.35 to −0.38 SD, p < 0.01), a sample of mostly pricing countries where democracy adds nothing (+0.06 to +0.09). Neither predicts EPS.
-- **Own CSCC is negative for both prices, but only because of the US, China and India.** Those three have the highest spec 2 CSCCs ($214, $80 and $47/t) and low or zero carbon prices. Without them, the CSCC coefficients on the prices are insignificant. This is consistent with section 5. On EPS, own CSCC is positive (+0.12, insignificant; +0.30, p < 0.05, without the three, on 36 observations).
-- **Population doesn't predict carbon prices but does predict EPS.** Population share is ≈ 0 for both prices in the full sample and +0.21 to +0.33 SD (p < 0.05) for EPS. The EPS effect comes from non-price support, not the CO2 tax or ETS scores, and it appears only with the controls in (section 6a). Larger land area goes with a lower OECD rate and EPS score (−0.20 to −0.29 SD) in both versions.
-- **1995 fossil-fuel assets don't predict carbon pricing or stringency.** The full-sample coefficients range from −0.04 to +0.10, all insignificant. The one significant result, +0.64 among positive Dolphin prices with CSCC (+0.24, insignificant, with population share), is Norway: it has large reserves and the highest Dolphin price ($66/t), and without it the coefficient falls to 0.18 (p = 0.41). The OECD positive-price coefficients (+0.13 and +0.08, insignificant) turn negative without Russia.
+- **Inequality lowers carbon prices with income controlled.** Gini is significant on all three outcomes (−0.13 to −0.28 SD) and among positive prices, with either size measure and with or without the US, China and India.
+- **Democracy and corruption split the institutional effect.** The two correlate −0.71. Democracy carries the Dolphin price (+0.18 SD, p < 0.01), where most of the variation is whether a country prices at all, and corruption becomes insignificant there (−0.09 to −0.10, down from −0.20 to −0.21 without democracy). Corruption carries the OECD rate (−0.33 to −0.36 SD, p < 0.01), a sample of mostly pricing countries where democracy adds nothing (+0.06 to +0.09). Neither predicts EPS.
+- **Own CSCC is negative for both prices, but only because of the US, China and India.** Those three have the highest spec 2 CSCCs ($214, $80 and $47/t) and low or zero carbon prices. Without them, the CSCC coefficients on the prices are insignificant. This is consistent with section 5. On EPS, own CSCC is positive (+0.14, insignificant; +0.34, p < 0.05, without the three, on 37 observations).
+- **Population doesn't predict carbon prices but does predict EPS.** Population share is ≈ 0 for both prices in the full sample and +0.21 to +0.34 SD (p < 0.05) for EPS. The EPS effect comes from non-price support, not the CO2 tax or ETS scores, and it appears only with the controls in (section 6a). Larger land area goes with a lower OECD rate and EPS score (−0.19 to −0.29 SD) in both versions.
+- **1995 fossil-fuel assets don't predict carbon pricing or stringency.** The full-sample coefficients range from −0.05 to +0.10, all insignificant. The one significant result, +0.64 among positive Dolphin prices with CSCC (+0.25, insignificant, with population share), is Norway: it has large reserves and the highest Dolphin price ($66/t), and without it the coefficient falls to 0.17 (p = 0.42). The OECD positive-price coefficients (+0.13, p < 0.1, and +0.08, insignificant) turn negative without Russia.
 
-**Sensitivity: interactions.** Spec `interactions` adds corruption × assets and Gini × assets (each the standardised product of the standardised terms, so main effects are at the mean of the terms they interact with). The most consistent interaction is Gini × assets for the full-sample Dolphin price: +0.08 to +0.09 (p < 0.1 or better) with CSCC, with or without the US, China and India, and +0.08 (p < 0.05) with population share only without them. That is a floor effect: 69% of the Dolphin sample prices at zero, including 86% of the more-unequal half, so assets have nothing to lower there. Among positive Dolphin prices no interaction is significant. For EPS, corruption × assets is −0.34 (p < 0.1) with CSCC and −0.47 (p < 0.01) with population share, only without the US, China and India (n = 36). For the OECD rate, corruption × assets is +0.15 to +0.16 (p < 0.05) with population share only. Adding the interactions leaves GDP per capita, democracy (Dolphin), corruption (OECD), Gini (both prices) and land area (OECD) with the same signs and significance. The spec 2 CSCC coefficients become insignificant everywhere except among positive Dolphin prices (−0.84, p < 0.01) and EPS without the US, China and India (+0.28, p < 0.1).
+**Sensitivity: interactions.** Spec `interactions` adds corruption × assets and Gini × assets (each the standardised product of the standardised terms, so main effects are at the mean of the terms they interact with). The most consistent interaction is Gini × assets for the full-sample Dolphin price: +0.08 (p < 0.1 or better) with CSCC, with or without the US, China and India, and +0.08 (p < 0.1) with population share only without them. That is a floor effect: 68% of the Dolphin sample prices at zero, including 86% of the more-unequal half, so assets have nothing to lower there. Among positive Dolphin prices no interaction is significant at p < 0.05 (corruption × assets is −0.27, p = 0.05, with CSCC without the US, China and India). For EPS, corruption × assets is −0.37 (p < 0.05) with CSCC and −0.51 (p < 0.01) with population share, only without the US, China and India (n = 37). For the OECD rate, corruption × assets is +0.14 to +0.15 (p < 0.05) with population share only. Adding the interactions leaves GDP per capita, democracy (Dolphin), corruption (OECD), Gini (both prices) and land area (OECD) with the same signs and significance. The spec 2 CSCC coefficients become insignificant everywhere except among positive Dolphin prices (−0.84, p < 0.01) and EPS without the US, China and India (+0.32, p < 0.05).
 
-**Sensitivity: local air pollution stringency.** Spec `local_air` adds `eps_local_air` (section 6), the EPS score for NOx/SOx taxes and NOx/SOx/PM/diesel sulphur limits. These pollutants do their damage mostly at home, so a country gets all the benefit of controlling them. With the index as a control, the size and CSCC coefficients compare countries that are equally strict on local pollution, which holds fixed how willing a country is to regulate the environment in general. Climate policy should differ from local policy only through the free-riding problem. The index exists only for the 40 EPS countries, so the Dolphin and OECD samples shrink to 38 and 39 (35 and 36 without the US, China and India). The main spec on those same countries is shown for comparison.
+**Sensitivity: local air pollution stringency.** Spec `local_air` adds `eps_local_air` (section 6), the EPS score for NOx/SOx taxes and NOx/SOx/PM/diesel sulphur limits. These pollutants do their damage mostly at home, so a country gets all the benefit of controlling them. With the index as a control, the size and CSCC coefficients compare countries that are equally strict on local pollution, which holds fixed how willing a country is to regulate the environment in general. Climate policy should differ from local policy only through the free-riding problem. The index exists only for the 40 EPS countries, so the Dolphin and OECD samples shrink to 40 each (37 without the US, China and India). The main spec on those same countries is shown for comparison.
 
 | | Dolphin: CSCC | Dolphin: pop | OECD rate: CSCC | OECD rate: pop | EPS climate: CSCC | EPS climate: pop |
 |---|---|---|---|---|---|---|
-| Local air stringency | +0.34\*\* (0.17) | +0.30\* (0.17) | +0.06 (0.09) | +0.05 (0.09) | +0.34\* (0.20) | +0.33\* (0.19) |
-| CSCC, spec 2 / pop share | −0.28\*\* (0.12) | −0.11\* (0.06) | −0.19\*\*\* (0.07) | −0.22\*\*\* (0.07) | +0.06 (0.08) | +0.15\* (0.08) |
-| *same, main spec, same sample* | −0.20\* | −0.06 | −0.18\*\* | −0.21\*\*\* | +0.12 | +0.21\*\* |
-| Gini | −0.11 (0.11) | −0.17 (0.12) | −0.19\* (0.10) | −0.23\*\*\* (0.09) | −0.17 (0.12) | −0.16 (0.11) |
+| Local air stringency | +0.30\*\* (0.15) | +0.27\* (0.14) | +0.14 (0.11) | +0.13 (0.11) | +0.39\*\* (0.18) | +0.39\*\* (0.17) |
+| CSCC, spec 2 / pop share | −0.25\*\* (0.12) | −0.10\* (0.06) | −0.20\*\*\* (0.07) | −0.23\*\*\* (0.07) | +0.06 (0.08) | +0.14\* (0.08) |
+| *same, main spec, same sample* | −0.19\* | −0.06 | −0.17\*\* | −0.21\*\*\* | +0.14 | +0.21\*\* |
+| Gini | −0.12 (0.10) | −0.18 (0.11) | −0.17\* (0.10) | −0.21\*\* (0.09) | −0.16 (0.11) | −0.15 (0.10) |
 | *same, main spec, same sample* | −0.22\*\* | −0.25\*\* | −0.21\*\* | −0.25\*\*\* | −0.28\*\* | −0.25\*\* |
-| GDP per capita | +0.17 (0.22) | +0.14 (0.20) | +0.33\*\* (0.15) | +0.31\*\* (0.14) | +0.56\*\*\* (0.17) | +0.57\*\*\* (0.17) |
-| n | 38 | 38 | 39 | 39 | 39 | 39 |
-| R² | 0.40 | 0.36 | 0.72 | 0.72 | 0.60 | 0.61 |
+| GDP per capita | +0.14 (0.20) | +0.11 (0.18) | +0.36\*\* (0.15) | +0.33\*\* (0.14) | +0.56\*\*\* (0.16) | +0.57\*\*\* (0.16) |
+| n | 40 | 40 | 40 | 40 | 40 | 40 |
+| R² | 0.38 | 0.35 | 0.70 | 0.70 | 0.60 | 0.61 |
 
-- **Local stringency predicts climate stringency, but not the OECD rate.** It is +0.30 to +0.34 SD on the Dolphin price and EPS climate (p < 0.1 or better), and ≈ 0 on the OECD rate, whose sample is almost all carbon pricers.
-- **The CSCC result doesn't come from general environmental preferences.** Holding local stringency fixed, own CSCC is if anything more negative for the two prices (Dolphin −0.20 → −0.28, OECD −0.18 → −0.19), and population share turns significantly negative for both (−0.11 and −0.22). On EPS climate the positive size coefficients shrink (CSCC +0.12 → +0.06, population +0.21 → +0.15).
-- **Part of the inequality effect is general stringency.** Gini loses a third to a half of its coefficient on the Dolphin price and on EPS climate and becomes insignificant there. It stays significant for the OECD rate. Income is unchanged.
-- **Without the US, China and India** (n = 35, 36, 36), local stringency is +0.31 to +0.38 on the Dolphin price (p < 0.1 or better), +0.29 to +0.34 on EPS climate (p < 0.1 with population share only) and ≈ 0 on the OECD rate. The CSCC coefficients are all insignificant (Dolphin −0.23, OECD −0.09, EPS +0.21, which was +0.30\*\* in the main spec on this sample). Population share stays positive for EPS (+0.31, p < 0.05). Democracy becomes significant on the Dolphin price (+0.38 to +0.48).
-- **Positive carbon prices only** (Dolphin n = 31): local stringency is +0.33 (p < 0.05) with CSCC, and the CSCC coefficient is −0.94 (p < 0.01).
+- **Local stringency predicts climate stringency, but not the OECD rate.** It is +0.27 to +0.39 SD on the Dolphin price and EPS climate (p < 0.1 or better), and a smaller, insignificant +0.13 to +0.14 on the OECD rate, whose sample is almost all carbon pricers.
+- **The CSCC result doesn't come from general environmental preferences.** Holding local stringency fixed, own CSCC is if anything more negative for the two prices (Dolphin −0.19 → −0.25, OECD −0.17 → −0.20), and population share is significantly negative for both (−0.10 and −0.23, against −0.06 and −0.21 in the main spec). On EPS climate the positive size coefficients shrink (CSCC +0.14 → +0.06, population +0.21 → +0.14).
+- **Part of the inequality effect is general stringency.** Gini loses a third to a half of its coefficient on the Dolphin price and on EPS climate and becomes insignificant there. It stays significant for the OECD rate. Income barely moves.
+- **Without the US, China and India** (n = 37 each), local stringency is +0.28 to +0.32 on the Dolphin price (p < 0.1), +0.35 to +0.40 on EPS climate (p < 0.05) and +0.15 to +0.16 (insignificant) on the OECD rate. The CSCC coefficients are all insignificant (Dolphin −0.18, OECD −0.08, EPS +0.22, which was +0.34\*\* in the main spec on this sample). Population share stays positive for EPS (+0.31, p < 0.05). Democracy becomes significant on the Dolphin price (+0.33 to +0.45, p < 0.1 or better).
+- **Positive carbon prices only** (Dolphin n = 33): local stringency is +0.28 (p < 0.1) with CSCC, and the CSCC coefficient is −0.89 (p < 0.01).
 - **Caveat: the local index has little spread within the EU.** EU emission standards are harmonised, so 13 of the 40 countries score exactly 2.75, and most of the remaining variation comes from the 11 countries with NOx or SOx taxes. The index is correlated 0.52 with `eps_climate` and 0.78 with the headline EPS.
 
 **Sensitivity: ambient air quality standards.** Spec `local_aqs` measures local environmental stringency a second way, by how strict each country's legal limits on outdoor concentrations are. `generate_local_air_standards.py` takes the WHO Air Quality Standards database (3rd edition, January 2026; one cross-section, 137 countries with at least one standard) and compares each standard with the WHO guideline for the same pollutant and averaging time, as ln(standard / guideline). A pollutant's gap is the mean over the averaging times the country sets. `aqs_local` is minus the mean gap over CO, NO2, PM10 and PM2.5, the pollutants whose damage is mostly at home, so 0 means at the WHO guidelines and higher is stricter. (`aqs_all` also includes O3 and SO2.) A missing standard is skipped, not counted as lax. Benzene and black carbon aren't in the database.
 
 | | Dolphin: CSCC | Dolphin: pop | OECD rate: CSCC | OECD rate: pop | EPS climate: CSCC | EPS climate: pop |
 |---|---|---|---|---|---|---|
-| AQS stringency | +0.12 (0.12) | +0.13 (0.13) | −0.06 (0.06) | −0.03 (0.07) | +0.02 (0.18) | +0.01 (0.16) |
-| CSCC, spec 2 / pop share | −0.12\*\* (0.06) | +0.02 (0.05) | −0.16\*\*\* (0.06) | −0.01 (0.06) | +0.13 (0.09) | +0.21\*\* (0.08) |
-| *same, main spec, same sample* | −0.13\*\* | +0.01 | −0.15\*\* | −0.01 | +0.12 | +0.21\*\* |
-| n | 99 | 99 | 64 | 64 | 39 | 39 |
+| AQS stringency | +0.10 (0.12) | +0.11 (0.12) | −0.10 (0.07) | −0.07 (0.07) | −0.08 (0.18) | −0.09 (0.16) |
+| CSCC, spec 2 / pop share | −0.12\*\* (0.06) | +0.02 (0.04) | −0.16\*\*\* (0.05) | −0.02 (0.06) | +0.11 (0.10) | +0.20\*\* (0.09) |
+| *same, main spec, same sample* | −0.13\*\* | +0.01 | −0.14\*\* | −0.01 | +0.14 | +0.21\*\* |
+| n | 102 | 102 | 65 | 65 | 40 | 40 |
 
-- **The AQS index doesn't predict carbon pricing or climate stringency,** and adding it changes no other coefficient by more than 0.02. Without the US, China and India the result is the same.
-- **The one exception is positive Dolphin prices** (n = 39): AQS stringency is +0.58 to +0.63 (p < 0.01) and the CSCC coefficient goes from −0.68\*\*\* to +0.26 (insignificant). That is Norway, which has both the strictest standards and the highest price. Without it, AQS stringency falls to +0.37 to +0.38 (p = 0.12 with CSCC, p < 0.05 with population share).
-- **The standards measure something other than the EPS local index.** Across the 40 EPS countries, the two rank-correlate −0.36, and `aqs_local` is uncorrelated with `eps_climate` (0.01). Across the 99 Dolphin countries it is uncorrelated with GDP per capita, democracy and corruption (|ρ| ≤ 0.15). Norway, Israel and New Zealand are at or close to the WHO guidelines. Japan, Chile, Brazil, China and the US have the laxest standards in the EPS sample, even though Japan, Korea and the US score high on the EPS local index.
+- **The AQS index doesn't predict carbon pricing or climate stringency,** and adding it moves the size coefficients by at most 0.03. Without the US, China and India the result is the same.
+- **Positive Dolphin prices** (n = 41): AQS stringency is +0.20 to +0.38 (insignificant), and the CSCC coefficient goes from −0.67\*\* in the main spec on the same countries to −0.40 (insignificant). Norway, which has both the strictest standards and the highest price, carries the positive AQS coefficient: without it, it falls to +0.03 to +0.12.
+- **The standards measure something other than the EPS local index.** Across the 40 EPS countries, the two rank-correlate −0.36, and `aqs_local` is uncorrelated with `eps_climate` (0.01). Across the 102 Dolphin countries it is uncorrelated with GDP per capita, democracy and corruption (|ρ| ≤ 0.15). Norway, Israel and New Zealand are at or close to the WHO guidelines. Japan, Chile, Brazil, China and the US have the laxest standards in the EPS sample, even though Japan, Korea and the US score high on the EPS local index.
 - **Caveats.** These are legal limits, not enforcement or air quality. EU members share one set of limit values (−0.71; 19 of the 40 EPS countries, Sweden is a little stricter). Missing standards are skipped, so countries that set few (Canada has two of the four pollutants) are scored on those only. The CO standards of India and Indonesia are stricter than the WHO guideline, which makes them look stricter overall than their PM and NO2 limits alone would.
 
-**Sensitivity: trade openness.** Carbon leakage runs through trade: a country that prices carbon alone loses more output and emissions to unpriced competitors the more open it is, so openness should lower unilateral carbon prices. Spec `trade` adds `real_open`, *real openness* (Alcalá & Ciccone 2004): exports plus imports of goods and services in US$ as a % of GDP in PPP $, from the World Bank (`NE.TRD.GNFS.ZS` × `NY.GDP.MKTP.CD` / `NY.GDP.MKTP.PP.CD`), averaged over 2015–2019 because 2020 trade was distorted by COVID. Nominal trade/GDP overstates openness in poor countries, where non-traded goods are cheap, and deflating by PPP GDP removes that. India, Indonesia and Brazil are the least open (13–16%) and Luxembourg and Ireland the most (346%, 212%; median 56% in the EPS sample). Spec `trade_log` uses its log, which damps those two. Burundi, Jamaica, Jordan, Liberia and Nigeria have no 2015–2019 trade data, so the Dolphin sample falls from 128 to 123 and the OECD sample from 70 to 68. (Nominal trade/GDP, `trade_open`, is still saved in `kitchen_sink_inputs.csv`.)
+**Sensitivity: trade openness.** Carbon leakage runs through trade: a country that prices carbon alone loses more output and emissions to unpriced competitors the more open it is, so openness should lower unilateral carbon prices. Spec `trade` adds `real_open`, *real openness* (Alcalá & Ciccone 2004): exports plus imports of goods and services in US$ as a % of GDP in PPP $, from the World Bank (`NE.TRD.GNFS.ZS` × `NY.GDP.MKTP.CD` / `NY.GDP.MKTP.PP.CD`), averaged over 2015–2019 because 2020 trade was distorted by COVID. Nominal trade/GDP overstates openness in poor countries, where non-traded goods are cheap, and deflating by PPP GDP removes that. India, Indonesia and Brazil are the least open (13–16%) and Luxembourg and Ireland the most (346%, 212%; median 57% in the EPS sample). Spec `trade_log` uses its log, which damps those two. Burundi, Jamaica, Jordan, Liberia and Nigeria have no 2015–2019 trade data, so the Dolphin sample falls from 132 to 127 and the OECD sample from 71 to 69. (Nominal trade/GDP, `trade_open`, is still saved in `kitchen_sink_inputs.csv`.)
 
 | | Dolphin: CSCC | Dolphin: pop | OECD rate: CSCC | OECD rate: pop | EPS climate: CSCC | EPS climate: pop |
 |---|---|---|---|---|---|---|
-| Real openness | −0.33 | −0.25 | +0.07 | +0.14 | −0.44\* | −0.42\* |
-| CSCC, spec 2 / pop share | −0.20\*\* | −0.00 | −0.13\* | +0.00 | +0.03 | +0.17\* |
-| *same, main spec* | −0.13\*\* | +0.00 | −0.14\*\* | −0.00 | +0.12 | +0.21\*\* |
-| GDP per capita | +0.68\*\* | +0.58\*\* | +0.26 | +0.18 | +0.90\*\*\* | +0.90\*\*\* |
-| *same, main spec* | +0.40\*\* | +0.38\*\* | +0.34\*\*\* | +0.32\*\*\* | +0.49\*\*\* | +0.51\*\*\* |
-| n | 123 | 123 | 68 | 68 | 39 | 39 |
+| Real openness | −0.31 | −0.23 | +0.12 | +0.18 | −0.35 | −0.35\* |
+| CSCC, spec 2 / pop share | −0.19\*\* | −0.00 | −0.11 | +0.00 | +0.06 | +0.17\* |
+| *same, main spec* | −0.13\*\* | +0.01 | −0.13\*\* | −0.00 | +0.14 | +0.21\*\* |
+| GDP per capita | +0.67\*\* | +0.57\*\* | +0.22 | +0.15 | +0.84\*\*\* | +0.84\*\*\* |
+| *same, main spec* | +0.41\*\* | +0.38\*\* | +0.35\*\*\* | +0.32\*\*\* | +0.50\*\*\* | +0.52\*\*\* |
+| n | 127 | 127 | 69 | 69 | 40 | 40 |
 
-- **Openness goes with lower climate stringency, not a lower OECD rate.** Real openness is −0.25 to −0.33 on the Dolphin price (insignificant) and −0.42 to −0.44 on EPS climate (p < 0.1). On the OECD rate, a sample of mostly pricing countries, it is ≈ 0. Without the US, China and India the signs are the same and nothing is significant.
-- **Among positive Dolphin prices it is large:** −0.60 to −0.73 (p < 0.1 or better), and −1.0 (p < 0.01) without the US, China and India, where population share also turns more negative (−0.25\*\* → −0.49\*\*\*).
-- **The CSCC coefficient on the Dolphin price grows** (−0.13 → −0.20, p < 0.05; −0.67 → −0.80 among positive prices). On EPS climate the size coefficients shrink (CSCC +0.12 → +0.03, population +0.21\*\* → +0.17\*).
-- **It works through income.** Real openness correlates 0.79 with GDP per capita in the EPS sample (rich countries have both high trade and high price levels), so adding it pushes the income coefficient up (EPS +0.49 → +0.90) and the two partly offset. On the OECD rate income loses significance. Gini, land area and corruption keep their signs and significance.
+- **Openness goes with lower climate stringency, not a lower OECD rate.** Real openness is −0.23 to −0.31 on the Dolphin price (insignificant) and −0.35 on EPS climate (p < 0.1 with population share only). On the OECD rate, a sample of mostly pricing countries, it is small, positive and insignificant (+0.12 to +0.18). Without the US, China and India the signs are the same and nothing is significant.
+- **Among positive Dolphin prices it is large:** −0.53 to −0.65 (p < 0.1 or better), and −0.83 to −0.85 (p < 0.01) without the US, China and India, where population share also turns more negative (−0.23\*\* → −0.42\*\*\*).
+- **The CSCC coefficient on the Dolphin price grows** (−0.13 → −0.19, p < 0.05; −0.66 → −0.77 among positive prices). On EPS climate the size coefficients shrink (CSCC +0.14 → +0.06, population +0.21\*\* → +0.17\*).
+- **It works through income.** Real openness correlates 0.79 with GDP per capita in the EPS sample (rich countries have both high trade and high price levels), so adding it pushes the income coefficient up (EPS +0.50 → +0.84) and the two partly offset. On the OECD rate income loses significance. Gini, land area and corruption keep their signs and significance.
 - **Caveat: Luxembourg and Ireland.** The level is heavy-tailed, and the positive-price results lean on them. Section 6b (B2) has the log version and a version without the two.
 
 **Caveats:**
-- **The EPS regression has 8 parameters on 39 observations** (10 with interactions), so its coefficients are imprecise.
+- **The EPS regression has 8 parameters on 40 observations** (10 with interactions), so its coefficients are imprecise.
 - **The Dolphin price is zero for most countries,** so the full-sample OLS mixes whether a country prices carbon at all with how much. Section 10b models the two separately.
-- GDP per capita, corruption, democracy and Gini are strongly correlated (corruption correlates −0.68 with GDP per capita and −0.72 with democracy in the Dolphin sample, and more strongly in the smaller OECD and EPS samples), so their separate coefficients are imprecise.
+- GDP per capita, corruption, democracy and Gini are strongly correlated (corruption correlates −0.71 with GDP per capita and −0.71 with democracy in the Dolphin sample, and more strongly in the smaller OECD and EPS samples), so their separate coefficients are imprecise.
 - Regressors are in levels, so heavy-tailed ones (land area, assets, population, GDP per capita) are driven by a few countries, as the Norway and Russia results show.
 
 ### 10b. Tobit vs double hurdle for the Dolphin price
@@ -884,30 +890,30 @@ Two thirds of countries have a zero Dolphin price, so `regress_dolphin_hurdle.py
 - **Tobit:** one latent price drives both margins, price = max(0, Xβ + ε). Each regressor has one coefficient for whether a country prices carbon and how high.
 - **Cragg double hurdle:** a probit for whether the price is positive, plus a truncated normal regression for the price given that it is positive, with separate coefficients. Tobit is the special case in which the probit coefficients equal β/σ, so a likelihood-ratio test of Tobit against the hurdle (df = number of probit coefficients) tests whether one process drives both.
 
-Regressors are standardised. The price is divided by its SD ($10.8/t) but not centred, so zero stays the censoring point. Effects are reported as average marginal effects (AMEs, delta-method SEs). The main spec has the seven main effects; as in section 10, a sensitivity spec adds the two interactions.
+Regressors are standardised. The price is divided by its SD ($10.7/t) but not centred, so zero stays the censoring point. Effects are reported as average marginal effects (AMEs, delta-method SEs). The main spec has the seven main effects; as in section 10, a sensitivity spec adds the two interactions.
 
 **Likelihood-ratio tests: Tobit is rejected in every spec.**
 
 | Spec | Sample | n (positive) | LR, CSCC | p, CSCC | LR, pop | p, pop | df |
 |---|---|---|---|---|---|---|---|
-| Main effects | full | 128 (40) | 33.2 | < 0.0001 | 29.8 | 0.0002 | 8 |
-| Main effects | without US, China, India | 125 (38) | 19.1 | 0.014 | 19.3 | 0.013 | 8 |
-| With interactions | full | 128 (40) | 44.8 | < 0.0001 | 42.1 | < 0.0001 | 10 |
-| With interactions | without US, China, India | 125 (38) | 28.3 | 0.002 | 29.2 | 0.001 | 10 |
+| Main effects | full | 132 (42) | 32.7 | 0.0001 | 29.3 | 0.0003 | 8 |
+| Main effects | without US, China, India | 129 (40) | 19.0 | 0.015 | 19.3 | 0.013 | 8 |
+| With interactions | full | 132 (42) | 44.6 | < 0.0001 | 41.7 | < 0.0001 | 10 |
+| With interactions | without US, China, India | 129 (40) | 28.7 | 0.001 | 29.6 | 0.001 | 10 |
 
 **Average marginal effects, main effects spec, full sample (robust SE):**
 
 | | Tobit: E[price] (SD), CSCC | Tobit: pop | Hurdle: P(price > 0), CSCC | Hurdle: P(price > 0), pop | Hurdle: E[price \| price > 0] (SD), CSCC | Hurdle: E[price \| price > 0], pop |
 |---|---|---|---|---|---|---|
-| CSCC, spec 2 | −0.03 (0.04) | | +0.16\*\* (0.08) | | −0.92\*\* (0.46) | |
-| Population share | | +0.08 (0.05) | | +0.04 (0.03) | | −2.43\*\* (1.04) |
-| Corruption | −0.18\*\* (0.08) | −0.15\*\* (0.07) | −0.03 (0.03) | −0.04 (0.04) | −0.79 (0.65) | −0.84 (0.65) |
-| Democracy | +0.23\*\* (0.09) | +0.27\*\*\* (0.09) | +0.13\*\*\* (0.04) | +0.12\*\*\* (0.03) | +1.16 (0.84) | +0.88 (0.78) |
-| Gini | −0.13\*\* (0.06) | −0.13\*\* (0.06) | −0.03 (0.03) | −0.03 (0.03) | −0.51\*\* (0.24) | −0.42\* (0.25) |
-| Fossil fuel assets, 1995 | +0.05 (0.07) | +0.04 (0.07) | −0.00 (0.03) | +0.00 (0.03) | +0.63\*\*\* (0.20) | +0.58\*\*\* (0.20) |
-| Land area | +0.02 (0.06) | −0.04 (0.06) | −0.03 (0.06) | −0.00 (0.04) | +0.04 (0.09) | −0.05 (0.08) |
-| GDP per capita | +0.10 (0.07) | +0.10 (0.07) | +0.10\* (0.05) | +0.11\*\* (0.05) | −0.05 (0.14) | −0.06 (0.14) |
-| n | 128 | 128 | 128 | 128 | 40 | 40 |
+| CSCC, spec 2 | −0.03 (0.04) | | +0.16\*\* (0.08) | | −0.84\*\* (0.42) | |
+| Population share | | +0.08 (0.05) | | +0.04 (0.03) | | −2.32\*\* (1.02) |
+| Corruption | −0.18\*\* (0.08) | −0.16\*\* (0.07) | −0.03 (0.03) | −0.04 (0.04) | −0.69 (0.64) | −0.74 (0.64) |
+| Democracy | +0.23\*\* (0.10) | +0.27\*\*\* (0.09) | +0.13\*\*\* (0.04) | +0.12\*\*\* (0.03) | +1.11 (0.80) | +0.83 (0.74) |
+| Gini | −0.13\*\* (0.06) | −0.13\*\* (0.06) | −0.03 (0.03) | −0.03 (0.03) | −0.54\*\* (0.24) | −0.45\* (0.25) |
+| Fossil fuel assets, 1995 | +0.05 (0.07) | +0.05 (0.07) | −0.00 (0.03) | +0.00 (0.03) | +0.66\*\*\* (0.20) | +0.61\*\*\* (0.21) |
+| Land area | +0.02 (0.06) | −0.04 (0.06) | −0.03 (0.05) | −0.00 (0.04) | +0.03 (0.09) | −0.04 (0.09) |
+| GDP per capita | +0.10 (0.07) | +0.10 (0.07) | +0.10\* (0.05) | +0.11\*\* (0.05) | −0.03 (0.14) | −0.05 (0.14) |
+| n | 132 | 132 | 132 | 132 | 42 | 42 |
 
 The participation columns are the change in the probability of pricing carbon per 1 SD of the regressor (e.g. +0.13 = 13 percentage points). The other columns are in SDs of the price.
 
@@ -915,8 +921,8 @@ The participation columns are the change in the probability of pricing carbon pe
 - **Whether a country prices carbon and how much are different processes.** The LR test rejects Tobit at p < 0.02 in all eight specs, so a single latent price is the wrong model. Tobit's coefficients average two margins that respond to different things.
 - **Participation is about democracy.** A 1 SD increase in democracy raises the probability of pricing carbon by 12–14 percentage points (p < 0.01), with either size measure and with or without the US, China and India. With democracy controlled, corruption has no participation effect (−0.02 to −0.04; it was −0.12, p < 0.01, without democracy). GDP per capita is weaker (+0.08 to +0.11; p < 0.05 with population share, insignificant or p < 0.1 with CSCC).
 - **Own CSCC doesn't predict participation.** The spec 2 CSCC AME is +0.16 (p < 0.05), driven by the US and China, which have high CSCCs and (sub-national or national) carbon prices. Without the US, China and India it is +0.06 (insignificant). Population share has no participation effect (+0.03 to +0.04).
-- **Nothing institutional predicts the price level among pricers.** Corruption (about −0.8 SD) and democracy (+0.9 to +1.2 SD) are both insignificant once they are in together, and Gini is negative (−0.42 to −0.57, p < 0.1 or better). The asset effect on the price level (+0.58 to +0.65, p < 0.01) is Norway again: without it, about −0.3 (p ≈ 0.8) in both versions.
-- **The intensity stage is poorly identified.** It has 38–40 observations, and prices are very right-skewed (Norway, Sweden and Finland are above $55/t). The truncated model therefore fits them as the far tail of a latent price centred well below zero, which inflates its marginal effects. The size measures are significantly negative in the full sample (CSCC −0.92, population share −2.43 SD) but insignificant without the US, China and India (−0.11, −0.44). With so few observations this instability, like the positive-price OLS, shouldn't be read as evidence.
+- **Nothing institutional predicts the price level among pricers.** Corruption (about −0.7 to −0.8 SD) and democracy (+0.8 to +1.1 SD) are both insignificant once they are in together, and Gini is negative (−0.45 to −0.60, p < 0.1 or better). The asset effect on the price level (+0.61 to +0.68, p < 0.01) is Norway again: without it, about −0.4 (p ≈ 0.75) in both versions.
+- **The intensity stage is poorly identified.** It has 40–42 observations, and prices are very right-skewed (Norway, Sweden and Finland are above $55/t). The truncated model therefore fits them as the far tail of a latent price centred well below zero, which inflates its marginal effects. The size measures are significantly negative in the full sample (CSCC −0.84, population share −2.32 SD) but insignificant without the US, China and India (−0.07, −0.38). With so few observations this instability, like the positive-price OLS, shouldn't be read as evidence.
 - **Sensitivity: interactions.** Adding the two interactions doesn't change this, and Tobit is still rejected (p ≤ 0.002).
 
 ## 11. Timing of carbon price adoption
@@ -933,60 +939,306 @@ Section 10b found that the clearest signal is in *whether* a country prices carb
 - **Discrete-time hazard.** Each country is at risk from 1990 until its first year with a positive Dolphin price; that year is the event and later years are dropped.
 - **Complementary log-log GLM.** This is the discrete-time analogue of a Cox proportional hazards model, so exp(coef) is a hazard ratio: the proportional change in the yearly adoption probability per 1 SD of the regressor. Standard errors are clustered by country.
 - **Regressors.** Slim: one size measure, log GDP per capita (t−1), corruption (t−1) and democracy (t−1). Full adds Gini, 1995 fossil assets and land area. As in section 10, the size measure is either own CSCC (each of specs 1–4, size `cscc`) or population share (size `pop`), never both. All are standardised, and every model includes a cubic in calendar time (the baseline hazard) and an EU ETS coverage dummy.
-- **Samples.** 19 of the 44 adoptions are EU members in 2005, which came with the EU ETS rather than a national decision. The non-EU samples drop ever-EU members (the UK included), leaving 19 adoptions: Norway 1991, Canada 2007, Switzerland and Iceland 2008, the US 2009, New Zealand 2010, Ukraine 2011, Japan and Australia 2012, China 2013, Kazakhstan and Mexico 2014, Korea 2015, Chile and Colombia 2017, Argentina 2018, Singapore and South Africa 2019, Uruguay 2022 and Indonesia 2023.
+- **Samples.** 19 of the 45 adoptions are EU members in 2005, which came with the EU ETS rather than a national decision. The non-EU samples drop ever-EU members (the UK included), leaving 19 adoptions: Norway 1991, Canada 2007, Switzerland and Iceland 2008, the US 2009, New Zealand 2010, Ukraine 2011, Japan and Australia 2012, China 2013, Kazakhstan and Mexico 2014, Korea 2015, Chile and Colombia 2017, Argentina 2018, Singapore and South Africa 2019, Uruguay 2022 and Indonesia 2023.
 
 **Hazard ratios, size = own CSCC (spec 2):**
 
 | | Slim: all | Slim: non-EU | Slim: non-EU, no US/CHN/IND | Full: all | Full: non-EU | Full: non-EU, no US/CHN/IND |
 |---|---|---|---|---|---|---|
-| CSCC, spec 2 | 1.10\* | 1.14\*\* | 1.20 | 1.07 | 1.13 | 1.22 |
-| Log GDP per capita (t−1) | 4.31\*\*\* | 7.86\*\*\* | 9.02\*\*\* | 3.35\*\* | 6.23\*\*\* | 8.06\*\*\* |
-| Corruption (t−1) | 1.21 | 1.78 | 2.13\* | 1.15 | 1.69 | 2.50\* |
-| Democracy (t−1) | 2.83\*\*\* | 3.02\*\*\* | 4.15\*\*\* | 2.99 | 2.86 | 5.83\*\*\* |
-| Gini | | | | 0.57 | 0.64 | 0.61 |
-| Fossil fuel assets, 1995 | | | | 1.08 | 1.05 | 1.42 |
-| Land area | | | | 1.18 | 1.20 | 0.91 |
-| Countries | 159 | 134 | 131 | 127 | 103 | 100 |
-| Adoptions | 44 | 19 | 17 | 42 | 18 | 16 |
+| CSCC, spec 2 | 1.09\* | 1.14\*\* | 1.21 | 1.06 | 1.11 | 1.16 |
+| Log GDP per capita (t−1) | 4.38\*\*\* | 7.84\*\*\* | 8.96\*\*\* | 3.48\*\* | 6.34\*\*\* | 8.30\*\*\* |
+| Corruption (t−1) | 1.19 | 1.77 | 2.12\* | 1.14 | 1.66 | 2.47\* |
+| Democracy (t−1) | 2.86\*\*\* | 3.00\*\*\* | 4.13\*\*\* | 3.29\* | 3.03 | 6.26\*\*\* |
+| Gini | | | | 0.53 | 0.61 | 0.58 |
+| Fossil fuel assets, 1995 | | | | 1.11 | 1.07 | 1.45 |
+| Land area | | | | 1.15 | 1.18 | 0.91 |
+| Countries | 162 | 136 | 133 | 131 | 106 | 103 |
+| Adoptions | 45 | 19 | 17 | 44 | 19 | 17 |
 
 **Hazard ratios, size = population share:**
 
 | | Slim: all | Slim: non-EU | Slim: non-EU, no US/CHN/IND | Full: all | Full: non-EU | Full: non-EU, no US/CHN/IND |
 |---|---|---|---|---|---|---|
-| Population share | 1.59\*\*\* | 1.95\*\*\* | 1.43\* | 1.42\* | 1.81\*\* | 1.41\*\* |
-| Log GDP per capita (t−1) | 5.56\*\*\* | 13.12\*\*\* | 10.21\*\*\* | 4.31\*\*\* | 10.52\*\*\* | 9.76\*\*\* |
-| Corruption (t−1) | 1.23 | 2.08\* | 1.76 | 1.20 | 2.05 | 2.22 |
-| Democracy (t−1) | 2.95\*\*\* | 3.43\*\*\* | 3.48\*\*\* | 2.94\* | 3.19\*\* | 5.15\*\*\* |
-| Gini | | | | 0.63 | 0.73 | 0.62 |
-| Fossil fuel assets, 1995 | | | | 1.06 | 1.09 | 1.40 |
-| Land area | | | | 1.14 | 1.10 | 0.90 |
-| Countries | 159 | 134 | 131 | 127 | 103 | 100 |
-| Adoptions | 44 | 19 | 17 | 42 | 18 | 16 |
+| Population share | 1.59\*\*\* | 1.94\*\*\* | 1.44\* | 1.41 | 1.78\*\* | 1.40\*\* |
+| Log GDP per capita (t−1) | 5.53\*\*\* | 13.04\*\*\* | 10.13\*\*\* | 4.47\*\*\* | 10.52\*\*\* | 9.84\*\*\* |
+| Corruption (t−1) | 1.21 | 2.07\* | 1.74 | 1.19 | 2.00 | 2.20 |
+| Democracy (t−1) | 2.97\*\*\* | 3.42\*\*\* | 3.46\*\*\* | 3.18\* | 3.31\*\* | 5.56\*\*\* |
+| Gini | | | | 0.58 | 0.69 | 0.58 |
+| Fossil fuel assets, 1995 | | | | 1.07 | 1.09 | 1.42 |
+| Land area | | | | 1.11 | 1.08 | 0.89 |
+| Countries | 162 | 136 | 133 | 131 | 106 | 103 |
+| Adoptions | 45 | 19 | 17 | 44 | 19 | 17 |
 
-A hazard ratio above 1 means earlier adoption (e.g. 2.83 = the yearly adoption probability is 2.83× higher per 1 SD).
+A hazard ratio above 1 means earlier adoption (e.g. 2.86 = the yearly adoption probability is 2.86× higher per 1 SD).
 
 **Own CSCC hazard ratio, all four specs:**
 
 | Covariates | Sample | Spec 1 | Spec 2 | Spec 3 | Spec 4 |
 |---|---|---|---|---|---|
-| Slim | all | 1.08 | 1.10\* | 0.97 | 1.30 |
+| Slim | all | 1.07 | 1.09\* | 0.96 | 1.30 |
 | Slim | non-EU | 1.09 | 1.14\*\* | 0.96 | 1.50\* |
-| Slim | non-EU, no US/CHN/IND | 0.71 | 1.20 | 0.73 | 0.90 |
-| Full | all | 0.98 | 1.07 | 0.88 | 1.17 |
-| Full | non-EU | 1.00 | 1.13 | 0.88 | 1.33 |
-| Full | non-EU, no US/CHN/IND | 0.82 | 1.22 | 0.81 | 1.05 |
+| Slim | non-EU, no US/CHN/IND | 0.72 | 1.21 | 0.73 | 0.90 |
+| Full | all | 0.97 | 1.06 | 0.87 | 1.16 |
+| Full | non-EU | 0.99 | 1.11 | 0.86 | 1.31 |
+| Full | non-EU, no US/CHN/IND | 0.80 | 1.16 | 0.79 | 1.03 |
 
 **Findings:**
 - **Income drives adoption timing.** 1 SD higher GDP per capita multiplies the yearly adoption probability by 3.4–13 (p < 0.05) in every sample, size measure and covariate set. Rich countries adopt carbon pricing first. The ratios are larger than without democracy (2.8–5.7), because income and democracy pull in the same direction while corruption, which correlates negatively with both, now carries an HR above 1.
-- **Democracies adopt earlier.** 1 SD higher democracy multiplies the yearly adoption probability by 2.8–5.8, significant (p < 0.1 or better) everywhere except the full CSCC model on all and non-EU countries (2.99 and 2.86, insignificant). This matches section 10b, where democracy is the only robust predictor of pricing at all.
-- **Corruption no longer delays adoption.** It had HR 0.53 (p < 0.1) without democracy. With democracy controlled it is 1.2–2.5 and mostly insignificant (p < 0.1 in three of twelve models). Corruption's earlier effect was democracy's.
-- **Own CSCC doesn't speed adoption.** Spec 2 (HR 1.07–1.22) is significant only in the slim model with the US and China included, both early large adopters with high spec 2 CSCCs. Across specs, the only other significant ratio is spec 4 in the slim non-EU model (1.50, p < 0.1). With population share out of the model, specs 1 and 3 no longer show higher-CSCC countries adopting *later* in the full model (0.81–1.00, insignificant): that earlier result came from including CSCC and population together.
-- **More populous countries adopt earlier** (population share HR 1.4–2.0, p < 0.1 or better, in every sample and covariate set) once income is controlled. Land area is not significant (0.90–1.20). That is consistent with section 3's finding that larger countries have more climate policies, and the opposite of a free-rider story in which small countries hold back. 1995 fossil assets and Gini are insignificant.
+- **Democracies adopt earlier.** 1 SD higher democracy multiplies the yearly adoption probability by 2.9–6.3, significant (p < 0.1 or better) everywhere except the full CSCC model on non-EU countries (3.03, insignificant). This matches section 10b, where democracy is the only robust predictor of pricing at all.
+- **Corruption no longer delays adoption.** It had HR 0.53 (p < 0.1) without democracy. With democracy controlled it is 1.1–2.5 and mostly insignificant (p < 0.1 in three of twelve models). Corruption's earlier effect was democracy's.
+- **Own CSCC doesn't speed adoption.** Spec 2 (HR 1.06–1.21) is significant only in the slim model with the US and China included, both early large adopters with high spec 2 CSCCs. Across specs, the only other significant ratio is spec 4 in the slim non-EU model (1.50, p < 0.1). With population share out of the model, specs 1 and 3 no longer show higher-CSCC countries adopting *later* in the full model (0.79–0.99, insignificant): that earlier result came from including CSCC and population together.
+- **More populous countries adopt earlier** (population share HR 1.4–1.9, p < 0.1 or better, in every sample and covariate set except the full model on all countries, 1.41, p = 0.11) once income is controlled. Land area is not significant (0.89–1.18). That is consistent with section 3's finding that larger countries have more climate policies, and the opposite of a free-rider story in which small countries hold back. 1995 fossil assets and Gini are insignificant.
 
 **Caveats:**
-- **Only 16–19 adoptions outside the EU,** with 4–7 regressors plus the time cubic, so the non-EU full models are thin.
+- **Only 17–19 adoptions outside the EU,** with 4–7 regressors plus the time cubic, so the non-EU full models are thin.
 - **Adoption is any positive Dolphin price,** including sub-national schemes (RGGI for the US, provincial schemes for Canada, pilot ETSs for China) and very low coverage. The adoption year therefore marks a country's first carbon price, however small.
 - The Gini, land area and population share regressors are measured around 2020, after many adoptions.
+
+## 12. Subsidies vs taxes
+
+The subsidy / tax substitution mechanism makes two testable predictions, which an instrument-neutral collective action model does not:
+1. **Larger countries tilt toward subsidies:** the subsidy share σ_i = s_i / (s_i + T_i) rises with size.
+2. **Higher-damage countries subsidize more but don't tax more,** consistent with substitution T_i = γ_i − s_i.
+
+`slides_subsidy_tax/make_slides.py` builds the deck's evidence frames (Pipeline): prediction 1, the damage gradients of subsidies (EPS) and taxes (Dolphin & Merkle price, all countries and those that price; EPS score as a check), and both gradients holding market size (log GDP) constant. The R&D-to-deployment shift by period (`regress_pred1_periods.py`) and the patent tilt are backup frames in `empirics_backup.tex`. `regress_subsidy_tax_split.py` splits prediction 1 by type of subsidy (section 12b); `regress_pred1_controls.py` adds EU, trade and export carbon controls (12d, 12e).
+
+**Measurement.** The 40 OECD EPS countries, 2020 (section 6).
+- s_i: the EPS non-price score `eps_nonprice` (0–6): renewable trading schemes, low-carbon public R&D, solar and wind support.
+- T_i: the EPS carbon price score `eps_carbon_price` (0–6): CO2 tax and CO2 trading.
+- Size: log population. Damages γ_i: own-country SCC spec 2 (BHM long run, SSP2, RCP6.0), the one spec positive for every EPS country.
+- Controls: GDP per capita, Gini, V-Dem corruption, V-Dem democracy, 1995 fossil assets *per capita* and *population density*. These differ from the section 10 kitchen sink, where fossil assets and land area enter in levels: levels scale with country size, the regressor of interest in prediction 1, and absorb part of it.
+
+Standardised OLS coefficients (SD of outcome per SD of regressor), HC1 SEs.
+
+### 12a. Main results (slides)
+
+**Prediction 1.** σ_i has a rank correlation of 0.54 with population (p < 0.001, N = 39; Russia scores 0 on both, so its share is undefined). Coefficient on log population:
+
+| | Raw | Controls | Controls, no US/CHN/IND |
+|---|---|---|---|
+| Subsidy share σ_i | +0.53\*\*\* (39) | +0.41\*\* (39) | +0.43\*\* (36) |
+
+**Prediction 2.** With controls (N = 40), own damages (spec 2) raise subsidies (+0.29\*\*\*) and lower taxes (−0.17\*\*\*).
+
+**Robustness across size and damages measures.** Prediction 1 uses log population (population share as a check). Prediction 2 uses population share, since damages are linear in population, and own CSCC specs 1–4:
+
+| Outcome | Controls | Log pop. | Pop. share | Spec 1 | Spec 2 | Spec 3 | Spec 4 |
+|---|---|---|---|---|---|---|---|
+| Subsidy share σ_i | none | +0.53\*\*\* | +0.38\*\*\* | +0.45\*\*\* | +0.33\*\*\* | +0.39\*\*\* | +0.41\*\*\* |
+| | controls | +0.41\*\* | +0.07 | +0.23 | +0.26\*\*\* | +0.17 | +0.12 |
+| | controls, no US/CHN/IND | +0.43\*\* | +0.64\*\*\* | +0.47\*\* | +0.33\* | +0.42\* | +0.27 |
+| Subsidies s_i | none | – | +0.13 | +0.22\*\* | +0.24\*\*\* | +0.22\*\*\* | +0.21\* |
+| | controls | – | +0.28 | +0.32\*\*\* | +0.29\*\*\* | +0.31\*\*\* | +0.26\*\* |
+| | controls, no US/CHN/IND | – | +0.32\* | +0.08 | +0.20 | +0.05 | +0.19 |
+| Taxes T_i | none | – | −0.34\*\*\* | −0.37\*\*\* | −0.27\*\* | −0.31\*\*\* | −0.25 |
+| | controls | – | +0.04 | −0.09 | −0.17\*\*\* | −0.05 | +0.02 |
+| | controls, no US/CHN/IND | – | −0.11 | −0.17 | −0.06 | −0.16 | −0.01 |
+
+- **Prediction 1 holds** in log population with and without controls and without the three largest countries. In population share it holds without controls and without the big three, but not with controls on the full sample (+0.07).
+- **Prediction 2 holds with spec 2** (subsidies up, taxes down, both p < 0.01 with controls). Subsidies rise with own damages in every spec on the full sample; the tax side is negative everywhere without controls but significant with controls only for spec 2. Without the US, China and India, neither side is significant for the damages specs.
+
+### 12b. R&D vs deployment
+
+The non-price score mixes deployment support, which mostly subsidises installing existing technology, with low-carbon public R&D, the closest EPS instrument to true innovation. If the mechanism is right, the size tilt should be stronger for R&D. `regress_subsidy_tax_split.py` reruns prediction 1 with s_i replaced by one piece at a time, keeping T_i, controls and log population as in 12a → `output/regressions/subsidy_tax_split.csv`:
+- **R&D:** `RD_SUB` (0–6).
+- **Feed-in:** mean of `FIT_SOLAR` and `FIT_WIND`.
+- **Deployment:** feed-in plus renewable trading schemes (`TRADESCH_RENEW`), with `eps_nonprice`'s relative weights.
+
+The share is undefined where a country scores 0 on both pieces, which drops India, Indonesia, Israel and Russia from the R&D share and Brazil and Russia from the deployment shares.
+
+**Coefficient on log population, 2020 (N in brackets):**
+
+| Subsidy measure | Outcome | Raw | Controls | Controls, no US/CHN/IND |
+|---|---|---|---|---|
+| All non-price (12a) | share | +0.53\*\*\* (39) | +0.41\*\* (39) | +0.43\*\* (36) |
+| | level | +0.13 (40) | +0.57\*\*\* (40) | +0.49\*\* (37) |
+| R&D | share | +0.24 (36) | **+0.71\*\*\*** (36) | **+0.72\*\*\*** (34) |
+| | level | −0.20 (40) | +0.41\*\* (40) | +0.47\*\* (37) |
+| Feed-in | share | +0.33\*\* (38) | +0.16 (38) | +0.21 (35) |
+| | level | +0.12 (40) | +0.07 (40) | +0.11 (37) |
+| Deployment | share | +0.43\*\*\* (38) | +0.22 (38) | +0.22 (35) |
+| | level | +0.24 (40) | +0.43\*\* (40) | +0.34 (37) |
+| Carbon price T_i | level | −0.53\*\*\* (40) | −0.03 (40) | +0.05 (37) |
+
+**2015–2020 means** (`eps_stringency_2015_2020_mean.csv`): R&D share +0.12 raw, +0.57\*\* with controls (+0.57\*\* without the big three); R&D level −0.30\* raw, +0.23 with controls. Feed-in and deployment shares are insignificant with controls (+0.11 to +0.17).
+
+**IEA RD&D spending.** `RD_SUB` is a 0–6 score. As a continuous check, the script uses IEA low-carbon public energy RD&D (total minus fossil fuels) as % of GDP (section 9). It isn't on the 0–6 scale, so the share is replaced by a **tilt** z(RD&D) − z(T_i), z-scored within the RD&D sample. The EPS measures are rerun on the same countries to separate the measure from the sample. 2020, N = 29:
+
+| Outcome | Raw | Controls |
+|---|---|---|
+| Low-carbon RD&D, % GDP | −0.04 | +0.43\*\* |
+| log low-carbon RD&D, % GDP | −0.05 | +0.48\*\*\* |
+| Tilt z(RD&D) − z(T_i) | +0.44\*\*\* | +0.46\*\* |
+| Tilt z(log RD&D) − z(T_i) | +0.40\*\* | +0.47\*\* |
+| EPS R&D share, same sample | +0.50\*\*\* | +0.64\*\*\* |
+| EPS subsidy share σ_i, same sample | +0.53\*\*\* | +0.29 |
+| Carbon price T_i, same sample | −0.44\*\*\* | +0.01 |
+
+With RD&D pooled over 2015–2020 (N = 30, adding the US through its 2015 budget), the log RD&D level is +0.41\*\* with controls and the log tilt +0.54\*\*. Without the US they fall to +0.37\*\* and +0.37 (insignificant).
+
+**Findings:**
+- **With controls, R&D carries the size tilt.** The R&D share rises +0.71 SD per SD of log population, against +0.41 for the full non-price share and +0.16 to +0.22 (insignificant) for feed-in and deployment. It survives dropping the US, China and India (+0.72) and the 2015–2020 average (+0.57). This is the pattern the mechanism predicts.
+- **Without controls, deployment carries it.** The raw R&D share is +0.24 (insignificant), and the R&D level is slightly negative. R&D moves with carbon pricing across countries (correlation 0.56): rich small European countries do both, large middle-income countries do neither. The controls separate the two jointly; no single control does it alone.
+- **The R&D result is a log-size effect.** With population share in place of log population, the R&D level coefficient is +0.03 to +0.06 under either control set (insignificant). That is why section 6a, which uses population share and the raw-level controls, finds the non-price effect in deployment rather than R&D. The R&D gradient is between small and mid-sized countries, not driven by the largest.
+- **IEA spending confirms it on the IEA sample.** The tilt is +0.44\*\*\* raw and +0.46\*\* with controls. On the same 29 countries, the EPS R&D share keeps its controlled effect (+0.64\*\*\*) while the full subsidy share loses it (+0.29). But this isn't an independent source: RD&D % GDP correlates 0.97 with `RD_SUB`, which the OECD scores from these IEA budgets. It is a continuous version of the same measure.
+
+**Caveats:**
+- **The IEA sample misses the largest non-OECD countries.** China, India, Indonesia, Russia and South Africa aren't IEA members, and the US has no RD&D after 2015 (section 9). The largest countries left are Japan, Germany and Brazil.
+- **The R&D share loses India and Indonesia,** two of the largest countries in the sample, because they score 0 on both R&D and carbon prices.
+- 29–40 countries, mostly OECD, with up to 8 parameters. EPS scores are ordinal policy-design scores, not spending or effective prices.
+- Cross-country associations, not causal estimates.
+
+### 12c. Which subsidy drives which result
+
+The subsidy instrument behind each result depends on the prediction, the controls and the size measure:
+
+| Result | Driven by | Numbers |
+|---|---|---|
+| Prediction 1, subsidy share, no controls | Deployment | deployment share +0.43\*\*\*, R&D share +0.24 |
+| Prediction 1, subsidy share, with controls (12a) | R&D | R&D share +0.71\*\*\*, deployment share +0.22 |
+| Prediction 2, own damages (spec 2), with controls | Deployment | non-price score +0.29\*\*\*, `RD_SUB` +0.08 |
+| Size as population share, not log population (section 6a) | Deployment | R&D level ≈ 0 |
+| Size gradient in subsidy levels by 5-year period, with controls (`regress_pred1_periods.py`) | R&D early, deployment late | R&D +0.59\*\*\* in 1991–95, ≈ +0.2 after 2001; deployment rising to +0.56\*\*\* |
+| Within deployment | Certificate schemes (`TRADESCH_RENEW`) | feed-in support has no size gradient in any period |
+
+- **Prediction 2 is a deployment result.** Own damages raise certificate schemes and feed-in support, not R&D.
+- **Prediction 1 flips with controls.** R&D moves with carbon pricing across countries (correlation 0.56): rich small European countries do both. Once income and the other controls separate them, larger countries do more R&D than their carbon prices predict.
+- **The R&D effect is a log-size effect,** a gradient between small and mid-sized countries. In population share the giants dominate, and deployment shows the effect.
+- Taken together: larger countries tilt toward R&D relative to carbon pricing once income is held fixed, most strongly in the 1990s. Their deployment lead, mostly certificate quotas, is more recent and is what links subsidies to damages in prediction 2. Since the two predictions rest on different instruments, the slides should show both splits.
+
+### 12d. EU membership
+
+Prediction 1 with an EU dummy added (`regress_pred1_controls.py`). Two versions: EU-27 in 2020 (20 of the 40 EPS countries; the UK left in January 2020) and EU ETS participants (EU-27 + UK, Norway, Iceland; 23 countries). Coefficient on log population, EPS 2020 (dummy's own coefficient in brackets):
+
+| Outcome | Raw | + EU | + ETS | Controls | Controls + EU | Controls + ETS |
+|---|---|---|---|---|---|---|
+| Subsidy share σ_i | +0.53\*\*\* | +0.44\*\*\* [−0.21] | +0.39\*\* [−0.25] | +0.41\*\* | +0.36\* [−0.20] | +0.33\* [−0.25] |
+| R&D share | +0.24 | +0.23 | +0.20 | +0.71\*\*\* | +0.68\*\*\* | +0.63\*\*\* |
+| Deployment share | +0.43\*\*\* | +0.39\*\*\* | +0.36\*\* | +0.22 | +0.21 | +0.20 |
+| Subsidies s_i | +0.13 | +0.17 | +0.31 | +0.57\*\*\* | +0.58\*\*\* | +0.62\*\*\* |
+| Carbon price T_i | −0.53\*\*\* | −0.41\*\*\* [+0.26] | −0.27 [+0.45\*\*] | −0.03 | +0.03 | +0.07 |
+
+Without the US, China and India: subsidy share +0.32\* to +0.40\* with a dummy (with or without controls), R&D share +0.65\*\*\* to +0.70\*\*\* with controls. Counting the UK as EU gives results between the EU and ETS columns (scratch check).
+
+**Within groups**, the gradient is outside the EU:
+
+| Subsidy share on log pop. | Raw | Controls |
+|---|---|---|
+| EU only (N = 20) | +0.07 | −0.19 |
+| Non-EU (N = 19) | +0.56\*\*\* | +0.52 |
+
+- **The subsidy share survives at 10%** (+0.33 to +0.38 with controls); the dummies are negative but insignificant. **The R&D share is robust** (+0.63 to +0.71, p < 0.01).
+- **The ETS dummy takes over the raw carbon-price gradient** (+0.45\*\*, size −0.53 → −0.27): without controls, part of why small countries price carbon is that most are in the ETS. With controls the carbon-price gradient is already ≈ 0.
+- **2015–2020 means are weaker:** subsidy share +0.33 with controls before any dummy, +0.26 to +0.31 with one (insignificant); R&D share +0.50\*\* to +0.57\*\*.
+- **No size gradient within the EU.** EU members are smaller (correlation with log population −0.44) and have a lower subsidy share (0.39 vs 0.63 in 2020). Carbon pricing is set jointly through the ETS and renewables policy by the 2020 targets and state-aid rules, leaving less room for country-by-country instrument choice. The result rests on non-EU countries and the EU-vs-rest contrast. The controlled non-EU estimate has 19 countries and 7 controls.
+
+### 12e. Trade openness and carbon intensity of exports
+
+Two more controls, each added to the 12a controls (`regress_pred1_controls.py`):
+- **Trade openness:** exports + imports, % of GDP (`trade_open`), and real openness in US$ over PPP GDP (`real_open`, section 10), 2015–2019 means.
+- **Carbon intensity of exports** (`export_ci`): GHG embodied in gross exports over the value of exports, kg CO2e per US$, 2015–2020 mean, logs. Embodied emissions need a multi-regional input-output model, since a country's exports carry emissions from every upstream sector (electricity, steel, chemicals). The OECD's GHG Footprints, built on its ICIO tables, cover all 40 EPS countries (`fetch_export_carbon.py`). Cleanest: Switzerland 0.11, Luxembourg 0.14, Ireland 0.16. Dirtiest: South Africa 1.83, Russia 1.54, Brazil 1.20, India 1.17.
+- **Carbon exposure through exports** (`export_ghg_gdp`): the same embodied GHG over GDP, logs. This is roughly intensity × openness.
+
+Coefficient on log population, EPS 2020, controls + the extra control (its own coefficient in brackets):
+
+| Outcome | Controls (12a) | + trade open | + real open | + export CI | + export GHG / GDP | + export CI + trade open |
+|---|---|---|---|---|---|---|
+| Subsidy share σ_i | +0.41\*\* | +0.24 [−0.25] | +0.22 [−0.36] | +0.41\*\* [−0.09] | +0.04 [−0.45\*\*\*] | +0.23 |
+| R&D share | +0.71\*\*\* | +0.56\* | +0.52 | +0.75\*\*\* | +0.51\* | +0.63\*\* |
+| Deployment share | +0.22 | +0.07 | +0.03 | +0.22 | −0.15 | +0.04 |
+| Subsidies s_i | +0.57\*\*\* | +0.64\*\*\* | +0.65\*\*\* | +0.57\*\*\* [−0.30] | +0.41 | +0.61\*\* |
+| Carbon price T_i | −0.03 | −0.08 | −0.02 | −0.03 [−0.42\*] | −0.15 | −0.14 |
+
+Without the US, China and India the pattern is the same (subsidy share +0.32 with trade openness, +0.43\* with export CI, +0.15 with export GHG / GDP; R&D share +0.59\*\* to +0.79\*\*\*).
+
+- **Export carbon intensity doesn't touch prediction 1.** Given the controls it is uncorrelated with log population (partial correlation −0.01): its raw correlation with size (+0.44) runs through GDP per capita (−0.77). On its own it lowers both subsidies and carbon prices (−0.56\*\*\* and −0.38\*\*\* without controls): dirty exporters do less of everything, not a different mix.
+- **Openness absorbs the subsidy share, but can't be separated from size.** Given the controls, trade openness has a partial correlation of −0.61 with log population, and export GHG / GDP −0.64 (it is mostly openness once GDP per capita absorbs intensity). Openness's own coefficient is insignificant, so the drop reflects collinearity rather than openness explaining the mix. Export GHG / GDP's significant −0.45 rests on South Africa (σ = 0, highest exposure) and Russia; without them it is −0.23 (p = 0.17), but log population doesn't recover (+0.12).
+- **The R&D share and subsidy level hold up best.** The R&D share stays +0.51 to +0.75 (significant except with real openness, +0.52), the subsidy level +0.41 to +0.65 (significant except with export GHG / GDP). The deployment share is insignificant throughout.
+- **Openness may be part of the mechanism, not a confounder.** Small economies are open because they are small, and an open economy captures less of the domestic industry and learning that subsidies buy. Controlling for it then removes part of the size effect by construction.
+
+## 13. Total vs per capita damages
+
+Do total climate damages predict climate policy, and do per capita damages predict it once population is netted out? `regress_damages_total_vs_pc.py` → `output/regressions/damages_total_vs_pc.csv` (one row per regression) and `..._diagnostics.csv` (samples, zeros, dropped countries, residual variation in x).
+
+- x = own-country SCC, spec 2 (Ricke et al.; BHM long run, SSP2, RCP6.0), US$/tCO2, levels. Per capita damages a = x / pop (2020 population), so x = a · pop.
+- (1) total: y = β_T x + γ'C. (2) per capita: y = β_a x + f(pop) + γ'C, with f = natural cubic spline in log pop (patsy `cr`, df 5, knots at sample quantiles) plus pop in levels. x stays in levels in both; neither x nor y is logged.
+- C: GDP per capita, Gini, V-Dem corruption, V-Dem democracy, 1995 fossil assets per capita, population density (the section 12 controls).
+- All inputs are one cross-section (damages and controls have no time dimension), so OLS with HC1 SEs, no fixed effects. (1) and (2) use the same sample for each outcome.
+
+| y | Measure | Units, years | Source | N | Zeros |
+|---|---|---|---|---|---|
+| y1 | Emissions-weighted carbon price, taxes + ETS (`ecp_all_jurCO2_usd_k`) | 2021 US$/tCO2 (per the ECP README; the column suffixes are undocumented), 2020; data run 1990–2024 | Dolphin & Merkle ECP (`input/carbon_pricing/carbon_pricing_dolphin.csv`), the extension of the Dolphin, Pollitt & Newbery (2020) data | 132 | 68% |
+| y2 | EPS climate support score (`eps_nonprice`) | 0–6, 2020 | OECD EPS (section 6) | 40 | 7.5% |
+| y3 | Low-carbon public energy RD&D (total minus fossil) | % of GDP (PPP), mean of 2015–2020 (adds the US through 2015) | IEA RD&D budgets (section 9) | 31 | 0% |
+| y4 | Climate-mitigation (CCM) patents | % of all patent families filed in 2+ offices, 2015–2019, fractional inventor counts | OECD patents (`fetch_patents.py`) | 129 | 14% |
+
+**Main results** (β per US$/tCO2 of x; effect of 1 SD of x, same SD in both columns):
+
+| y | SD x | (1) β_T | 1 SD | (2) β_a | 1 SD | R² (1) / (2) |
+|---|---|---|---|---|---|---|
+| y1 carbon price | 20.3 | −0.095\*\*\* (0.034) | −$1.9 | −0.116\*\*\* (0.043) | −$2.4 | 0.46 / 0.50 |
+| y2 support score | 35.5 | +0.011\*\*\* (0.003) | +0.39 | +0.005 (0.006) | +0.19 | 0.33 / 0.47 |
+| y3 RD&D % GDP | 37.8 | +0.00004 (0.00006) | +0.002 | −0.0004 (0.0003) | −0.017 | 0.42 / 0.58 |
+| y4 CCM patent share | 20.6 | −0.018 (0.018) | −0.36 pp | +0.015 (0.029) | +0.30 pp | 0.03 / 0.04 |
+
+**Residual variation in x in (2)** (on f(pop), C and a constant): SD falls from 20.3 to 14.2 (y1), 35.5 to 17.9 (y2), 37.8 to 5.8 (y3, R² of x on the controls 0.98) and 20.6 to 14.3 (y4). The top 1% of observations (⌈0.01N⌉ countries) carry 71% (y1) and 70% (y4) of the residual variance (US, Indonesia), 35% for y2 (US) and 36% for y3 (Brazil).
+
+**Robustness** (β_T / β_a):
+
+| | y1 | y2 | y3 | y4 |
+|---|---|---|---|---|
+| Spline df 3 | −0.095\*\*\* / −0.139\*\*\* | +0.011\*\*\* / +0.009\* | +0.00004 / +0.00005 | −0.018 / +0.012 |
+| Spline df 8 | / −0.123\*\*\* | / −0.004 | / +0.0009 | / +0.025 |
+| 20 pop bins, own log-pop slopes | / −0.115\*\* | not identified (48 parameters) | not identified | / −0.002 |
+| Drop 5 most populous | −0.24 / −0.69 | +0.042 / −0.100 | +0.0005 / +0.0041\*\*\* | −0.079 / +0.197 |
+| Drop top 1% by x | −0.12 / −0.67 | +0.018 / −0.091\* | +0.0008\* / +0.0026\* | −0.065 / +0.159 |
+| y1 tax only, 2020 | −0.060\*\* / −0.088\*\* | | | |
+| y1 total, 2024 | −0.189\*\*\* / −0.255\*\*\* | | | |
+| y2 ordered logit (score rounded to integers; log-odds) | | +0.019\*\* / +0.012 | | |
+
+**Findings:**
+- **(A) Total damages:** carbon prices fall with total damages and the support score rises with them. Both results rest on the largest countries: dropping the five most populous, or the top 1% by x (the US alone in the EPS sample; the US and China in the Dolphin sample), makes them insignificant. Total damages predict neither green RD&D intensity nor the patent share.
+- **(B) Per capita damages, population netted out:** nothing is robust. The negative carbon price coefficient survives the spline variants and population bins, but it is identified from the US and Indonesia (70% of the residual variance in x) and disappears without the largest countries. The support score coefficient is insignificant with df 5 and df 8, significant only at 10% with df 3, and flips sign once the US is dropped. The RD&D coefficient turns positive and significant only once the largest countries are dropped, in a 26-country sample with 14 parameters.
+- **There is little per capita variation to identify from.** Once f(pop) and C are partialled out, x keeps 2–50% of its variance, mostly in one or two countries.
+
+**Caveats:** the EPS (40) and IEA (31) samples are mostly OECD and carry up to 17 parameters; 35–36 countries in the Dolphin and patent samples lack a control (mostly Gini or 1995 fossil assets; the diagnostics file lists them); countries with an outcome but no Ricke damages (e.g. Malta, Singapore, Taiwan) never enter. The patent share is noisy for countries with few filings.
+
+## 14. Is the carbon price hump-shaped in population?
+
+`plot_carbon_price_population.py` plots the Dolphin & Merkle emissions-weighted carbon price against population and fits a quadratic in log population by OLS (HC1 SEs), with the Lind–Mehlum test for an inverted U → `output/regressions/carbon_price_population.csv`, `output/charts/carbon_price_population.png`. There are no controls.
+
+- **Price:** `ecp_all_jurCO2_usd_k`, 2021 US$/tCO2, taxes **and** emissions trading, so EU ETS membership counts. Levels, not logs. Sub-national schemes count toward their country, so the US ($1.2, RGGI and California) and China ($0.4, pilot ETSs) are positive in 2020.
+- **Sample:** every national jurisdiction in the Dolphin data with 2020 World Bank population: 195 countries (Taiwan and the Vatican have no population). 45 have a positive price in 2020.
+- **Checks:** all-GHG weighting (`ecp_all_jurGHG_usd_k`), 2024, OECD + BRIICS only, and dropping the six countries at the peak (Norway, Sweden, Finland, Switzerland, Denmark, Iceland).
+
+| Sample | Price | N | Lind–Mehlum p (inverted U) | Peak, millions (95% CI) | Countries below / above |
+|---|---|---|---|---|---|
+| All countries | CO2, 2020 | 195 | **0.006** | 6.0 (2.6–14) | 85 / 110 |
+| | GHG, 2020 | 195 | **0.008** | 6.4 (2.6–16) | 86 / 109 |
+| | CO2, 2024 | 195 | **0.002** | 4.3 (2.1–8.8) | 69 / 126 |
+| Positive price | CO2, 2020 | 45 | **0.05** | 4.4 (1.5–13) | 9 / 36 |
+| | GHG, 2020 | 45 | **0.05** | 4.6 (1.7–13) | 9 / 36 |
+| | CO2, 2024 | 45 | 0.29 | 1.2 (0.07–21) | 3 / 42 |
+| OECD + BRIICS, all | CO2, 2020 | 44 | 0.10 | 3.5 (0.6–19) | 6 / 38 |
+| OECD + BRIICS, positive | CO2, 2020 | 36 | **0.04** | 5.7 (2.0–16) | 11 / 25 |
+| Without the 6 at the peak, all | CO2, 2020 | 189 | 0.07 | 16 (1.4–194) | 117 / 72 |
+| Without the 6 at the peak, positive | CO2, 2020 | 39 | 0.11 | 4.5 (0.7–30) | 8 / 31 |
+
+Mean price by population decile, 2020 (all countries): $0 below 0.2m, $2–4 from 0.3m to 5m, **$13.7 at 5–9m**, $9.2 at 9–12m, then $0–8; $0.9 for the top decile (72m–1.4bn). R² is 0.02–0.03 on all countries and 0.10–0.16 on positive prices.
+
+**Findings:**
+- **The hump is statistically detectable, but it peaks at about 5 million people.** The rising side is microstates (mostly small island states) with no carbon price at all; the peak is the Nordics, Switzerland, Denmark and Ireland; from there to China and India the price falls.
+- **Among countries that price carbon, the rising side is thin:** 9 countries below the peak in 2020, mostly small EU ETS members paying the common ETS price, and 3 in 2024, when the test fails (p = 0.29).
+- **It rests on the countries at the peak.** Without the six highest pricers, the full-sample hump weakens to p = 0.07 (peak 16m, CI 1.4–194m) and the positive-price hump to p = 0.11.
+- So "rising then falling" mostly describes microstates that don't price carbon at all, set against a price that falls with size among everyone else. There is no hump among mid-sized and large countries.
+
+## 15. Population: taxes humped, subsidies rising, ratio rising
+
+`regress_population_hump.py` tests the predictions of the model with constant per capita damages, where damages scale with population. Size is log population (2020). Each outcome is fitted linearly (standardised coefficient) and as a quadratic, with the Lind–Mehlum test for an inverted U, both raw and with the slides' controls (HC1 SEs). The samples are the 40 EPS countries (also without the US, China and India) and the world sample (168 Dolphin countries with own damages, 132 with every control). The full write-up is in `slides_subsidy_tax/empirical_results.md`.
+
+- **Taxes:** the Dolphin price is hump-shaped in the world sample, with controls too (Lind–Mehlum p = 0.032, peak ~25m). Whether a country prices carbon rises steadily with size (linear probability +0.20\*\*\*, probit marginal effect +0.06 per log point, no curvature). How much it charges, given a positive price, is hump-shaped (p = 0.014, peak ~7m, 28 of 42 above it). That is the fixed-cost prediction. The EPS carbon price score has no hump.
+- **Subsidies:** the EPS non-price score, its R&D and deployment pieces, CPL RD&D and the CCM patent share all rise with size with controls, with no hump. Without controls the non-price slope is flat (+0.13); GDP per capita alone turns it positive (+0.45\*\*\*).
+- **Ratio:** the EPS share s/(s+T) and the z-score tilts against the EPS score or the Dolphin price rise with size (+0.41 to +0.56, p < 0.05 with controls), with no curvature. The EPS share is positive with no controls and with each control on its own.
 
 # Known issues
 

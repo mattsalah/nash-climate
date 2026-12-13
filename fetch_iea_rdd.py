@@ -6,7 +6,8 @@ import pandas as pd
 # data explorer (https://www.iea.org/data-and-statistics/data-tools/energy-technology-rdd-budgets-data-explorer).
 # The zipped database needs an IEA login, the explorer API doesn't
 #
-#   iea_rdd_public.csv   budget by country, year and level-1 technology group, million USD
+#   iea_rdd_public.csv   budget by country, year and level-1 technology group, plus the level-2
+#                        solar (C1) and wind (C2) parts of renewables, million USD
 #                        (previous year's prices and PPPs)
 #   iea_rdd_gdp.csv      total budget per thousand units of GDP, by country and year (IEA's own
 #                        ratio, used to back out the GDP denominator for each technology group)
@@ -22,7 +23,7 @@ def get(path='', **params):
     r.raise_for_status()
     return r.json()
 
-technologies = [t['codeTech'] for t in get('/technologies') if t['level'] <= 1]
+technologies = [t['codeTech'] for t in get('/technologies') if t['level'] <= 1] + ['C1', 'C2']
 years = get('/list/TIME')
 countries = [c for group in get('/list/COUNTRY') if group['label'] == 'Countries' for c in group['options']]
 # the country list omits some countries that do report (e.g. Latvia), so add any found in the totals
