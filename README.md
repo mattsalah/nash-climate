@@ -107,7 +107,8 @@ First run `gams extract_macc.gms`, `python generate_eps_stringency.py` (the do-f
 | Prediction 1 with EU, trade openness and export carbon controls | `regress_pred1_controls.py` | `output/regressions/pred1_controls.csv` |
 | Population hump tests: taxes, subsidies, subsidy / tax ratios, entry vs. how much (section 15). Run after `fetch_cpl_rdd.py` and `fetch_patents.py` | `regress_population_hump.py` | `output/regressions/population_hump.csv`, `output/regressions/population_hump_probit.csv`, `output/regressions/population_hump_one_control.csv` |
 | Total vs per capita damages (section 13) | `regress_damages_total_vs_pc.py` | `output/regressions/damages_total_vs_pc.csv`, `output/regressions/damages_total_vs_pc_diagnostics.csv` |
-| Carbon price vs population, hump test (section 14) | `plot_carbon_price_population.py` | `output/regressions/carbon_price_population.csv`, `output/charts/carbon_price_population.{pdf,png}` |
+| Carbon price vs population, hump test (section 14) | `plot_carbon_price_population.py` | `output/regressions/carbon_price_population.csv`, `slides_subsidy_tax/figures/carbon_price_population.{pdf,png}`, `slides_subsidy_tax/figures/carbon_price_population_table.tex` |
+| Subsidies vs population, net of the same controls (slide figure) | `plot_subsidy_population.py` | `slides_subsidy_tax/figures/subsidy_gradient.{pdf,png}` |
 | EPS pillars and instruments | `regress_eps_subindex.py` | `output/regressions/eps_subindex_regressions.csv`, `output/regressions/eps_subindex_decomposition.csv` |
 | Price / non-price clusters | `generate_eps_clusters.py` | `output/data/eps_clusters.csv`, `output/data/eps_cluster_centroids.csv`, `output/regressions/eps_cluster_diagnostics.csv` |
 | Tobit vs double hurdle (Dolphin price) | `regress_dolphin_hurdle.py` | `output/regressions/dolphin_hurdle_regressions.csv`, `output/regressions/dolphin_hurdle_lr_tests.csv` |
@@ -1203,42 +1204,42 @@ Do total climate damages predict climate policy, and do per capita damages predi
 
 **Caveats:** the EPS (40) and IEA (31) samples are mostly OECD and carry up to 17 parameters; 35–36 countries in the Dolphin and patent samples lack a control (mostly Gini or 1995 fossil assets; the diagnostics file lists them); countries with an outcome but no Ricke damages (e.g. Malta, Singapore, Taiwan) never enter. The patent share is noisy for countries with few filings.
 
-## 14. Is the carbon price hump-shaped in population?
+## 14. Does the carbon price rise with population?
 
-`plot_carbon_price_population.py` plots the Dolphin & Merkle emissions-weighted carbon price against population and fits a quadratic in log population by OLS (HC1 SEs), with the Lind–Mehlum test for an inverted U → `output/regressions/carbon_price_population.csv`, `output/charts/carbon_price_population.png`. There are no controls.
+`plot_carbon_price_population.py` regresses the Dolphin & Merkle emissions-weighted carbon price on a quadratic in log population by OLS (HC1 SEs), with the Lind–Mehlum test for an inverted U → `output/regressions/carbon_price_population.csv`, the slide figure `slides_subsidy_tax/figures/carbon_price_population.pdf` (main specification) and the robustness table `slides_subsidy_tax/figures/carbon_price_population_table.tex`.
 
-- **Price:** `ecp_all_jurCO2_usd_k`, 2021 US$/tCO2, taxes **and** emissions trading, so EU ETS membership counts. Levels, not logs. Sub-national schemes count toward their country, so the US ($1.2, RGGI and California) and China ($0.4, pilot ETSs) are positive in 2020.
-- **Sample:** every national jurisdiction in the Dolphin data with 2020 World Bank population: 195 countries (Taiwan and the Vatican have no population). 45 have a positive price in 2020.
-- **Checks:** all-GHG weighting (`ecp_all_jurGHG_usd_k`), 2024, OECD + BRIICS only, and dropping the six countries at the peak (Norway, Sweden, Finland, Switzerland, Denmark, Iceland).
+- **Price:** `ecp_all_jurCO2_usd_k`, 2021 US$/tCO2, averaged over 2020–24 (the last five years of the data). Taxes **and** emissions trading, so EU ETS membership counts; sub-national schemes count toward their country (the US through RGGI and California, China through its national ETS). Levels, not logs.
+- **Three countries recoded from the World Bank.** Comparing Dolphin's national tax coverage with the World Bank Carbon Pricing Dashboard (share of jurisdiction GHG covered, via the CC-BY mirror at datahub.io/climate-and-environment/carbon-pricing) flags three; the rest of Dolphin's national taxes agree with it to about ±20%.
+  - **Uruguay:** Dolphin codes the 2022 CO2 tax, which is on gasoline only, as covering 80% of CO2 (16.8% of GHG); the World Bank has 4.5% of GHG. Its price is scaled by 4.5/16.8, keeping Dolphin's rate: the 2020–24 average goes from $81 to $22.
+  - **Albania:** a carbon tax since 2008 (US$13/t, 73% of GHG) that Dolphin misses: $9.6.
+  - **Liechtenstein:** applies the Swiss CO2 levy (CHF 96/t in 2020–21, 120 from 2022; 72% of GHG) and is in the EU ETS through the EEA; Dolphin has no price: $88.
+  - For Albania and Liechtenstein the price is the World Bank rate × GHG coverage, a lower bound on a CO2-weighted price.
+- **Sample:** every national jurisdiction in the Dolphin data with World Bank population (2024): 195 countries (Taiwan and the Vatican have no population), 49 with a positive price.
+- **Controls:** the section 12 set, 2024 or latest: GDP per capita, V-Dem corruption and democracy, Gini (latest year 2014–24; OECD figure for New Zealand), 1995 fossil assets per person and population density. They enter linearly, standardised; 127 countries have all of them. The figure plots the price net of them (at the sample-mean controls).
+- **ETS membership** (robustness control): any ETS price in 2020–24, national, EU or sub-national.
 
-| Sample | Price | N | Lind–Mehlum p (inverted U) | Peak, millions (95% CI) | Countries below / above |
-|---|---|---|---|---|---|
-| All countries | CO2, 2020 | 195 | **0.006** | 6.0 (2.6–14) | 85 / 110 |
-| | GHG, 2020 | 195 | **0.008** | 6.4 (2.6–16) | 86 / 109 |
-| | CO2, 2024 | 195 | **0.002** | 4.3 (2.1–8.8) | 69 / 126 |
-| Positive price | CO2, 2020 | 45 | **0.05** | 4.4 (1.5–13) | 9 / 36 |
-| | GHG, 2020 | 45 | **0.05** | 4.6 (1.7–13) | 9 / 36 |
-| | CO2, 2024 | 45 | 0.29 | 1.2 (0.07–21) | 3 / 42 |
-| OECD + BRIICS, all | CO2, 2020 | 44 | 0.10 | 3.5 (0.6–19) | 6 / 38 |
-| OECD + BRIICS, positive | CO2, 2020 | 36 | **0.04** | 5.7 (2.0–16) | 11 / 25 |
-| Without the 6 at the peak, all | CO2, 2020 | 189 | 0.07 | 16 (1.4–194) | 117 / 72 |
-| Without the 6 at the peak, positive | CO2, 2020 | 39 | 0.11 | 4.5 (0.7–30) | 8 / 31 |
+**Main specification: all countries, with controls** (N = 127): Lind–Mehlum p = **0.032**, peak at 18.4 million (95% CI 6.0–57), 70 countries below and 57 above.
 
-Mean price by population decile, 2020 (all countries): $0 below 0.2m, $2–4 from 0.3m to 5m, **$13.7 at 5–9m**, $9.2 at 9–12m, then $0–8; $0.9 for the top decile (72m–1.4bn). R² is 0.02–0.03 on all countries and 0.10–0.16 on positive prices.
+**Robustness.** "Slope at top" is the t-statistic of the fitted slope at the most populous country (negative: the price is falling with population there).
+
+| Specification | N | Inverted U, p | Peak, millions (95% CI) | Slope at top, t |
+|---|---|---|---|---|
+| **Main: all countries, controls** | 127 | **0.032** | 18.4 (6.0–57) | −1.9 |
+| Price in 2024 only | 127 | 0.065 | 17.4 (4.5–67) | −1.5 |
+| Price weighted by all GHG | 127 | **0.039** | 20.0 (6.0–67) | −1.8 |
+| Control for ETS membership | 127 | **0.012** | 10.0 (4.4–23) | −2.4 |
+| Positive prices only | 45 | 0.059 | 18.8 (4.3–82) | −1.6 |
+| Positive prices only, ETS control | 45 | **0.038** | 15.3 (3.9–60) | −1.9 |
+| No controls | 195 | 0.063 | 2.8 (0.5–16) | −2.1 |
+| No controls, positive prices only | 49 | 0.72 | — (falling throughout) | −1.6 |
+| OECD + BRIICS, controls | 44 | **0.047** | 21.0 (4.1–107) | −2.1 |
+| Dolphin prices as published | 127 | **0.035** | 17.1 (5.3–56) | −1.8 |
 
 **Findings:**
-- **The hump is statistically detectable, but it peaks at about 5 million people.** The rising side is microstates (mostly small island states) with no carbon price at all; the peak is the Nordics, Switzerland, Denmark and Ireland; from there to China and India the price falls.
-- **Among countries that price carbon, the rising side is thin:** 9 countries below the peak in 2020, mostly small EU ETS members paying the common ETS price, and 3 in 2024, when the test fails (p = 0.29).
-- **It rests on the countries at the peak.** Without the six highest pricers, the full-sample hump weakens to p = 0.07 (peak 16m, CI 1.4–194m) and the positive-price hump to p = 0.11.
-- So "rising then falling" mostly describes microstates that don't price carbon at all, set against a price that falls with size among everyone else. There is no hump among mid-sized and large countries.
-
-## 15. Population: taxes humped, subsidies rising, ratio rising
-
-`regress_population_hump.py` tests the predictions of the model with constant per capita damages, where damages scale with population. Size is log population (2020). Each outcome is fitted linearly (standardised coefficient) and as a quadratic, with the Lind–Mehlum test for an inverted U, both raw and with the slides' controls (HC1 SEs). The samples are the 40 EPS countries (also without the US, China and India) and the world sample (168 Dolphin countries with own damages, 132 with every control). The full write-up is in `slides_subsidy_tax/empirical_results.md`.
-
-- **Taxes:** the Dolphin price is hump-shaped in the world sample, with controls too (Lind–Mehlum p = 0.032, peak ~25m). Whether a country prices carbon rises steadily with size (linear probability +0.20\*\*\*, probit marginal effect +0.06 per log point, no curvature). How much it charges, given a positive price, is hump-shaped (p = 0.014, peak ~7m, 28 of 42 above it). That is the fixed-cost prediction. The EPS carbon price score has no hump.
-- **Subsidies:** the EPS non-price score, its R&D and deployment pieces, CPL RD&D and the CCM patent share all rise with size with controls, with no hump. Without controls the non-price slope is flat (+0.13); GDP per capita alone turns it positive (+0.45\*\*\*).
-- **Ratio:** the EPS share s/(s+T) and the z-score tilts against the EPS score or the Dolphin price rise with size (+0.41 to +0.56, p < 0.05 with controls), with no curvature. The EPS share is positive with no controls and with each control on its own.
+- **The carbon price does not rise with population.** In every specification the fitted slope at the most populous country is negative (t between −1.5 and −2.4), and no specification has a U shape.
+- **The interior peak is borderline.** With controls it is significant at 5% in most specifications (p = 0.012–0.047), and at about 6% with the 2024 price or positive prices only. It peaks at 10–21 million. Without controls it is p = 0.063 across all countries, and among countries that price carbon the price simply falls with size.
+- **Controlling for ETS membership strengthens it** (p = 0.012, peak 10 million): it absorbs the uniform EU ETS price that lifts small and large EU members alike.
+- **Fragility (not in the table):** without controls the rising side is mostly microstates that don't price carbon, and with controls it leans on Iceland, which sits well below the fit. Above about 500,000 people the hump is not significant (with controls p = 0.097). The falling side at the top doesn't depend on these.
 
 # Known issues
 
