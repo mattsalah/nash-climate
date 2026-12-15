@@ -124,7 +124,7 @@ First run `gams extract_macc.gms`, `python generate_eps_stringency.py` (the do-f
 | Country-year policy panel | `generate_policy_panel.py` | `output/data/policy_panel.csv` |
 | Carbon price adoption hazard | `regress_carbon_price_adoption.py` | `output/regressions/carbon_price_adoption_hazard.csv` |
 
-**Paper results (sections 4–5):** `paper_results/` is a self-contained replication package, meant to become its own repo. `paper_results/fetch_data.py` downloads its inputs into `paper_results/input/` (`paper_results/data_inputs.md` lists every input, including the one added by hand); `paper_results/run_results.py` builds every measure and runs all the H1–H3 and dynamics analysis → `paper_results/csv/*.csv`, summarised in `paper_results/RESULTS.md`. It doesn't read the repo's top-level `input/`.
+**Paper results (sections 4–5):** `paper_results/` is a self-contained replication package, meant to become its own repo. `paper_results/fetch_data.py` downloads its inputs into `paper_results/input/` (`paper_results/data_inputs.md` lists every input, including the two snapshots shipped with the package: Dolphin & Merkle prices and the OECD effective carbon rates); `paper_results/run_results.py` builds every measure and runs all the H1–H3 and dynamics analysis → `paper_results/csv/*.csv`, summarised in `paper_results/RESULTS.md`. It doesn't read the repo's top-level `input/`.
 
 Countries are keyed by lowercase ISO3 codes in an `n` column throughout. `n = 'eu'` is an EU aggregate row where one is built.
 

@@ -29,7 +29,7 @@ downloaded on **15 December 2026**, except the two snapshots (file dates 20 Augu
 | `iea_rdd_public.csv`, `iea_rdd_gdp.csv` | IEA Energy Technology RD&D Budgets | `fetch_data.py iea_rdd` (IEA explorer API) | IEA R&D |
 | `iea_spending_tracker.json` | IEA Government Energy Spending Tracker | `fetch_data.py iea_tracker` | Spending tracker |
 | `cpl_rdd.xlsx` | Climate Policy Lab RD&D database | `fetch_data.py cpl` | CPL R&D |
-| `dolphin_ecp_co2.csv` | Dolphin & Merkle Emissions-weighted Carbon Price | **By hand**, see below | Dolphin carbon price |
+| `dolphin_ecp_co2.csv` | Dolphin & Merkle Emissions-weighted Carbon Price | **Snapshot, included** (see below) | Dolphin carbon price |
 | `iea_to_iso3.json`, `dolphin_to_iso3.json` | This package | Included | Country names → ISO3 codes |
 
 ## Details by source
@@ -115,7 +115,7 @@ downloaded on **15 December 2026**, except the two snapshots (file dates 20 Augu
 - **Cite:** Chi, K. H., Myslikova, Z., Gallagher, K. S., Zhang, F., Narassimhan, E., & Oh, S. (2026). "Global
   Public Energy RD&D Expenditures Database." Climate Policy Lab, The Fletcher School, Tufts University.
 
-### Dolphin & Merkle carbon prices (`dolphin_ecp_co2.csv`): by hand
+### Dolphin & Merkle carbon prices (`dolphin_ecp_co2.csv`): snapshot
 
 **This file can't be downloaded automatically any more, so the package includes a snapshot.**
 
