@@ -11,6 +11,8 @@ import pandas as pd
 #     NY.GDP.PCAP.KD                    GDP per capita (constant 2015 US$), for the panels
 #     NE.TRD.GNFS.ZS                    trade (exports + imports of goods and services, % of GDP)
 #     NY.GDP.MKTP.CD, NY.GDP.MKTP.PP.CD GDP in current US$ and current PPP $, for real openness
+#   World Bank API, 1990-2025, saved separately as input/wb_controls/population_1990_2025.csv:
+#     SP.POP.TOTL                       population, for the period-by-period dynamics in paper_results/
 #   V-Dem, via Our World in Data:
 #     political corruption index (v2x_corr, 0-1, higher = more corrupt)
 #     electoral democracy index (v2x_polyarchy, 0-1, higher = more democratic)
@@ -48,6 +50,21 @@ for indicator, source in WB_INDICATORS.items():
              for d in data if d['value'] is not None and d['countryiso3code']]
 
 wb = pd.DataFrame(rows)
+
+def fetch_population():
+    """World Bank population, 1990-2025 (its own file, so the other indicators aren't re-downloaded)"""
+    r = requests.get('https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL',
+                     params={'format': 'json', 'date': '1990:2025', 'per_page': 20000}, timeout=300)
+    r.raise_for_status()
+    meta, data = r.json()
+    assert meta['pages'] == 1, 'SP.POP.TOTL has more than one page'
+    pop = pd.DataFrame([{'n': d['countryiso3code'].lower(), 'year': int(d['date']), 'pop': d['value']}
+                        for d in data if d['value'] is not None and d['countryiso3code']])
+    pop.to_csv('input/wb_controls/population_1990_2025.csv', index=False)
+    return pop
+
+print('Fetching SP.POP.TOTL')
+fetch_population()
 
 vdem = {}
 for name, (grapher, column) in VDEM.items():
