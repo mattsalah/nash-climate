@@ -51,12 +51,19 @@ Overall, observed policy sits well below the cooperative benchmark and doesn't t
 | GHG embodied in exports, exports (US$) | Downloaded by `python fetch_export_carbon.py`: OECD [Greenhouse Gas Footprints 2025](https://www.oecd.org/en/data/datasets/greenhouse-gas-footprint-indicators.html), emissions embodied in bilateral trade (SDMX `OECD.STI.PIE`, `DSD_ICIO_GHG_TRADE_2025`; exports of all products to the world, t CO2e, 76 countries, 1995–2022), and WB `NE.EXP.GNFS.CD` | `input/export_carbon/` |
 | World Bank WDI population and GDP per capita | `WB_WDI_SP_POP_TOTL`, `WB_WDI_NY_GDP_PCAP_CD` | `input/wb_controls/pop_gdp_2015_2025.csv` |
 | OECD Environmental Policy Stringency (EPS) | [OECD data explorer](https://data-explorer.oecd.org/vis?lc=en&df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EPS%40DF_EPS&df[ag]=OECD.ECO.MAD&dq=.A..&pd=,&to[TIME_PERIOD]=false&vw=tb), see below | `input/policy_stringency/oecd_eps.csv` |
+| OECD Climate Actions and Policies Measurement Framework (CAPMF) | [OECD data explorer](https://data-explorer.oecd.org/vis?lc=en&df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_CAPMF%40DF_CAPMF&df[ag]=OECD.ENV.EPI): 0–10 stringency scores for carbon taxes, ETS, fossil fuel excise taxes and subsidies (by sector), feed-in tariffs, auctions, renewable certificates, financial support for renewables and RD&D, 1990–2025; every US and Brazil value is suppressed. Its feed-in tariff score replaces the raw OECD mean feed-in tariff dataset (USD/kWh, [methodology note ENV/EPOC/WPCID(2018)15](https://one.oecd.org/document/ENV/EPOC/WPCID(2018)15/en/pdf)), which has been withdrawn. See below | `input/capmf/capmf_instruments.csv` |
 | WHO Air Quality Standards (3rd edition, Jan 2026) | [WHO Air Quality Standards database](https://www.who.int/tools/air-quality-standards), microdata via the request form on that page; one cross-section | `input/local_air/aqs_clean_v2.3_webpage.csv` |
 | LobbyMap scores and headquarters | [LobbyMap](https://lobbymap.org/LobbyMapScores), downloaded by `python fetch_lobbymap.py` (~40 min) | `input/lobbymap/lobbymap_scores.csv` |
 
 The EPS file covers all countries, years and instruments, downloaded through the SDMX API:
 ```
 curl -L -o input/policy_stringency/oecd_eps.csv "https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EPS@DF_EPS,/.A..?dimensionAtObservation=AllDimensions&format=csvfilewithlabels"
+```
+
+The CAPMF instruments, through the same API:
+```
+mkdir -p input/capmf
+curl -L -o input/capmf/capmf_instruments.csv "https://sdmx.oecd.org/public/rest/data/OECD.ENV.EPI,DSD_CAPMF@DF_CAPMF,/.A.POL_STRINGENCY.LEV3_CARBONTAX_E+LEV3_CARBONTAX_I+LEV3_CARBONTAX_B+LEV3_CARBONTAX_T+LEV3_CARBONTAX_W+LEV3_CARBONTAX_A+LEV3_ETS_E+LEV3_ETS_I+LEV3_ETS_B+LEV3_ETS_T+LEV3_ETS_W+LEV3_ETS_A+LEV3_EXCISETAX_E+LEV3_EXCISETAX_I+LEV3_EXCISETAX_B+LEV3_EXCISETAX_T+LEV3_FFS_E+LEV3_FFS_I+LEV3_FFS_B+LEV3_FFS_T+LEV3_FIT+LEV3_AUCTION+LEV3_RECS+LEV3_FSR_E+LEV3_FSR_B+LEV3_FSR_T+LEV3_FIN_MECH_I+LEV3_FIN_MECH_B+LEV3_CCUS_I+LEV3_RDD+LEV1_SEC.?dimensionAtObservation=AllDimensions&format=csvfilewithlabels"
 ```
 
 **Fossil fuel rents.** Each indicator page's "Download → CSV" gives a zip, also available from the API. Unzip all three into `input/fossil_rents/`, either flat or each in its own folder (`regress_kitchen_sink.py` finds `API_<indicator>_DS2_*.csv` anywhere under it):
@@ -106,6 +113,8 @@ First run `gams extract_macc.gms`, `python generate_eps_stringency.py` (the do-f
 | Prediction 1 by subsidy type (R&D vs deployment) | `regress_subsidy_tax_split.py` | `output/regressions/subsidy_tax_split.csv` |
 | Prediction 1 with EU, trade openness and export carbon controls | `regress_pred1_controls.py` | `output/regressions/pred1_controls.csv` |
 | Population hump tests: taxes, subsidies, subsidy / tax ratios, entry vs. how much (section 15). Run after `fetch_cpl_rdd.py` and `fetch_patents.py` | `regress_population_hump.py` | `output/regressions/population_hump.csv`, `output/regressions/population_hump_probit.csv`, `output/regressions/population_hump_one_control.csv` |
+| Subsidy spending vs population: R&D (OECD EPS, IEA, CPL), feed-in tariffs (CAPMF), IEA spending tracker and R&D + tracker composites; R&D sample comparison (section 15). Run after `generate_green_spending.py` and `fetch_cpl_rdd.py` | `regress_subsidy_population.py` | `output/regressions/subsidy_population.csv`, `output/regressions/subsidy_population_rd_samples.csv`, `output/regressions/subsidy_population_rd_sample_summary.csv` |
+| Price / non-price split on CAPMF instruments, compared with the EPS (section 15a, robustness) | `regress_capmf_price_split.py` | `output/data/capmf_price_split.csv`, `output/regressions/capmf_price_split.csv`, `output/regressions/capmf_eps_correlations.csv`, `output/regressions/capmf_us_bra_imputed.csv` |
 | Total vs per capita damages (section 13) | `regress_damages_total_vs_pc.py` | `output/regressions/damages_total_vs_pc.csv`, `output/regressions/damages_total_vs_pc_diagnostics.csv` |
 | Carbon price vs population, hump test (section 14) | `plot_carbon_price_population.py` | `output/regressions/carbon_price_population.csv`, `slides_subsidy_tax/figures/carbon_price_population.{pdf,png}`, `slides_subsidy_tax/figures/carbon_price_population_table.tex` |
 | Subsidies vs population, net of the same controls (slide figure) | `plot_subsidy_population.py` | `slides_subsidy_tax/figures/subsidy_gradient.{pdf,png}` |
@@ -1240,6 +1249,118 @@ Do total climate damages predict climate policy, and do per capita damages predi
 - **The interior peak is borderline.** With controls it is significant at 5% in most specifications (p = 0.012–0.047), and at about 6% with the 2024 price or positive prices only. It peaks at 10–21 million. Without controls it is p = 0.063 across all countries, and among countries that price carbon the price simply falls with size.
 - **Controlling for ETS membership strengthens it** (p = 0.012, peak 10 million): it absorbs the uniform EU ETS price that lifts small and large EU members alike.
 - **Fragility (not in the table):** without controls the rising side is mostly microstates that don't price carbon, and with controls it leans on Iceland, which sits well below the fit. Above about 500,000 people the hump is not significant (with controls p = 0.097). The falling side at the top doesn't depend on these.
+
+## 15. Do subsidies rise with population? Spending measures
+
+`regress_subsidy_population.py` regresses every subsidy measure on log population (2020) by OLS with HC1 SEs, without controls and with the slides' six controls (GDP per capita, Gini, V-Dem corruption and democracy, 1995 fossil assets per person, population density; standardised) → `output/regressions/subsidy_population.csv` (one row per outcome × sample × controls, with the countries used). Coefficients are standardised: SDs of the measure per SD of log population.
+
+| Measure | Definition | Countries |
+|---|---|---|
+| OECD EPS non-price score | Benchmark: the score in section 14's companion figure (0–6, 2020) | 40 |
+| OECD EPS R&D score | `RD_SUB`: low-carbon public R&D scored by its size relative to GDP (0–6, 2020) | 40 |
+| IEA RD&D | Low-carbon public RD&D, % GDP, mean of 2015 and 2020, logged (`generate_green_spending.py`) | 30 |
+| CPL RD&D | Climate Policy Lab low-carbon RD&D, % GDP (PPP), 2015–20 mean, logged: the IEA budgets extended to China, India and South Africa | 33 |
+| CAPMF feed-in tariffs | `LEV3_FIT` (0–10), 2015–20 mean, scored from the OECD tariff data. No US or Brazil | 38 |
+| IEA spending tracker | Clean energy investment support committed 2020 to Sept 2024, % of 2023 GDP, in levels and log(1 + x). Budget commitments, not outlays | 39 (74 in all) |
+| Composites | Mean of the z-scored R&D measure and z-scored log(1 + tracker). Tracker records with R&D-type titles (about 3% of tracker money; 43% of Japan's, 34% of Brazil's) are dropped first so nothing is counted twice | 30–39 |
+
+The IRENA (2020) subsidy estimates cover only the EU-28 as a block, the US, China, Japan and India, so they are not used.
+
+**R&D samples** (`subsidy_population_rd_samples.csv`, `subsidy_population_rd_sample_summary.csv`). The three are nested: IEA (30) ⊂ CPL (33) ⊂ EPS (40).
+- CPL adds China, India and South Africa to the IEA countries; the IEA has none of the three in 2015–20 except via CPL.
+- EPS adds Greece, Indonesia, Iceland, Israel, Luxembourg, Russia and Slovenia, which have no RD&D budget data in either.
+- Where they overlap the measures agree: rank correlation 0.96 between IEA and CPL, 0.95 between the EPS score and IEA, and 0.79 between the EPS score and CPL (lower because China, India and South Africa score 0 on the EPS R&D score but rank in the middle or upper half of CPL RD&D relative to GDP).
+- The US is in all three; China and India are only in the EPS and CPL.
+
+**Results, with controls** (standardised coefficient, p, N; full table in the CSV):
+
+| Measure | EPS sample | Without US/China/India | The 30 countries with all three R&D measures |
+|---|---|---|---|
+| EPS non-price score | +0.57 (0.000, 40) | +0.49 (0.013, 37) | +0.42 (0.012, 30) |
+| EPS R&D score | +0.41 (0.029, 40) | +0.47 (0.010, 37) | +0.48 (0.015, 30) |
+| IEA RD&D | +0.42 (0.009, 30) | +0.39 (0.021, 29) | +0.42 (0.009, 30) |
+| CPL RD&D | +0.29 (0.16, 33) | +0.23 (0.25, 30) | +0.32 (0.073, 30) |
+| CAPMF feed-in tariffs | +0.40 (0.10, 38) | +0.31 (0.15, 36) | +0.06 (0.82, 28) |
+| Tracker, log(1 + x) | +0.40 (0.012, 39) | +0.43 (0.027, 36) | +0.31 (0.14, 30) |
+| Tracker, log(1 + x), all tracker countries | +0.28 (0.007, 66) | +0.22 (0.072, 63) | |
+| EPS R&D + tracker | +0.51 (0.005, 39) | +0.57 (0.002, 36) | +0.50 (0.001, 30) |
+| IEA RD&D + tracker | +0.42 (0.016, 30) | +0.39 (0.047, 29) | +0.42 (0.016, 30) |
+| CPL RD&D + tracker | +0.27 (0.13, 33) | +0.24 (0.21, 30) | +0.38 (0.026, 30) |
+
+**Findings:**
+- **Every subsidy measure rises with population once the controls are in** (+0.2 to +0.6 SD), and none changes sign without the US, China and India. Without controls they are all flat or slightly negative (−0.28 to +0.23, none significant at 5%).
+- **The R&D result is the same on the OECD and IEA measures,** and holds on their common sample. CPL is weaker even on the same 30 countries (+0.32 against +0.42 for the IEA, despite a rank correlation of 0.96), so most of the gap comes from differences in its values (PPP 2024 dollars, its own GDP denominator); adding China, India and South Africa only takes it from +0.32 to +0.29.
+- **The tracker result depends on the countries without RD&D budgets.** On the 30 IEA countries it falls to +0.31 (p = 0.14).
+- **The EPS R&D + tracker composite is the strongest and most robust result:** +0.50 to +0.57, p ≤ 0.005, on all three samples.
+
+### 15a. Robustness: the price / non-price split on CAPMF
+
+The EPS covers 40 countries and ends in 2020. The OECD's Climate Actions and Policies Measurement Framework (CAPMF) scores more instruments, by sector, for 131 areas up to 2025, but every US and Brazil value is suppressed and its RD&D score covers only 31 countries. `regress_capmf_price_split.py` rebuilds each half of the EPS split from CAPMF instruments → `output/data/capmf_price_split.csv`, and regresses each on log population as in section 15 (OLS, HC1 SEs, with and without the six controls; linear and the Lind–Mehlum hump test) → `output/regressions/capmf_price_split.csv`.
+
+| CAPMF measure | Built as | EPS counterpart | Countries (2020) | Rank correlation with EPS |
+|---|---|---|---|---|
+| `price` | Mean of carbon tax and ETS, each averaged over electricity, industry, buildings and transport | Carbon price half (CO2 tax and trading) | 130 | 0.78 (n = 38) |
+| `price_broad` | `price` plus fossil fuel excise taxes (averaged over the sectors scored), equal thirds | Carbon price half | 102 | 0.63 (n = 34) |
+| `nonprice` | EPS weights: ½ renewable certificates, ¼ RD&D, ¼ max(feed-in tariff, auction) | Non-price half | 30 | 0.70 (n = 28) |
+| `deploy` | `nonprice` without RD&D: ½ certificates, ½ max(feed-in tariff, auction) | Deployment support (certificates, solar and wind) | 128 | 0.55 (n = 38) |
+| `nonprice_broad` | Equal weights on certificates, max(feed-in tariff, auction) and financial support for renewables in electricity, buildings and transport | Non-price half | 107 | 0.49 (n = 34) |
+
+Auctions stand in for the EPS's solar and wind support alongside feed-in tariffs, since most countries had moved from feed-in tariffs to auctions by 2020. "EPS, CAPMF countries" re-runs the EPS measure on exactly the countries the CAPMF measure covers, so the two differ only in the measure.
+
+**Standardised coefficient on log population, 2020** (p, N):
+
+| Measure | Sample | No controls | Six controls |
+|---|---|---|---|
+| EPS carbon price | EPS (40) | −0.53 (0.000, 40) | −0.03 (0.88, 40) |
+| | EPS, CAPMF countries | −0.49 (0.000, 38) | +0.11 (0.58, 38) |
+| CAPMF `price` | EPS countries | −0.37 (0.008, 38) | +0.18 (0.41, 38) |
+| | All CAPMF | −0.02 (0.82, 122) | **+0.20 (0.009, 106)** |
+| CAPMF `price_broad` | All CAPMF | +0.03 (0.75, 95) | **+0.18 (0.028, 83)** |
+| EPS non-price | EPS (40) | +0.13 (0.41, 40) | **+0.57 (0.000, 40)** |
+| | EPS, CAPMF countries | +0.15 (0.39, 28) | +0.35 (0.085, 28) |
+| CAPMF `nonprice` | EPS countries (= all CAPMF with RD&D, but two) | +0.22 (0.14, 28) | **+0.38 (0.035, 28)** |
+| EPS deployment | EPS (40) | +0.24 (0.14, 40) | **+0.43 (0.024, 40)** |
+| | EPS, CAPMF countries | +0.26 (0.12, 38) | +0.39 (0.095, 38) |
+| CAPMF `deploy` | EPS countries | **+0.30 (0.020, 38)** | **+0.46 (0.005, 38)** |
+| | All CAPMF | **+0.32 (0.001, 120)** | **+0.38 (0.000, 105)** |
+| CAPMF `nonprice_broad` | All CAPMF | **+0.21 (0.027, 104)** | **+0.36 (0.000, 94)** |
+
+Bold: p < 0.05. Without China and India (the US is never in a CAPMF sample) every non-price coefficient with controls stays positive (+0.26 to +0.41, p ≤ 0.035, except `nonprice_broad` on the EPS countries, +0.15), and the all-CAPMF price coefficient is +0.15 (p = 0.024). The 2023 scores give the same signs; the non-price ones are larger (`nonprice` +0.51, `deploy` +0.71 on the EPS countries with controls).
+
+**Findings:**
+- **Non-price support rising with population replicates, and is stronger on CAPMF.** On the same countries CAPMF gives slightly larger coefficients than the EPS (`nonprice` +0.38 against +0.35; `deploy` +0.46 against +0.39), and on all CAPMF countries deployment support rises with population with or without controls (+0.32 and +0.38, p ≤ 0.001, N = 105–120).
+- **Carbon prices: no fall with population once controls are in, and a slight rise in the wide sample.** On the EPS countries the CAPMF price behaves like the EPS one: negative without controls (−0.37 against −0.49), roughly zero with them. Across all CAPMF countries it is flat without controls and slightly positive with them (+0.20, p = 0.009).
+- **No hump in prices on CAPMF.** The Lind–Mehlum test is not significant for any price measure or sample (p ≥ 0.21), unlike the Dolphin price of section 14 (p = 0.032 with controls). One possible reason, not checked: most countries in the wide sample score zero, and a 0–10 score compresses differences in rates among those that do price carbon, which is where the Dolphin price falls among large countries.
+- **Limits:** no published US or Brazil scores (imputed below), and the version with R&D covers only 28 of the EPS countries, without China or India. So this is a robustness check on the EPS split, not a replacement for it.
+
+**Carbon prices: whether vs how much.** `price_entry` is 1[CAPMF price > 0] (linear probability model); the `_positive` samples keep only countries with a positive price. 2020, standardised coefficient on log population (p, N):
+
+| | Sample | No controls | Six controls |
+|---|---|---|---|
+| Prices at all (entry) | EPS countries | −0.39 (0.023, 38) | −0.07 (0.81, 38) |
+| | All CAPMF | +0.03 (0.77, 122) | **+0.22 (0.003, 106)** |
+| How much, given positive | EPS countries | −0.18 (0.19, 32) | +0.36 (0.11, 32) |
+| | All CAPMF | −0.15 (0.22, 41) | +0.30 (0.090, 41) |
+| | All CAPMF, US imputed | −0.17 (0.15, 42) | +0.14 (0.49, 42) |
+
+- In the wide sample, the positive price coefficient with controls comes from **entry**: more populous countries are more likely to price carbon at all, as with the Dolphin price (section 14's world sample) and the adoption hazard (section 11).
+- **Given a positive price,** the level is unrelated to population: slightly negative without controls, positive but not significant with them, and adding the imputed US halves it (+0.30 to +0.14). No hump in any of these (Lind–Mehlum p ≥ 0.28 with controls).
+
+**Imputing the US and Brazil** (`output/regressions/capmf_us_bra_imputed.csv`; 2020 only, since the EPS ends then). Both are in the EPS, so their CAPMF scores are predicted from their EPS scores:
+- **Carbon price, a hurdle.** All 6 countries with an EPS carbon price of 0 also score 0 on CAPMF, so Brazil gets 0. CAPMF counts sub-national and pilot schemes (China's pilot ETS scores 5, Tokyo/Saitama 3.5, Canada's provinces), so the US's RGGI and California should score; the US is mapped by OLS among the 32 countries positive on both (R² 0.40, leave-one-out error 1.05 on a 0–10 scale): **1.8**.
+- **Non-price measures, by OLS on the EPS counterpart:** R² 0.34–0.56, leave-one-out errors 1.4–1.7 against standard deviations of about 2. The EPS doesn't see auctions or all certificate schemes (Mexico: 0 on EPS deployment, 2.5 on CAPMF; China: 0 and 7 on certificates), and Brazil, which runs large auctions, scores 0 on EPS deployment. So these imputations are noisy, and the `_bound_low` / `_bound_high` samples instead put both countries at the lowest and highest score observed (Brazil's carbon price stays at 0).
+
+| Measure (six controls) | Sample | Published | US and Brazil imputed | Bounds (low, high) |
+|---|---|---|---|---|
+| `price` | EPS countries | +0.18 (0.41, 38) | +0.06 (0.75, 40) | −0.05 (0.85) to +0.31 (0.13) |
+| | All CAPMF | +0.20 (0.009, 106) | +0.16 (0.039, 108) | +0.13 (0.16) to +0.22 (0.006) |
+| `nonprice` | EPS countries | +0.38 (0.035, 28) | +0.41 (0.004, 30) | +0.19 (0.38) to +0.54 (0.001) |
+| `deploy` | EPS countries | +0.46 (0.005, 38) | +0.43 (0.001, 40) | +0.27 (0.17) to +0.64 (0.001) |
+| | All CAPMF | +0.38 (0.000, 105) | +0.37 (0.000, 107) | +0.32 (0.001) to +0.46 (0.000) |
+| `nonprice_broad` | All CAPMF | +0.36 (0.000, 94) | +0.36 (0.000, 96) | +0.26 (0.025) to +0.41 (0.000) |
+
+- **Non-price support:** the imputed results match the published ones. In the wide sample even the worst case for the two countries leaves the coefficient positive and significant. On the 30–40 EPS countries the low bound loses significance: there two countries are a much larger share of the sample, and both are among its most populous.
+- **Carbon prices:** the imputed US makes the price coefficient smaller (+0.20 to +0.16 in the wide sample, about zero on the EPS countries). The wide-sample result stays positive and significant, from entry.
 
 # Known issues
 
