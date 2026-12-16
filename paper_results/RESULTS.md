@@ -8,7 +8,7 @@ python fetch_data.py       # once
 python run_results.py
 ```
 
-It writes 13 CSVs to `csv/`, listed at the end. The inputs used here were downloaded on 15 December 2026, except two snapshots from 2026 (Dolphin, OECD effective carbon rates; see `data_inputs.md`).
+It writes 14 CSVs to `csv/`, listed at the end. The inputs used here were downloaded on 15 December 2026, except two snapshots from 2026 (Dolphin, OECD effective carbon rates; see `data_inputs.md`).
 
 **One rule for timing.** Each outcome is averaged over the 5 years ending at its latest data year, using whichever
 of those years the country has. Population and every control are averaged over the same 5 years. The dynamics
@@ -355,6 +355,43 @@ SDs of the outcome per SD of log population (`dynamics_periods.csv`, `dynamics_t
   - **Deployment barely existed in the early 1990s:** the mean EPS deployment score was 0.08 of 6 in 1991–95,
     so the near-zero early gradient is partly mechanical.
 
+### R&D workforce: R&D workers scale slightly more than one for one with population
+
+**Question.** Does the number of R&D workers (all fields, not just energy) scale with population, given income? An
+elasticity of 1 means a fixed share of the population works in R&D.
+
+**Data and model.**
+- **Workers:** UNESCO full-time-equivalent researchers, and R&D technicians, per million people (World Bank
+  `SP.POP.SCIE.RD.P6`, `SP.POP.TECH.RD.P6`), times population. Business, government, higher education and
+  non-profits.
+- **Model:** log workers on log population and log GDP per capita, then adding the five other controls
+  (standardised). HC1 SEs. The reported coefficient is the elasticity itself, not standardised.
+- **Timing:** the paper's rule. Researchers end in 2024 (2020–24; 2016–20 as a check). Technicians end in 2018
+  (2014–18).
+
+| Workers, window | Log pop only | + log GDP per capita | + all controls | + GDP pc, excl. big 3 | + all, excl. big 3 |
+|---|---|---|---|---|---|
+| **Researchers, 2020–24** (main) | 0.89 (103) | **1.15** [1.07, 1.22] (103) | 1.13 [1.04, 1.22] (82) | 1.17 [1.08, 1.25] (100) | 1.17 [1.08, 1.27] (79) |
+| Researchers, 2016–20 | 0.79 (106) | 1.08 [1.00, 1.17] (106) | 1.11 [1.02, 1.21] (89) | 1.09 [0.98, 1.19] (103) | 1.14 [1.02, 1.25] (86) |
+| Technicians, 2014–18 | 0.88 (93) | 1.15 [1.03, 1.27] (93) | 1.14 [1.03, 1.25] (76) | 1.14 [1.02, 1.27] (92) | 1.14 [1.02, 1.26] (75) |
+
+Elasticity of R&D workers with respect to population, [95% CI], (N).
+
+- **Given income, the elasticity is about 1.1–1.15.**
+  - **Main window:** above 1 at 1% (p < 0.001 with GDP per capita, p = 0.007 with all controls).
+  - **2016–20, GDP per capita only:** 1.08 is not significantly above 1 (p = 0.06; p = 0.11 without the big 3).
+  - **Elsewhere:** above 1 at 5% in every other cell with GDP per capita.
+  - **A 10× larger country at the same income has about 14× the R&D workers.**
+- **Without the income control it is below 1** (0.79–0.89), because large countries tend to be poorer.
+- **Income matters about one for one too:** the GDP-per-capita elasticity is 1.05 (0.82 with all controls).
+- **Not driven by the big 3:** the elasticity is slightly higher without them.
+- **Reading:** a fixed share of the population in R&D is a close approximation. The small excess points the way a
+  market-size mechanism would: larger countries put a slightly larger share of their workforce into R&D.
+- **Caveats:**
+  - **Coverage leans toward middle- and high-income countries.**
+  - **Full-time equivalents depend on national survey practice.**
+  - **Macao** is a World Bank economy outside the other samples; it is included here.
+
 ---
 
 ## Changes from earlier numbers in the repo
@@ -390,4 +427,5 @@ SDs of the outcome per SD of log population (`dynamics_periods.csv`, `dynamics_t
 | `controls_leave_one_out.csv` | Main-spec coefficient against the same model without each non-GDP control (and without the V-Dem pair) |
 | `dynamics_periods.csv` | Period-by-period gradients (EPS, CAPMF, IEA R&D; with and without controls; all, excl. big 3, EPS-40) |
 | `dynamics_trend.csv` | Pooled trend in each gradient |
+| `rd_workforce.csv` | Elasticity of R&D researchers and technicians with respect to population: by window, sample (all, excl. big 3) and spec (population only, + log GDP per capita, + all controls); CI, p for b = 0 and b = 1 |
 | `dynamics_controls.csv` | Size and controls by country and period, with the source of each Gini |

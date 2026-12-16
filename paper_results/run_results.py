@@ -19,6 +19,7 @@ It writes CSVs to csv/ next to this script (described in RESULTS.md):
     controls_leave_one_out.csv  main-spec coefficient for each measure with each non-GDP control dropped
     dynamics_periods.csv     the population gradient of R&D vs deployment support by 5-year period
     dynamics_trend.csv       pooled test that the gradient shifts from R&D to deployment over time
+    rd_workforce.csv         elasticity of the number of R&D researchers and technicians with respect to population
     dynamics_controls.csv    size and controls by country and period, with the source of each Gini
 
 Conventions (all regressions)
@@ -632,6 +633,45 @@ pd.DataFrame(dyn_rows).to_csv(OUT / 'dynamics_periods.csv', index=False)
 pd.DataFrame(trend_rows).to_csv(OUT / 'dynamics_trend.csv', index=False)
 
 ########################################################################################################
+# 5. RESULTS: R&D WORKFORCE AND COUNTRY SIZE
+########################################################################################################
+
+# Does the number of R&D workers (all fields, not just energy) scale one for one with population, given income?
+# log(workers) = a + b log(pop) + c log(GDP per capita) [+ the five other controls, standardised]; b = 1 means a
+# fixed share of the population works in R&D. Workers = UNESCO full-time equivalents per million people x
+# population. Same timing rule: researchers end 2024 (2020-24, and 2016-20 as a check); technicians end 2018
+# (2014-18). Outcome, population and controls are means over the window. HC1 SEs; p_b_eq_1 tests b = 1
+wbn = pd.read_csv('input/wb_countries.csv')
+WB_COUNTRIES = set(wbn.loc[wbn['region'].str.strip() != 'Aggregates', 'n'])
+RDW = {'researchers': 'SP.POP.SCIE.RD.P6', 'technicians': 'SP.POP.TECH.RD.P6'}
+RDW_WINDOWS = [('researchers', 2024), ('researchers', 2020), ('technicians', 2018)]
+rdw_rows = []
+for who, E in RDW_WINDOWS:
+    yrs = window(E)
+    base = build_base(yrs)
+    per_m = mean_over(wb_ind(RDW[who]), yrs)
+    d = base.join(per_m.rename('per_million'), how='inner').dropna(subset=['per_million', 'gdppc'])
+    d = d[d.index.isin(WB_COUNTRIES)]
+    d['log_workers'] = np.log(d['per_million'] * d['pop'] / 1e6)
+    d['log_gdppc'] = np.log(d['gdppc'])
+    for c in NON_GDP:
+        d['z_' + c] = (d[c] - d[c].mean()) / d[c].std()
+    specs = {'pop_only': ['log_pop'], 'gdppc': ['log_pop', 'log_gdppc'],
+             'all': ['log_pop', 'log_gdppc'] + ['z_' + c for c in NON_GDP]}
+    for sample, ds in [('all', d), ('no_big3', d[~d.index.isin(BIG3)])]:
+        for spec, cols in specs.items():
+            x = ds.dropna(subset=cols)
+            m = sm.OLS(x['log_workers'], sm.add_constant(x[cols])).fit(cov_type='HC1')
+            b, se = m.params['log_pop'], m.bse['log_pop']
+            rdw_rows.append(dict(workers=who, window=W(E), sample=sample, spec=spec, n_obs=int(m.nobs),
+                                 b_log_pop=b, se=se, ci_lo=b - 1.96 * se, ci_hi=b + 1.96 * se,
+                                 p_b_eq_0=m.pvalues['log_pop'], p_b_eq_1=float(m.t_test('log_pop = 1').pvalue),
+                                 b_log_gdppc=m.params.get('log_gdppc', np.nan), r2=m.rsquared,
+                                 big3_in=','.join(sorted(set(BIG3) & set(x.index)))))
+rdw = pd.DataFrame(rdw_rows)
+rdw.to_csv(OUT / 'rd_workforce.csv', index=False)
+
+########################################################################################################
 # CONSOLE SUMMARY
 ########################################################################################################
 
@@ -654,4 +694,7 @@ dyn = dyn[dyn['std_coef'].notna()].assign(cell=lambda x: x.apply(cell, axis=1))
 print('\nDynamics, standardised coefficient by period')
 print(dyn.pivot_table(index=['source', 'measure', 'sample', 'spec'], columns='period', values='cell', aggfunc='first').to_string())
 print('\nTrend\n', pd.DataFrame(trend_rows).round(3).to_string(index=False))
+print('\nR&D workforce: elasticity of R&D workers with respect to population\n',
+      rdw[['workers', 'window', 'sample', 'spec', 'n_obs', 'b_log_pop', 'ci_lo', 'ci_hi', 'p_b_eq_1', 'b_log_gdppc']]
+      .round(3).to_string(index=False))
 print(f'\nWrote {len(list(OUT.glob("*.csv")))} CSVs to {OUT}/')

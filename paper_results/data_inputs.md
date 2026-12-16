@@ -20,7 +20,8 @@ downloaded on **15 December 2026**, except the two snapshots (file dates 20 Augu
 
 | File in `input/` | Source | How to get it | Used for |
 |---|---|---|---|
-| `wb_wdi.csv` | World Bank World Development Indicators | `fetch_data.py wb` (WB API) | Population, GDP per capita (current and constant US$), GDP (PPP), Gini, land area |
+| `wb_wdi.csv` | World Bank World Development Indicators | `fetch_data.py wb` (WB API) | Population, GDP per capita (current and constant US$), GDP (PPP), Gini, land area, R&D researchers and technicians |
+| `wb_countries.csv` | World Bank country list | `fetch_data.py wb` (WB API) | Telling countries from regional and income aggregates (R&D workforce section) |
 | `cwon_subsoil_1995.csv` | World Bank Changing Wealth of Nations | `fetch_data.py cwon` (Data360 API) | Fossil fuel assets |
 | `vdem_corruption.csv`, `vdem_democracy.csv` | V-Dem via Our World in Data | `fetch_data.py vdem` | Corruption and democracy controls |
 | `oecd_eps.csv` | OECD Environmental Policy Stringency | `fetch_data.py oecd` (SDMX API) | EPS scores; US and Brazil imputation |
@@ -37,7 +38,10 @@ downloaded on **15 December 2026**, except the two snapshots (file dates 20 Augu
 ### World Bank WDI (`wb_wdi.csv`)
 - **API:** `https://api.worldbank.org/v2/country/all/indicator/{code}?format=json&date=1990:2025`.
 - **Indicators:** `SP.POP.TOTL`, `NY.GDP.PCAP.CD`, `NY.GDP.PCAP.KD`, `NY.GDP.MKTP.PP.CD`, `SI.POV.GINI`,
-  `AG.LND.TOTL.K2`.
+  `AG.LND.TOTL.K2`, `SP.POP.SCIE.RD.P6`, `SP.POP.TECH.RD.P6`. The last two (researchers and technicians in R&D per
+  million people) are UNESCO Institute for Statistics data, used only in the R&D workforce section.
+- **Country list:** `https://api.worldbank.org/v2/country?format=json&per_page=1000`, saved as `wb_countries.csv`
+  (`n`, `name`, `region`). Region `Aggregates` marks regional and income groups.
 - **Format:** long, with columns `n` (lowercase ISO3), `year`, `indicator`, `value`. It includes the World Bank's
   regional aggregates; they never match a measure, so they drop out.
 - **Gini cleaning** (`run_results.py`):

@@ -48,6 +48,8 @@ WB_INDICATORS = {
     'NY.GDP.MKTP.PP.CD': 'GDP, current PPP $ (CPL RD&D denominator)',
     'SI.POV.GINI': 'Gini index',
     'AG.LND.TOTL.K2': 'land area, sq. km',
+    'SP.POP.SCIE.RD.P6': 'researchers in R&D per million people (UNESCO; R&D workforce section)',
+    'SP.POP.TECH.RD.P6': 'technicians in R&D per million people (UNESCO; R&D workforce section)',
 }
 
 def fetch_wb():
@@ -60,6 +62,11 @@ def fetch_wb():
         rows += [{'n': d['countryiso3code'].lower(), 'year': int(d['date']), 'indicator': code, 'value': d['value']}
                  for d in data if d['value'] is not None and d['countryiso3code']]
     pd.DataFrame(rows).to_csv(INPUT / 'wb_wdi.csv', index=False)
+    # the country list, to tell countries from regional and income aggregates (region 'Aggregates')
+    meta, data = get('https://api.worldbank.org/v2/country', format='json', per_page=1000).json()
+    assert meta['pages'] == 1
+    pd.DataFrame([{'n': c['id'].lower(), 'name': c['name'], 'region': c['region']['value']} for c in data]) \
+        .to_csv(INPUT / 'wb_countries.csv', index=False)
 
 
 # Changing Wealth of Nations (Data360 API): oil, natural gas and coal subsoil assets (components of nonrenewable
@@ -173,7 +180,7 @@ def fetch_cpl():
 ###### RUN #######
 
 SOURCES = {  # name: (function, files written)
-    'wb': (fetch_wb, ['wb_wdi.csv']),
+    'wb': (fetch_wb, ['wb_wdi.csv', 'wb_countries.csv']),
     'cwon': (fetch_cwon, ['cwon_subsoil_1995.csv']),
     'vdem': (fetch_vdem, ['vdem_corruption.csv', 'vdem_democracy.csv']),
     'oecd': (fetch_oecd, list(OECD)),
