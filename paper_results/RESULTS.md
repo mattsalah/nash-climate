@@ -1,5 +1,7 @@
 # Data and results
 
+> **Frozen.** This replication package has moved to its own repo, `taxes-support-size`. The copy in `nash-climate/paper_results/` is frozen as of commit `bd11205` (17 December 2026) and won't get further updates; make changes in the new repo.
+
 Every number here comes from one script, `run_results.py`. It reads only the files in `input/`, which
 `fetch_data.py` downloads (`data_inputs.md` lists them all), and takes about 7 seconds:
 
