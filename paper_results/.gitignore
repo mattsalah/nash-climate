@@ -1,0 +1,9 @@
+# Downloaded inputs are re-created by fetch_data.py (see data_inputs.md). Keep the country-name mappings and the
+# two snapshots: Dolphin & Merkle (no longer downloadable) and the OECD effective carbon rates (the current release
+# suppresses the US)
+input/*
+!input/iea_to_iso3.json
+!input/dolphin_to_iso3.json
+!input/dolphin_ecp_co2.csv
+!input/oecd_necr.csv
+__pycache__/
