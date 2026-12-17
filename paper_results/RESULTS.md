@@ -102,9 +102,8 @@ linearly.
 | **Population density** | World Bank population ÷ land area | Both window means. Land area barely changes, so where the window has none (e.g. 2024 for ~45 countries, or Belgium and Luxembourg before 2000) it is the country's mean over every year in the file, 1990–2024. Density is never missing |
 | **Fossil fuel assets per person** | World Bank Changing Wealth of Nations | Oil, gas and coal subsoil assets (real chained 2019 US$) in **1995**, the first CWON year, as an initial endowment (the outline says 1990), divided by window population. CWON records zero for 47 countries with no reserves; countries absent from CWON are missing, not zero |
 
-**Population** comes from two World Bank downloads: `pop_gdp_2015_2025.csv` for the cross-section and
-`population_1990_2025.csv` for the dynamics. They agree for 2015–25 except 51 country-years of World Bank
-revisions, mostly a few African countries and regional aggregates.
+**Population** (`SP.POP.TOTL`) comes from one World Bank file, `input/wb_wdi.csv`, for both the cross-section and
+the dynamics. It is averaged over the same window or period as the outcome.
 
 **How Gini is filled:**
 
@@ -160,6 +159,71 @@ specification in turn (`controls_leave_one_out.csv`). No main coefficient change
 - **The tilts and the CAPMF and EPS score results** survive dropping any control. Every tilt keeps its sign and stays significant at 10%.
 - **The tax hump** stays significant at 10% whichever control is dropped, and at 5% unless it is Gini.
 - **The R&D spending results** depend on Gini and V-Dem alongside GDP per capita; without either they are not significant.
+
+### 4.4 Imputation and cleaning of the measures
+
+**US and Brazil in CAPMF.**
+- **Why:** CAPMF suppresses every US and Brazil value. Both are in the EPS, so each CAPMF score is predicted from
+  the country's EPS counterpart.
+- **How:**
+  - **Fit:** an OLS of the CAPMF window mean on the EPS 2016–20 mean (the EPS's latest window), among the
+    countries in both.
+  - **Prediction:** applied to the US and Brazil, clipped to 0–10.
+  - **Every window:** the fit is redone for each CAPMF window (`imputed_us_bra.csv`).
+- **Carbon price is a hurdle:**
+  - **Brazil:** has no explicit carbon price through 2024 and an EPS carbon-price score of 0, so it gets 0.
+  - **US:** has RGGI and California's ETS. Its value comes from the OLS fitted only on countries positive on both
+    scores.
+- **Pairings:** the CAPMF deployment scores are predicted from EPS deployment, and the other non-price scores from
+  EPS non-price. The no-certificate versions use the matching no-certificate EPS score.
+- **Robustness:** every CAPMF result is also run on the published scores without the US and Brazil
+  (`_pub` measures).
+
+Imputed values for 2020–24 (CAPMF 0–10; EPS 0–6):
+
+| CAPMF measure | EPS predictor | US: EPS → imputed | Brazil: EPS → imputed | Fit N | R² | Leave-one-out RMSE (CAPMF SD) |
+|---|---|---|---|---|---|---|
+| Carbon price | EPS carbon price | 0.5 → 2.50 | 0.0 → 0 (hurdle) | 32 | 0.28 | 1.16 (1.32) |
+| Non-price broad | EPS non-price | 3.1 → 5.98 | 0.5 → 3.33 | 34 | 0.34 | 1.77 (2.08) |
+| Deployment | EPS deployment | 2.6 → 3.24 | 0.0 → 0.40 | 38 | 0.45 | 1.52 (1.99) |
+| Non-price, EPS weights | EPS non-price | 3.1 → 4.79 | 0.5 → 1.34 | 28 | 0.64 | 1.21 (1.94) |
+| Non-price broad, no certificates | EPS non-price, no trading scheme | 2.0 → 4.90 | 1.0 → 4.27 | 34 | 0.13 | 2.26 (2.34) |
+| Deployment, no certificates | EPS solar and wind support | 1.0 → 1.21 | 0.0 → 0.54 | 38 | 0.32 | 1.93 (2.24) |
+| Non-price EPS weights, no certificates | EPS non-price, no trading scheme | 2.0 → 3.24 | 1.0 → 2.35 | 28 | 0.47 | 1.38 (1.79) |
+
+**How much the imputation matters.**
+- **The fits are loose:** for the broad and no-certificate measures, the leave-one-out error is close to the CAPMF
+  standard deviation. So the published-only results are the check that matters.
+- **H2 and H3 levels:** the published-only results are almost the same:
+
+  | Measure, controls | Imputed | Published only |
+  |---|---|---|
+  | Broad | +0.36\*\*\* | +0.35\*\*\* |
+  | Deployment | +0.43\*\*\* | +0.45\*\*\* |
+  | EPS weights | +0.53\*\*\* | +0.52\*\*\* |
+  | Carbon price | +0.13\*\* | +0.16\*\* |
+
+- **H1 tilts:** imputing the US matters more, because the US has a high non-price score and a low price score.
+
+  | Tilt, controls | Imputed | Published only |
+  |---|---|---|
+  | Broad | +0.21\* | +0.15 (p = 0.19) |
+  | EPS weights | +0.37\*\* | +0.28 (p = 0.17) |
+  | Deployment | +0.23\*\*\* | +0.22\*\* |
+
+**Cleaning of each source** (all in `run_results.py`):
+
+| Source | Cleaning |
+|---|---|
+| **All** | Each measure is the mean over its window of whichever years have data. Country codes are lowercase ISO3, mapped from country names with the files in `input/`. Regional aggregates (World Bank, OWID, CAPMF's EU27) are dropped. Logged measures are missing, not zero, where the level is 0 |
+| **CAPMF** | The 15 instrument scores are pivoted to country × year. A composite is missing in a year when any of its parts is missing (no partial means), so the sample is set by the sparsest part (RD&D is scored for only about 31 countries). Feed-in tariff and auction scores enter as their maximum, so countries using either are not penalised for lacking the other |
+| **EPS** | Restricted to the 40 countries scored in 2020 (the EPS-40). Carbon-price, non-price, R&D and deployment scores are rebuilt from the instruments (section 4.1) rather than taken from the OECD's sub-indices |
+| **IEA R&D** | Country-years with zero total budget are dropped. Low-carbon = total minus fossil fuels (IEA group B), so nuclear, hydrogen, storage and cross-cutting R&D are included. GDP (PPP) is backed out of the IEA's own RD&D per thousand GDP, so numerator and denominator share prices. The API has no US data after 2015 |
+| **CPL R&D** | The fossil fuel group (GROUP 2) is dropped. China's energy-efficiency RD&D jumps about 7× in 2015, 2017, 2018 and 2023 (above 4× its median), so those four country-years are dropped; an assert checks the list. Each group's window mean is divided by World Bank GDP (PPP) and summed over groups. China reports no renewables RD&D after 2019 |
+| **IEA spending tracker** | Government-funded records only. The 3 records missing a start year or technology are dropped. Consumer energy affordability (32% of the money) is excluded. EU-level programs are dropped, since they belong to no country. Every program in the Sept 2024 snapshot counts, including tranches starting after 2024, divided by 2023 GDP. For the composite, records with R&D-type titles (3% of the money) are dropped so R&D isn't counted twice |
+| **Dolphin & Merkle** | National jurisdictions only. Corrected for Uruguay, Albania and Liechtenstein (section 4.2); the corrected values are lower bounds on a CO₂-weighted price |
+| **OECD effective carbon rate** | The 2026 snapshot that still has the US (`data_inputs.md`). Effective rate (`ECRATE`), not the net rate. 2021 and 2023 only |
+| **Standardisation** | Composites, tilts and the R&D index z-score each part on the countries that have it (for tilts and the composite, on the countries with both parts), in the pair's window. Regression coefficients are standardised by the SDs in the regression sample |
 
 ---
 
@@ -355,6 +419,112 @@ SDs of the outcome per SD of log population (`dynamics_periods.csv`, `dynamics_t
   - **Deployment barely existed in the early 1990s:** the mean EPS deployment score was 0.08 of 6 in 1991–95,
     so the near-zero early gradient is partly mechanical.
 
+### Sensitivity: subsidy scores without renewable certificates (RPS)
+
+**Why.** Tradable renewable certificates under a quota (an RPS) are a standard, not a subsidy: a mandate on
+utilities, paid for by ratepayers rather than the budget. The theory predicts a size gradient in support that raises
+the reward to innovation, not in mandates or per-unit deployment support. So every OECD score is rerun without them.
+
+**What changes.**
+- **The standards in our scores:** certificates are the only standard-type instrument in the subsidy scores (CAPMF
+  `LEV3_RECS`, EPS `TRADESCH_RENEW`).
+  - **Other EPS standards** (emission limits, the diesel sulphur limit) were never in the scores.
+  - **FITs and auctions** are subsidies and stay in.
+- **New measures:** each `_nostd` measure drops the certificate part and keeps the other parts' relative weights.
+- **Not changed:**
+  - **US and Brazil:** imputed for each new measure from its EPS counterpart, as before.
+  - **Spending measures:** they contain no standards, so they are not rerun.
+  - **Earlier results:** all unchanged. The new rows have role `no_standards` in the CSVs.
+
+| Measure | Main version | Without certificates |
+|---|---|---|
+| CAPMF non-price broad | mean(certificates, FIT/auctions, 3 financial support) | mean(FIT/auctions, 3 financial support) |
+| CAPMF deployment | mean(certificates, FIT/auctions) | FIT/auctions |
+| CAPMF non-price, EPS weights | ½ certificates + ¼ RD&D + ¼ FIT/auctions | ½ RD&D + ½ FIT/auctions |
+| EPS non-price | ½ trading scheme + ½ technology support | technology support (½ R&D, ¼ solar, ¼ wind support) |
+| EPS deployment (dynamics) | ½ trading scheme + ½ solar and wind support | solar and wind support |
+
+**Who uses certificates.**
+- **Coverage:** 16 CAPMF countries in 2020–24 (plus the EU aggregate), and 10 of the EPS-40, including the US.
+  Many are large: China, India, the US, Mexico, Korea, the UK, Australia. So certificates can carry much of a size
+  gradient.
+- **Design** (coded by hand from the scheme rules; unverified against primary documents):
+  - **Technology-neutral, one certificate per MWh from any eligible renewable (8):** Australia, Canada, Chile,
+    Mexico, Norway, Sweden, the Philippines, Poland.
+  - **Differentiated by technology (7):** China, India, the US, the UK, Korea, Belgium, Romania. These use bands
+    and multipliers, or separate solar and non-hydro sub-targets.
+  - **No binding certificate quota found (2):** Iran and Vietnam, though both score 10 in CAPMF.
+  - **By population:** neutral schemes are slightly more common, but the differentiated ones cover about 85% of
+    the population of certificate users.
+
+**H2, subsidies on log population** (standardised, N):
+
+| Measure | No controls | Controls | Controls, excl. big 3 | Controls, EPS-40 |
+|---|---|---|---|---|
+| **CAPMF non-price broad** (main) | +0.25\*\*\* (109) | +0.36\*\*\* (96) | +0.28\*\*\* (93) | +0.56\*\*\* (36) |
+| … without certificates | +0.19\*\* (109) | +0.28\*\*\* (96) | +0.23\*\*\* (93) | +0.42\* (36) |
+| CAPMF deployment | +0.32\*\*\* (130) | +0.43\*\*\* (108) | +0.38\*\*\* (105) | +0.64\*\*\* (40) |
+| … without certificates | +0.16 (130) | +0.20\* (108) | +0.24\*\* (105) | +0.42\* (40) |
+| CAPMF non-price, EPS weights | +0.39\*\*\* (32) | +0.53\*\*\* (32) | +0.53\*\*\* (31) | +0.47\*\*\* (30) |
+| … without certificates | +0.39\*\* (32) | +0.54\*\* (32) | +0.63\*\*\* (31) | +0.60\*\* (30) |
+| EPS non-price (2016–20) | +0.08 (40) | +0.56\*\*\* (40) | +0.44\*\* (37) | same |
+| … without the trading scheme | −0.11 (40) | +0.25 (40) | +0.28 (37) | same |
+
+The published (non-imputed) CAPMF versions move the same way:
+
+| Published CAPMF measure, controls | With certificates | Without |
+|---|---|---|
+| Broad | +0.35\*\*\* | +0.28\*\*\* |
+| Deployment | +0.45\*\*\* | +0.24\*\* |
+| EPS weights | +0.52\*\*\* | +0.59\*\*\* |
+
+**H1, score tilts against the same source's carbon-price score:**
+
+| Tilt | No controls | Controls | Controls, excl. big 3 | Controls, EPS-40 |
+|---|---|---|---|---|
+| **CAPMF non-price − price** (main) | +0.27\*\* (109) | +0.21\* (96) | +0.14 (93) | +0.39\*\* (36) |
+| … without certificates | +0.21\* (109) | +0.13 (96) | +0.10 (93) | +0.30\* (36) |
+| CAPMF deployment − price | +0.26\*\*\* (130) | +0.23\*\*\* (108) | +0.20\*\* (105) | +0.40\*\* (40) |
+| … without certificates | +0.11 (130) | +0.05 (108) | +0.09 (105) | +0.23 (40) |
+| CAPMF non-price, EPS weights − price | +0.52\*\*\* (32) | +0.37\*\* (32) | +0.32 (31) | +0.36\* (30) |
+| … without certificates | +0.56\*\*\* (32) | +0.40\*\* (32) | +0.42\*\* (31) | +0.48\* (30) |
+| EPS non-price − EPS carbon price | +0.47\*\*\* (40) | +0.43\* (40) | +0.27 (37) | same |
+| … without the trading scheme | +0.32 (40) | +0.17 (40) | +0.13 (37) | same |
+
+- **Published CAPMF tilts:** they move the same way (`regressions.csv`).
+- **Spending − carbon price tilts:** the strongest H1 evidence. They contain no standards and are unchanged.
+- **EPS-40 shares:** they mostly weaken a little. CAPMF with EPS weights stays significant (+0.39\*\*\* →
+  +0.43\*).
+
+**Dynamics, pooled trend in the deployment gradient** (controls, per period):
+
+| Measure | Main version | Without certificates |
+|---|---|---|
+| CAPMF deployment, all | +0.13 (p < 0.001) | +0.07 (p = 0.001) |
+| CAPMF deployment, excl. big 3 | +0.11 (p < 0.001) | +0.07 (p = 0.002) |
+| CAPMF deployment, EPS-40 | +0.17 (p < 0.001) | +0.11 (p = 0.003) |
+| EPS deployment, all | +0.14 (p = 0.001) | +0.03 (p = 0.48) |
+| EPS non-price, all | +0.12 (p = 0.02) | −0.01 (p = 0.88) |
+
+- **CAPMF:** without certificates, the deployment gradient still rises, from +0.08 (1991–95) to +0.42\*\*\*
+  (2016–20), then falls to +0.23\*\* in 2021–25.
+- **EPS:** the solar and wind support gradient is flat and insignificant in every period.
+
+**Reading.**
+- **Certificates carry much of the deployment results.** Without them:
+  - **H2:** the CAPMF deployment gradient halves (+0.43 → +0.20\*), and EPS non-price loses significance
+    (+0.56\*\*\* → +0.25).
+  - **H1:** the deployment and EPS tilts lose significance.
+  - **Dynamics:** the EPS deployment trend disappears, and the CAPMF trend halves but stays significant.
+- **The R&D-weighted measures are robust and get stronger:** CAPMF non-price with EPS weights (½ RD&D) has
+  +0.54\*\* in H2 and +0.40\*\* in H1.
+- **The broad CAPMF measure,** dominated by financial support for renewables, survives in H2 (+0.28\*\*\*) but
+  its tilt does not (+0.13).
+- **FIT and auction support still rises with size,** but modestly (+0.20\* with controls, +0.24\*\* without the
+  big 3).
+- **Fit with the theory:** the per-unit deployment and mandate gradient is much weaker once certificates are
+  removed. The innovation-weighted subsidy gradient, and the spending tilts, are untouched.
+
 ### R&D workforce: R&D workers scale slightly more than one for one with population
 
 **Question.** Does the number of R&D workers (all fields, not just energy) scale with population, given income? An
@@ -422,7 +592,7 @@ Elasticity of R&D workers with respect to population, [95% CI], (N).
 | `data_controls.csv` | Countries each control drops from each measure's sample, and which ones |
 | `imputed_us_bra.csv` | Imputed CAPMF scores for the US and Brazil, per window, with the fit of each map |
 | `measure_correlations.csv` | Spearman and Pearson correlations among the subsidy measures and among the tax measures |
-| `regressions.csv` | Every cross-section regression. Columns: hypothesis × measure × window × sample × spec; linear standardised coefficient, SE, p, N; squared term; hump test p; peak and its 95% CI; slope t at the smallest and largest country |
+| `regressions.csv` | Every cross-section regression. Columns: hypothesis × measure × window × sample × spec; role (`main`, `robustness`, `no_standards` for the scores without certificates, `margin`); linear standardised coefficient, SE, p, N; squared term; hump test p; peak and its 95% CI; slope t at the smallest and largest country |
 | `h1_ratio.csv`, `h2_subsidies.csv`, `h3_taxes.csv` | The rows of `regressions.csv` for each hypothesis |
 | `controls_leave_one_out.csv` | Main-spec coefficient against the same model without each non-GDP control (and without the V-Dem pair) |
 | `dynamics_periods.csv` | Period-by-period gradients (EPS, CAPMF, IEA R&D; with and without controls; all, excl. big 3, EPS-40) |

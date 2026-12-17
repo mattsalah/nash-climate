@@ -159,7 +159,12 @@ eps_panel['eps_nonprice'] = (eps_panel['TRADESCH_RENEW']
                              + (2 * eps_panel['RD_SUB'] + eps_panel['FIT_SOLAR'] + eps_panel['FIT_WIND']) / 4) / 2
 eps_panel['eps_rd'] = eps_panel['RD_SUB']
 eps_panel['eps_deploy'] = (eps_panel['TRADESCH_RENEW'] + (eps_panel['FIT_SOLAR'] + eps_panel['FIT_WIND']) / 2) / 2
-EPS_COLS = ['eps_carbon_price', 'eps_nonprice', 'eps_rd', 'eps_deploy']
+# sensitivity, "no standards" (_nostd): without the renewable energy trading scheme (tradable certificates under a
+# quota, i.e. an RPS), the one standard-type instrument in the subsidy scores; the remaining parts keep their
+# relative weights. Non-price = techsup; deployment = solar and wind support (FITs and auctions)
+eps_panel['eps_nonprice_nostd'] = (2 * eps_panel['RD_SUB'] + eps_panel['FIT_SOLAR'] + eps_panel['FIT_WIND']) / 4
+eps_panel['eps_deploy_nostd'] = (eps_panel['FIT_SOLAR'] + eps_panel['FIT_WIND']) / 2
+EPS_COLS = ['eps_carbon_price', 'eps_nonprice', 'eps_rd', 'eps_deploy', 'eps_nonprice_nostd', 'eps_deploy_nostd']
 EPS_END = int(eps_panel['year'].max())
 assert EPS_END == 2020
 EPS40 = sorted(eps_panel.loc[eps_panel['year'] == EPS_END, 'n'])
@@ -246,6 +251,12 @@ def capmf_measures(inst):
     c['capmf_nonprice_broad'] = pd.concat([inst['LEV3_RECS'], support, inst[['LEV3_FSR_E', 'LEV3_FSR_B', 'LEV3_FSR_T']]],
                                           axis=1).mean(axis=1, skipna=False)
     c['capmf_rd'] = inst['LEV3_RDD']
+    # sensitivity, "no standards" (_nostd): without renewable energy certificates (RPS / quota obligations), the one
+    # standard-type instrument; the remaining parts keep their relative weights
+    c['capmf_nonprice_nostd'] = inst['LEV3_RDD'] / 2 + support / 2
+    c['capmf_deploy_nostd'] = support
+    c['capmf_nonprice_broad_nostd'] = pd.concat([support, inst[['LEV3_FSR_E', 'LEV3_FSR_B', 'LEV3_FSR_T']]],
+                                                axis=1).mean(axis=1, skipna=False)
     return c
 capmf_panel = capmf_measures(inst).reset_index()
 capmf_mean = lambda years: capmf_panel[capmf_panel['year'].isin(years)].groupby('n').mean().drop(columns='year')
@@ -255,7 +266,8 @@ capmf_mean = lambda years: capmf_panel[capmf_panel['year'].isin(years)].groupby(
 # price of 0, so it gets 0; the US (RGGI, California) by OLS among countries positive on both. Non-price measures
 # by OLS on the EPS counterpart. All clipped to 0-10
 PAIRS = {'capmf_price': 'eps_carbon_price', 'capmf_nonprice': 'eps_nonprice', 'capmf_deploy': 'eps_deploy',
-         'capmf_nonprice_broad': 'eps_nonprice'}
+         'capmf_nonprice_broad': 'eps_nonprice', 'capmf_nonprice_nostd': 'eps_nonprice_nostd',
+         'capmf_deploy_nostd': 'eps_deploy_nostd', 'capmf_nonprice_broad_nostd': 'eps_nonprice_nostd'}
 eps_latest = eps_mean(window(EPS_END))
 assert eps_latest.loc['bra', 'eps_carbon_price'] == 0
 
@@ -334,6 +346,15 @@ meta('capmf_nonprice_broad_pub', S, 'score', 'CAPMF non-price broad, published (
 meta('capmf_deploy_pub', S, 'score', 'CAPMF deployment, published (no US/BRA)', CAP, W(LATEST), '0-10', 'robustness', LATEST)
 meta('capmf_nonprice_pub', S, 'score', 'CAPMF non-price EPS weights, published (no US/BRA)', CAP, W(LATEST), '0-10', 'robustness', LATEST)
 meta('eps_nonprice', S, 'score', 'OECD EPS non-price score', 'OECD EPS', W(EPS_END), '0-6', 'robustness', EPS_END)
+# sensitivity: the same scores without renewable certificates / RPS (role 'no_standards')
+NS = 'no_standards'
+meta('capmf_nonprice_broad_nostd', S, 'score', 'CAPMF non-price broad without certificates (FIT/auctions, financial support), US+BRA imputed', CAP, W(LATEST), '0-10', NS, LATEST)
+meta('capmf_deploy_nostd', S, 'score', 'CAPMF deployment without certificates (FIT/auctions), US+BRA imputed', CAP, W(LATEST), '0-10', NS, LATEST)
+meta('capmf_nonprice_nostd', S, 'score', 'CAPMF non-price EPS weights without certificates (RD&D, FIT/auctions), US+BRA imputed', CAP, W(LATEST), '0-10', NS, LATEST)
+meta('capmf_nonprice_broad_nostd_pub', S, 'score', 'CAPMF non-price broad without certificates, published', CAP, W(LATEST), '0-10', NS, LATEST)
+meta('capmf_deploy_nostd_pub', S, 'score', 'CAPMF deployment without certificates, published', CAP, W(LATEST), '0-10', NS, LATEST)
+meta('capmf_nonprice_nostd_pub', S, 'score', 'CAPMF non-price EPS weights without certificates, published', CAP, W(LATEST), '0-10', NS, LATEST)
+meta('eps_nonprice_nostd', S, 'score', 'OECD EPS non-price without the renewable trading scheme (R&D, solar and wind support)', 'OECD EPS', W(EPS_END), '0-6', NS, EPS_END)
 meta('dolphin', T, 'price', 'Dolphin & Merkle carbon price, corrected (URY, ALB, LIE)', 'Dolphin & Merkle ECP', W(LATEST), 'US$/tCO2', 'main', LATEST)
 meta('dolphin_pub', T, 'price', 'Dolphin & Merkle carbon price, as published', 'Dolphin & Merkle ECP', W(LATEST), 'US$/tCO2', 'robustness', LATEST)
 meta('oecd_ecr', T, 'price', 'OECD effective carbon rate (carbon taxes + ETS + fuel excise)', 'OECD NECR', '2021, 2023', 'EUR/tCO2e', 'robustness', ECR_END)
@@ -348,6 +369,7 @@ for k, lbl, E in [('share_eps', 'EPS non-price / (non-price + carbon price)', EP
                   ('share_capmf_deploy', 'CAPMF deployment / (+ price), US+BRA imputed, EPS-40', LATEST),
                   ('share_capmf_nonprice', 'CAPMF non-price EPS weights / (+ price), US+BRA imputed, EPS-40', LATEST)]:
     meta(k, 'ratio', 'share', lbl, 'OECD', W(E), '0-1', 'robustness', E)
+    meta(k + '_nostd', 'ratio', 'share', lbl + ', without certificates / RPS', 'OECD', W(E), '0-1', NS, E)
 
 SUBSIDIES = [m for m, v in M.items() if v['kind'] == S]
 TAXES = [m for m, v in M.items() if v['kind'] == T]
@@ -372,7 +394,8 @@ for s_m in SUBSIDIES:
         TILTS[name] = (s_m, t_m)
         E = min(M[s_m]['window_end'], M[t_m]['window_end'])
         main = M[s_m]['role'] == 'main' and M[t_m]['role'] == 'main'
-        meta(name, 'ratio', 'tilt', f'z({s_m}) - z({t_m})', '', W(E), 'z', 'main' if main else 'robustness', E)
+        role = NS if M[s_m]['role'] == NS else 'main' if main else 'robustness'
+        meta(name, 'ratio', 'tilt', f'z({s_m}) - z({t_m})', '', W(E), 'z', role, E)
 RATIOS = [m for m, v in M.items() if v['kind'] == 'ratio']
 ENDS = sorted({v['window_end'] for v in M.values()})
 
@@ -409,6 +432,11 @@ def build_frame(E):
     df['share_capmf'] = share(df['capmf_nonprice_broad'], df['capmf_price']).where(eps40)
     df['share_capmf_deploy'] = share(df['capmf_deploy'], df['capmf_price']).where(eps40)
     df['share_capmf_nonprice'] = share(df['capmf_nonprice'], df['capmf_price']).where(eps40)
+    if E == EPS_END:
+        df['share_eps_nostd'] = share(df['eps_nonprice_nostd'], df['eps_carbon_price'])
+    df['share_capmf_nostd'] = share(df['capmf_nonprice_broad_nostd'], df['capmf_price']).where(eps40)
+    df['share_capmf_deploy_nostd'] = share(df['capmf_deploy_nostd'], df['capmf_price']).where(eps40)
+    df['share_capmf_nonprice_nostd'] = share(df['capmf_nonprice_nostd'], df['capmf_price']).where(eps40)
     tilts = {}
     for name, (s_m, t_m) in TILTS.items():
         if M[name]['window_end'] != E:
@@ -582,8 +610,10 @@ def period_panel(panel, cols):
 iea_rdd_panel['log_iea_rdd'] = np.log(iea_rdd_panel['iea_rdd'].where(iea_rdd_panel['iea_rdd'] > 0))
 DYN = {  # source: (panel, {measure: R&D or deployment})
     'eps': (eps_panel[eps_panel['n'].isin(EPS40)],
-            {'eps_rd': 'rd', 'eps_deploy': 'deploy', 'eps_nonprice': 'total', 'eps_carbon_price': 'tax'}),
-    'capmf': (capmf_panel, {'capmf_rd': 'rd', 'capmf_deploy': 'deploy', 'capmf_price': 'tax'}),
+            {'eps_rd': 'rd', 'eps_deploy': 'deploy', 'eps_nonprice': 'total', 'eps_carbon_price': 'tax',
+             'eps_deploy_nostd': 'deploy_nostd', 'eps_nonprice_nostd': 'total_nostd'}),
+    'capmf': (capmf_panel, {'capmf_rd': 'rd', 'capmf_deploy': 'deploy', 'capmf_price': 'tax',
+                            'capmf_deploy_nostd': 'deploy_nostd'}),
     'iea': (iea_rdd_panel, {'log_iea_rdd': 'rd'}),
 }
 pp = {}
